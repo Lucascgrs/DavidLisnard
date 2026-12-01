@@ -1,15 +1,17 @@
 # Synthèse de la vérification des affirmations de David Lisnard
 
-112 affirmations et mesures dans 16 thème(s) terminé(s) ou en cours. Fichier complet : `registre_affirmations.csv`. Détail et preuves : `themes/<thème>/analyse.md`.
+120 affirmations et mesures dans 16 thème(s) terminé(s) ou en cours. Fichier complet : `registre_affirmations.csv`. Détail et preuves : `themes/<thème>/analyse.md`.
 
 | Verdict | Nombre |
 | --- | --- |
-| Exact | 27 |
-| Plutôt exact | 27 |
-| Trompeur | 21 |
+| Exact | 29 |
+| Plutôt exact | 29 |
+| Trompeur | 24 |
 | Faux | 11 |
-| Invérifiable | 13 |
+| Invérifiable | 14 |
 | Opinion ou promesse | 13 |
+
+![Verdicts par thème](synthese_verdicts.png)
 
 ## Dette, dépense publique et fiscalité
 
@@ -39,6 +41,9 @@ Analyse : `themes/01_dette_depense_fiscalite/analyse.md`
 | DETTE-20 | 2026-07-03 | « Nous engagerons une revue générale de toutes les dépenses publiques et viserons 80 milliards d'économies dès la première année, pour atte… » | Opinion ou promesse |
 | DETTE-21 | 2026-08-31 | « 120 milliards d'euros rendus aux actifs en salaire net, 40 milliards en baisse des impôts de production, à commencer par la suppression d… » | Opinion ou promesse |
 | DETTE-22 | 2026-04-16 | « ramener le taux de prélèvements obligatoires à la moyenne de la zone euro à travers une baisse nette de 100 milliards » | Opinion ou promesse |
+| DETTE-23 | 2026-11-10 | « Les intérêts de la dette, donc, qui dépasseront les 70 milliards d'euros cette année, avec une dette publique qui augmente de 8 650 euros… » | Trompeur |
+| DETTE-24 | 2026-11-15 | « Il s'est endormi avec 2,7% de déficit du PIB par rapport à la richesse et il se réveille avec plus de 5% de déficit du PIB. » | Plutôt exact |
+| DETTE-25 | 2026-11-10 | « C'est quand même incroyable qu'en France, on paie plus de CSG lorsqu'on est actif que lorsqu'on est inactif. » | Exact |
 
 ## Sécurité, justice et narcotrafic
 
@@ -90,6 +95,7 @@ Analyse : `themes/05_decentralisation/analyse.md`
 | DEC-01 | 2026-08-13 | « Depuis 2014, l’État a prélevé plus de 80 milliards d’euros sur la DGF (dotation globale de fonctionnement) des communes et intercommunali… » | Plutôt exact |
 | DEC-02 | 2024-11-21 | « Par rapport à la richesse nationale, la dette de toutes les collectivités françaises représente aujourd’hui 8,9 % du PIB. » | Exact |
 | DEC-03 | 2024-11-21 | « le total des dépenses des services publics décentralisés (les dépenses des collectivités) est de 11 % de la richesse produite, contre une… » | Trompeur |
+| DEC-04 | 2026-11-23 | « ce sont des prélèvements qui sont donc des dégradations des comptes des collectivités qui vont être neutres à minima dans les comptes pub… » | Trompeur |
 
 ## Économie, travail et entreprises
 
@@ -102,6 +108,8 @@ Analyse : `themes/06_economie_travail/analyse.md`
 | ECO-03 | 2026-09-01 | « Les chiffres sont là : de 2010 à 2023, la productivité du travail a progressé de 22% aux États-Unis et de 5% en Europe. » | Faux |
 | ECO-04 | 2026-01-29 | « Le chômage des 15-24 ans atteint 18,8 %, contre 6,7 % en Allemagne et moins de 15 % en moyenne dans la zone euro. » | Exact |
 | ECO-05 | 2026-05-15 | « Celle de la recherche publique : la France y consacre 2,2 % du PIB contre 3,1 % en Allemagne et 3,5 % aux États-Unis » | Trompeur |
+| ECO-06 | 2026-11-02 | « Une activité en réalité en récession, moins 0,2 au premier trimestre, 0 au deuxième trimestre, moins 0 au troisième trimestre. Donc on pr… » | Exact |
+| ECO-07 | 2026-11-15 | « Et on vient de passer derrière l'Espagne en industrie manufacturier. » | Trompeur |
 
 ## Santé et hôpital
 
@@ -138,6 +146,7 @@ Analyse : `themes/09_retraites/analyse.md`
 | RET-03 | 2025-11-29 | « cette personne au SMIC qui cotise 10%, au bout de 40 ans pouvait bénéficier d'un capital de plus de 320 000 euros » | Trompeur |
 | RET-04 | 2026-08-22 | « le livre cite le rendement moyen de 5,4 % par an des placements de l’Erafp depuis 2006 » | Faux |
 | RET-05 | 2026-06-10 | « En ce jour de grève de la SNCF, rappelons que le montant de son régime spécial des retraites, à 5,5 milliards d’euros, représente à lui s… » | Trompeur |
+| RET-06 | 2026-11-22 | « Deux, de réforme des retraites, puisqu'aujourd'hui, ça a été 50% d'augmentation de la dette et c'est 25% des dépenses. Qu'on a des cotisa… » | Plutôt exact |
 
 ## Logement et urbanisme
 
@@ -234,3 +243,4 @@ Analyse : `themes/16_cannes_bilan/analyse.md`
 | CAN-04 | 2024-10-31 | « Ce qui a permis de diminuer les dépenses de fonctionnement (-65,9 millions€ depuis 2014) et de baisser la dette (-71,5 millions€ depuis 2… » | Plutôt exact |
 | CAN-05 | 2024-10-24 | « Dans une ville contrastée, au taux de pauvreté (21%) supérieur à la moyenne nationale (14%) » | Exact |
 | CAN-06 | 2023-02-14 | « les ponctions de l’Etat sur les finances de la Ville de Cannes qui s’élèvent à 139 millions d’euros depuis 2014 ! » | Invérifiable |
+| CAN-07 | 2026-11-22 | « Dans ma mairie, je vous dis, une ville compliquée, une ville que j'aime passionnément, à Cannes, on a réduit les effectifs en valeur abso… » | Invérifiable |

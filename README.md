@@ -46,9 +46,12 @@ Ce qu'il faut faire une seule fois :
 - **Instagram** : la session du compte dédié est dans `donnees/sessions/cookies_web.json`. Pour la refaire :
   `python -m commun.collecte.connexion_instagram`, avec le compte décrit dans `config/compte.json` (modèle :
   `config/compte.exemple.json`).
-- **Facebook** : le compte dédié (« Fande Lisnard ») est dans `config/facebook.env` (`FB_MAIL`, `FB_MDP` ; modèle :
-  `config/facebook.exemple.env`). `python -m commun.collecte.connexion_facebook` ouvre Chrome une seule fois pour se
-  connecter et enregistre la session (`donnees/sessions/facebook_cookies.json`) ; `--verifier` dit si elle est encore valide.
+- **Facebook** : deux comptes dédiés, qui alternent, sont dans `config/facebook.env` (compte 1 « Fande Lisnard » :
+  `FB_MAIL`, `FB_MDP`, `FB_NOM` ; compte 2 « Jean Marc » : `FB_MAIL_2`, `FB_MDP_2`, `FB_NOM_2` ; modèle :
+  `config/facebook.exemple.env`). `python -m commun.collecte.connexion_facebook` ouvre Chrome une fois par compte
+  pour se connecter et enregistre les sessions (`donnees/sessions/facebook_cookies.json`, `facebook2_cookies.json`) ;
+  `--compte 2` ne connecte que le compte 2 ; `--verifier` dit si elles sont encore valides. Chaque compte doit être
+  membre des groupes suivis.
 - **X** : le compte dédié (`fandelisnard`) est dans `config/x.env` (`X_PSEUDO`, `X_MDP`, `X_MAIL` facultatif ;
   modèle : `config/x.exemple.env`). La session (`donnees/sessions/x_cookies.json` : cookies `auth_token` et `ct0`) se fait
   par `python -m commun.collecte.connexion_x`, qui ouvre Chrome (profil `donnees/sessions/x_profil/`) et saisit pseudo et mot de
@@ -71,7 +74,7 @@ DavidLisnard/
 │   ├── perimetre.json               ce qui est collecté (modifiable depuis l'interface ; copie en .bak)
 │   ├── cles.json                    clé YouTube (privée)
 │   ├── compte.json                  compte Instagram de collecte (privé)
-│   ├── facebook.env                 compte Facebook de collecte (privé ; modèle facebook.exemple.env)
+│   ├── facebook.env                 comptes Facebook de collecte (privé ; modèle facebook.exemple.env)
 │   ├── x.env                        compte X de collecte (privé ; modèle x.exemple.env)
 │   ├── web.json, cloudflare.env     accès Supabase et Vercel, clés R2 (privés)
 │   └── planification.json           collecte automatique choisie dans l'interface
@@ -166,7 +169,7 @@ DavidLisnard/
     ├── modeles/                     modèles entraînés : vN/ (versions), affineN/ (réseaux affinés), moderation/
     │                                (voir « Modèles »)
     └── sessions/                    sessions de navigateur et cookies : Instagram, facebook_profil/,
-                                     facebook_cookies.json, x_profil/, x_cookies.json, x_twscrape.db
+                                     facebook_cookies.json (et facebook2_*), x_profil/, x_cookies.json, x_twscrape.db
 ```
 
 ## Commandes
@@ -343,9 +346,13 @@ comparables.
     ont augmenté, et jusqu'à 10 commentaires connus d'affilée), puis l'arriéré, repris au curseur gardé dans
     `etat.json` jusqu'à `depuis`. Suivre le nouveau demande environ 1 000 requêtes par jour ; l'arriéré
     (environ 50 000 requêtes) prend une dizaine de jours au quota ;
-  - états possibles dans le bilan : ok, partiel (temps ou quota), partiel (freinage), en repos, impossible
-    (Facebook demande une vérification : refaire `python -m commun.collecte.connexion_facebook`). Une session expirée se
-    refait seule, une fois. Un fil vide (groupe supprimé ou devenu privé) est sauté (« FIL VIDE » dans le journal)
+  - comptes : ceux de `config/facebook.env` alternent ; chaque lancement commence par le compte qui suit celui du
+    précédent (`compte_suivant` dans `etat.json`). Quota du jour (`requetes_par_jour`) et repos après freinage sont
+    comptés par compte (`etat.json`, rubrique `comptes`) ; un compte freiné, au quota ou bloqué par une vérification
+    passe la main au suivant dans le même lancement ;
+  - états possibles dans le bilan : ok, partiel (temps ou quota), partiel (freinage), en repos (tous les comptes),
+    impossible (tous les comptes bloqués par une vérification : refaire
+    `python -m commun.collecte.connexion_facebook --compte N`). Une session expirée se refait seule, une fois. Un fil vide (groupe supprimé ou devenu privé) est sauté (« FIL VIDE » dans le journal)
     sans arrêter les autres.
 - **X** (`"x"`) :
   - `comptes` : `{pseudo, id, nom, groupe}`. Suivis le 2026-11-13 : `@davidlisnard` et `@Nouv_Energie` (son
@@ -360,8 +367,8 @@ comparables.
     300 par jour) sont déjà prises avec eux ;
   - `depuis` (2026-07-31, comme Instagram et Facebook), `relire_si_moins_de_jours` (7 : un post suivi qui a gagné
     des réponses est relu, seulement pour les nouvelles, `since_id:`), `attendre_reponses_jours` (2 : les
-    réponses d'un post qui le cite sont lues une fois, quand il a deux jours), `minutes_par_lancement` (120),
-    `requetes_par_jour` (3 000), `recherches_par_quart_heure` (40), `pause_entre_requetes_s` ([3, 8]),
+    réponses d'un post qui le cite sont lues une fois, quand il a deux jours), `minutes_par_lancement` (90),
+    `requetes_par_jour` (800), `recherches_par_quart_heure` (20), `pause_entre_requetes_s` ([6, 15]),
     `repos_apres_freinage_heures` (3) ;
   - rangement comme Facebook : le post (titre vide), les réponses directes (`principal`, titre = texte du post), les
     réponses aux réponses (`réponse`, `parent_id`). Les « @pseudo » qu'X met en tête des réponses sont retirés du
@@ -483,7 +490,7 @@ commentaires filtrables (curseurs, puces) avec la vidéo d'origine, thèmes des 
 - **Pages** (`commentaires/site/`, HTML + JavaScript sans bibliothèque ni étape de construction) hébergées par **Vercel**.
 - **Données** dans **Supabase** (PostgreSQL), modèle normalisé (`commentaires/schema.sql`) : `sources`, `comptes` (et leur
   groupe), `publications`, `utilisateurs` (auteurs, **privée**), `commentaires` (le texte, les notes et des numéros
-  vers les autres tables), `syntheses`, et `moderation` (privée). Chaque donnée n'est écrite qu'une fois ; les fichiers
+  vers les autres tables), `syntheses` (la synthèse « themes » en morceaux `themes.1`, `themes.2`…, réassemblés par le site), et `moderation` (privée). Chaque donnée n'est écrite qu'une fois ; les fichiers
   locaux gardent leur forme, la publication les traduit. Sans connexion, la base ne rend rien : le site se connecte
   au compte partagé des lecteurs (Supabase Auth, adresse fixe, on ne tape que le mot de passe, rôle `lecteur`,
   inscriptions fermées) et lit en lecture seule (règles RLS, `peut_lire()`) ; changer le mot de passe recrée le compte
@@ -614,9 +621,11 @@ Facebook collecté (groupes et Page suivis, sans les publications elles-mêmes) 
 - **Site de modération** (2026-11-13, https://moderation-lisnard.vercel.app, projet Vercel `moderation-lisnard`, pages dans `moderation/site/`, code dans
   `moderation/site.py`) : réservé aux modérateurs, à part du site public. On n'y entre qu'avec le mot de passe choisi
   par `python -m moderation motdepasse` (compte Supabase Auth partagé, rôle « moderateur » ; inscriptions fermées ;
-  changer le mot de passe coupe aussitôt les sessions ouvertes). Tous les groupes Facebook de la base
-  (`moderation_publications()`), avec un filtre « Groupes » en haut de toutes les vues, « Cap 2027 avec David Lisnard »
-  coché par défaut ; seul ce groupe est rangé par thème pour les réponses préparées (le site le rappelle). Compteurs du haut calculés sur les filtres en cours (groupes, période, thème, recherches) ; compteurs « à traiter » (insultants, questions, mots surveillés),
+  changer le mot de passe coupe aussitôt les sessions ouvertes). À la connexion, on coche les groupes Facebook à
+  charger (liste lue dans la base par `moderation_groupes()` à chaque affichage, donc un nouveau groupe apparaît sans
+  redéployer ; « Cap 2027 avec David Lisnard » coché par défaut, choix gardé dans le navigateur) : la base ne rend que ces groupes
+  (`moderation_page(…, _groupes)`, `moderation_pubs` filtrée). Un filtre « Groupes » en haut de toutes les vues choisit
+  ceux qui sont montrés parmi les chargés ; seul « Cap 2027 avec David Lisnard » est rangé par thème pour les réponses préparées (le site le rappelle). Compteurs du haut calculés sur les filtres en cours (groupes, période, thème, recherches) ; compteurs « à traiter » (insultants, questions, mots surveillés),
   vue Commentaires (filtres catégorie, mots surveillés, certitude, suivi, période,
   texte, auteur, publication ; tri par date, insulte, question, auteurs signalés), vues Auteurs et Publications,
   vue Statistiques (évolution des insultants, questions et mots surveillés par jour ou par semaine ; commentaires

@@ -3,6 +3,8 @@
   personne : lisnard (par défaut) ou melenchon (voir verification/commun/personnes.py)
 
   corpus                     copie les Parquet du parti de la personne depuis le RAG (R2, lecture seule) dans donnees/verification/corpus/
+  complements [AAAA-MM-JJ]   ajoute au corpus les articles des flux RSS (site du parti, blog) et les sous-titres YouTube de
+                             la chaîne publiés depuis la date (défaut : dernière vidéo du corpus) ; voir commun/complements.py
   chercher "<motif>" [n]     passages du corpus qui contiennent le motif (expression régulière), n au plus
   registre <theme>           réécrit affirmations.csv du thème (citations vérifiées dans le corpus)
   telecharger <theme>        refait les téléchargements du thème et remplit son sources.csv
@@ -45,6 +47,10 @@ def main(args: list[str]) -> None:
         from .commun.corpus import telecharger_corpus
         for p in telecharger_corpus(cle):
             print("  ", p.name)
+    elif cmd == "complements":
+        from .commun.complements import collecter
+        for f in collecter(cle, args[1] if len(args) > 1 else None):
+            print("  ", f.name)
     elif cmd == "chercher":
         from .commun.corpus import chercher
         n = int(args[2]) if len(args) > 2 else 40

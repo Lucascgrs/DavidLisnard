@@ -36,3 +36,19 @@ chiffre n'est lu dans un PDF pour ce thème. Données téléchargées le 14/11/2
 - Entrée : `EUROSTAT-RD` (dépense intérieure de R&D en % du PIB par secteur d'exécution : entreprises BES, État GOV,
   enseignement supérieur HES ; 2023).
 - La « recherche publique » correspond aux secteurs GOV + HES ; la dépense totale ajoute les entreprises.
+
+## M6 — « Une activité en récession » en 2026 (`ECO-06`)
+
+- Entrée : `EUROSTAT-PIB-TRIM` (PIB en volume, évolution par rapport au trimestre précédent, CVS-CJO, données Insee ;
+  dernier trimestre connu : 3e trimestre 2026).
+- Calcul : lecture directe des trois trimestres de 2026 ; évolution cumulée = produit des (1 + taux) − 1.
+- Limite : les comptes trimestriels sont révisés à chaque publication ; la définition courante d'une récession
+  « technique » est deux trimestres de baisse consécutifs.
+
+## M7 — « On vient de passer derrière l'Espagne » en industrie manufacturière (`ECO-07`)
+
+- Entrée : `EUROSTAT-VA-BRANCHES` (valeur ajoutée de l'industrie manufacturière, NACE C, et valeur ajoutée totale,
+  prix courants, 2000-2025).
+- Calcul : part de l'industrie manufacturière dans la valeur ajoutée, France, Espagne, Italie, Allemagne ; années où la
+  part française dépasse la part espagnole ; rapport des valeurs ajoutées manufacturières en euros.
+

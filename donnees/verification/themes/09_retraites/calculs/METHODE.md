@@ -44,3 +44,15 @@ chiffres lus dans les PDF sont dans `LUS_DANS_LES_PDF`, avec la phrase exacte v�
 - Calculs : subvention de l'État / crédits Justice ; 5,5 Md€ / crédits Justice. Le montant total des pensions du
   régime (5,5 Md€ selon Lisnard) n'a pas été téléchargé (rapport de la caisse de prévoyance et de retraite de la
   SNCF).
+
+## M6 — « 425 milliards de retraites », « 25 % des dépenses » (`RET-06`)
+
+- Entrées : `EUROSTAT-PROTSOC-VIEILLESSE-UE` (dépenses de protection sociale, fonctions vieillesse et survie, en
+  millions d'euros et en % du PIB, pays de l'UE) ; `EUROSTAT-DEPENSE-PUBLIQUE-FR` (dépense publique totale de la France).
+- Calcul : vieillesse + survie (pensions de réversion), France, 2024 et 2025 ; rapport à la dépense publique totale ;
+  rang de la France dans l'UE à 27 en % du PIB (2024, dernière année complète pour tous les pays).
+- Limite : les dépenses de protection sociale (système européen Esspros) et la dépense des administrations publiques
+  (comptes nationaux) n'ont pas exactement le même périmètre ; le rapport donne un ordre de grandeur. La phrase « ça a
+  été 50 % d'augmentation de la dette » n'est pas testée : elle demanderait de répartir la dette accumulée entre les
+  régimes, ce qu'aucune source publique ne fait directement.
+

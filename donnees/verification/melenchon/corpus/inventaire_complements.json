@@ -1,0 +1,79 @@
+[
+  {
+    "fichier": "web/flux_lafranceinsoumise_fr_feed_2026-12-01.xml",
+    "url": "https://lafranceinsoumise.fr/feed/",
+    "octets": 145065,
+    "sha256": "b451f306ffb533ab8c76ff306d48db0db14b0e9ef2972563b769b08473beae47",
+    "telecharge_le": "2026-12-01T03:26:37"
+  },
+  {
+    "fichier": "web/flux_melenchon_fr_feed_2026-12-01.xml",
+    "url": "https://melenchon.fr/feed/",
+    "octets": 13653,
+    "sha256": "a2fe9cba8873155855c956ab42ccc23a3b6603f56250847292d0e1cef51f04b3",
+    "telecharge_le": "2026-12-01T03:26:38"
+  },
+  {
+    "fichier": "web/EzPlwo39AJ8.fr.vtt",
+    "url": "https://www.youtube.com/watch?v=EzPlwo39AJ8",
+    "titre": "Conférence de Jean-Luc Mélenchon à Berlin",
+    "date": "2026-11-27",
+    "octets": 879596,
+    "sha256": "e07627f61948eb27c85221da7c7997a80a0e01b535cfb053f99fb9b2bebc7c3c",
+    "telecharge_le": "2026-12-01T03:26:45"
+  },
+  {
+    "fichier": "web/_S3Ew8eZHJU.fr.vtt",
+    "url": "https://www.youtube.com/watch?v=_S3Ew8eZHJU",
+    "titre": "Il y a besoin d'une grande remise à plat de la relation franco-allemande",
+    "date": "2026-11-27",
+    "octets": 67083,
+    "sha256": "a6b3f2c062c63d0605a25ecd2c0adf05c6061dff9480d6fb28095424be1bc649",
+    "telecharge_le": "2026-12-01T03:26:47"
+  },
+  {
+    "fichier": "web/2jkmpMb_a1Q.fr.vtt",
+    "url": "https://www.youtube.com/watch?v=2jkmpMb_a1Q",
+    "titre": "La mer : un territoire stratégique qu’il faut enfin gouverner !",
+    "date": "2026-11-26",
+    "octets": 475969,
+    "sha256": "30c789e691fd8784afa3baff7f24f42e8165a3749bdee5f204b3ea2c639268c0",
+    "telecharge_le": "2026-12-01T03:26:51"
+  },
+  {
+    "fichier": "web/I3PaiE_Ys74.fr.vtt",
+    "url": "https://www.youtube.com/watch?v=I3PaiE_Ys74",
+    "titre": "La mer est une infrastructure stratégique pour la France",
+    "date": "2026-11-25",
+    "octets": 145057,
+    "sha256": "20724a06435cc530e8215271b91d1d9ab65a56c3752f0f140553addcf7e0fe5e",
+    "telecharge_le": "2026-12-01T03:26:54"
+  },
+  {
+    "fichier": "web/okWBXbSg6t4.fr.vtt",
+    "url": "https://www.youtube.com/watch?v=okWBXbSg6t4",
+    "titre": "Il faut sauver le docteur palestinien Hussam Abu Safiya !",
+    "date": "2026-11-22",
+    "octets": 36886,
+    "sha256": "f5aa0159707795e147f889cb8ea9d1f7b53dfc1dd86b5b28e35e66da3b16661c",
+    "telecharge_le": "2026-12-01T03:26:57"
+  },
+  {
+    "fichier": "web/BWGz0_CCoe8.fr.vtt",
+    "url": "https://www.youtube.com/watch?v=BWGz0_CCoe8",
+    "titre": "Conférence de Jean-Luc Mélenchon à Sciences Po Paris",
+    "date": "2026-11-20",
+    "octets": 808058,
+    "sha256": "5e97e079e9c4067a87c21a8323925cd505f270486c30166d40d65d403742a132",
+    "telecharge_le": "2026-12-01T03:27:01"
+  },
+  {
+    "fichier": "web/abNC9fWHpyE.fr.vtt",
+    "url": "https://www.youtube.com/watch?v=abNC9fWHpyE",
+    "titre": "L'enfance au coeur de la Nouvelle France",
+    "date": "2026-11-19",
+    "octets": 340535,
+    "sha256": "925ddc0377f8f19d00542e2bffe48544344339dfd634d28f6cbf49633fe4aa17",
+    "telecharge_le": "2026-12-01T03:27:05"
+  }
+]

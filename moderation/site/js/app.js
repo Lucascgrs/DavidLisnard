@@ -2,10 +2,11 @@
 // Les données sont gardées dans le navigateur (donnees.js) : filtres, tris et comptages se font ici, sans requête.
 // La base n'est interrogée que pour les nouveautés (au démarrage et au bouton « Actualiser »), pour les marques des
 // autres modérateurs (toutes les 10 s, page visible) et pour enregistrer une marque. Tout texte venu de Facebook est posé en textContent, jamais en HTML.
-// La base rend les commentaires de tous les groupes Facebook ; le filtre « Groupes » (en haut, pour toutes les vues) choisit
-// ceux qui sont montrés, « Cap 2027 avec David Lisnard » par défaut. Seul ce groupe est rangé par thème (réponses préparées).
-import { NonConnecte, connecte, connecter, deconnecter, suivre } from "./api.js";
-import { actualiser, charger, effacerCache, etat, marquesRecentes, noterSuivi } from "./donnees.js";
+// Les groupes à charger sont choisis à la connexion (cases) ; la base ne rend que ceux-là. Le filtre « Groupes » (en
+// haut, pour toutes les vues) choisit ceux qui sont montrés parmi eux. Seul « Cap 2027 avec David Lisnard » est rangé
+// par thème (réponses préparées).
+import { NonConnecte, connecte, connecter, deconnecter, groupesDisponibles, suivre } from "./api.js";
+import { actualiser, charger, effacerCache, etat, fixerGroupes, marquesRecentes, noterSuivi } from "./donnees.js";
 import { RUBRIQUES, surligner, trouver } from "./surveillance.js";
 import { vueStats } from "./stats.js";
 import { fermerReponses, nombreReponses, nomTheme, ouvrirReponses, reponsesDu, themesActifs, themesDu } from "./reponses.js";
@@ -19,6 +20,7 @@ const CATEGORIES = { insultant: "Insultant", question: "Question", autre: "Autre
 const SUIVIS = { traite: "Traité", sans_suite: "Sans suite" };
 const GROUPE_DEFAUT = "Cap 2027 avec David Lisnard";  // groupe choisi par défaut, le seul rangé par thème (moderation/reponses.py)
 const SEP = "|";                    // séparateur des groupes choisis dans l'adresse
+const CLE_GROUPES = "moderation:groupes";  // groupes cochés à la dernière connexion (JSON), gardés dans ce navigateur
 
 // ── Petits outils ────────────────────────────────────────────────────────────────────────────────────────────
 function el(balise, attrs = {}, ...enfants) {
@@ -136,10 +138,35 @@ function ecrireAdresse() {
 }
 
 // ── Connexion ────────────────────────────────────────────────────────────────────────────────────────────────
+// Groupes choisis à la connexion : seuls ceux-là sont téléchargés (la base les filtre). La liste vient de la base
+// (fonction moderation_groupes) à chaque affichage de la connexion : un nouveau groupe apparaît sans redéployer.
+// Coché : le choix de la dernière connexion, sinon « Cap 2027 avec David Lisnard ».
+function groupesEnregistres() {
+  let gardes = [];
+  try { gardes = JSON.parse(localStorage.getItem(CLE_GROUPES) || "[]"); } catch { /* rien */ }
+  return Array.isArray(gardes) && gardes.length ? gardes : [GROUPE_DEFAUT];
+}
+async function remplirGroupes() {
+  const zone = $("f-groupes-connexion");
+  // Au premier affichage : le choix gardé ; ensuite, les cases telles que le modérateur les a mises.
+  const premiere = !zone.querySelector("input");
+  const coches = premiere ? new Set(groupesEnregistres()) : new Set([...zone.querySelectorAll("input:checked")].map((i) => i.value));
+  let liste;
+  try {
+    liste = await groupesDisponibles();
+  } catch (e) {
+    console.error(e);
+    zone.replaceChildren(el("p", { class: "pale" }, "Liste des groupes indisponible pour le moment."));
+    return;
+  }
+  zone.replaceChildren(...liste.map((g) => el("label", {},
+    el("input", { type: "checkbox", value: g, checked: coches.has(g) }), el("span", {}, g))));
+}
 function ecranConnexion(texte) {
   $("ecran-site").hidden = true;
   $("ecran-connexion").hidden = false;
   $("prenom").value = prenom();
+  remplirGroupes();
   const e = $("erreur-connexion");
   e.hidden = !texte;
   e.textContent = texte || "";
@@ -149,10 +176,19 @@ function ecranConnexion(texte) {
 $("form-connexion").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const bouton = ev.submitter;
+  const choisis = [...document.querySelectorAll("#f-groupes-connexion input:checked")].map((i) => i.value);
+  if (!choisis.length) {
+    const e = $("erreur-connexion");
+    e.hidden = false;
+    e.textContent = "Cochez au moins un groupe.";
+    return;
+  }
   bouton.disabled = true;
   try {
     await connecter($("mdp").value);
     localStorage.setItem("moderation:prenom", $("prenom").value.trim());
+    localStorage.setItem(CLE_GROUPES, JSON.stringify(choisis));
+    fixerGroupes(choisis);
     $("mdp").value = "";
     demarrer();
   } catch (e) {
@@ -585,7 +621,11 @@ async function demarrer() {
   $("ecran-connexion").hidden = true;
   $("ecran-site").hidden = false;
   $("qui").textContent = prenom() ? `Connecté : ${prenom()}` : "";
+  fixerGroupes(groupesEnregistres());
   lireAdresse();
+  // Le filtre de l'adresse ne prend que des groupes chargés ; à défaut, tous ceux chargés.
+  const gardes = (f.groupes ? f.groupes.split(SEP) : []).filter((g) => etat.groupes.includes(g));
+  f.groupes = (gardes.length ? gardes : etat.groupes).join(SEP);
   if (await charger()) { preparer(); afficher(); }  // affichage immédiat depuis le navigateur
   else afficher();
   synchroniser();  // puis seulement les nouveautés

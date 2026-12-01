@@ -20,10 +20,11 @@ A = [
     dict(id="INEG-03", id_corpus="prises-de-parole-melenchon:instagram:DfhMmkLoQh7:1", priorite=2,
          citation="Quand il y a plus de 10 millions de pauvres, les perturbations économiques mondiales qui paraissent "
                   "éloignées deviennent vite des enjeux de survie quotidienne pour des millions de gens.",
-         autres_versions="« On parle de 9 millions de gens qui sont dans la pauvreté » (18/10/2026)",
+         autres_versions="« On parle de 9 millions de gens qui sont dans la pauvreté » (18/10/2026) ; « 11 millions de pauvres » (Berlin, 27/11/2026)",
          grandeur_testee="Nombre de personnes pauvres en 2024 (Insee)"),
     dict(id="INEG-04", id_corpus="prises-de-parole-melenchon:youtube:80bBtk2lTiI:9", priorite=2,
          citation="Un million de personnes de plus dans la pauvreté, 8 millions de personnes à l'aide alimentaire",
+         autres_versions="« 8 millions à 9 millions de gens à l'aide alimentaire » (Berlin, 27/11/2026)",
          grandeur_testee="Bénéficiaires de l'aide alimentaire sur une année (Insee)"),
     dict(id="INEG-05", id_corpus=PROG, date="2026", support=AEC, priorite=3,
          citation="4 millions d’entre eux ne parviennent pas à se chauffer correctement",

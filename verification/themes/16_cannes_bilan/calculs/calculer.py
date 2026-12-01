@@ -117,6 +117,17 @@ def graphique(d):
     plt.close(fig)
 
 
+def m7(d):
+    """CAN-07 : les effectifs ne figurent pas dans les comptes ; on regarde les charges de personnel."""
+    for a in [2014, 2025]:
+        res("CAN-07", str(a), "Charges de personnel du budget principal", d.perso[a], "M€", str(a), SRC, "M7", "effectifs -20 % depuis 2014")
+    res("CAN-07", "2014 → 2025", "Évolution des charges de personnel (euros courants)", (d.perso[2025] / d.perso[2014] - 1) * 100, "%",
+        "2025", SRC, "M7", "effectifs -20 % (-15 à -18 % à périmètre constant)",
+        "les effectifs ne sont pas publiés dans les comptes ; la masse salariale ne les mesure qu'indirectement")
+    res("CAN-07", "point bas", "Charges de personnel les plus basses depuis 2014", d.perso.loc[2014:].min(), "M€",
+        str(d.perso.loc[2014:].idxmin()), SRC, "M7", "")
+
+
 def main():
     d = comptes()
     m1(d)
@@ -125,6 +136,7 @@ def main():
     m4(d)
     m5()
     m6(d)
+    m7(d)
     graphique(d)
     with open(SORTIE, "w", encoding="utf-8", newline="") as fh:
         wr = csv.DictWriter(fh, fieldnames=list(R[0]))

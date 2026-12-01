@@ -26,6 +26,12 @@ SOURCES = [
     Source("BUDGET-VERT-PLF2026", "Ministère de l'Économie (direction du Budget)", "PLF 2026 — Budget vert : crédits de paiement par programme",
            "A", "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2026-budget-vert/exports/csv",
            "budget/plf2026_budget_vert.csv", ["RET-05"], licence=LO, params={"delimiter": ";"}),
+    Source("EUROSTAT-PROTSOC-VIEILLESSE-UE", "Eurostat", "Dépenses de protection sociale vieillesse et survie, pays de l'UE (spr_exp_func)", "A",
+           EUROSTAT + "spr_exp_func", "eurostat/spr_exp_func_vieillesse_survie_ue.json", ["RET-06"], licence=CCBY,
+           params={"spfunc": ["OLD", "SRV", "OLD_SRV"], "unit": ["MIO_EUR", "PC_GDP"], "sinceTimePeriod": "2021"}),
+    Source("EUROSTAT-DEPENSE-PUBLIQUE-FR", "Eurostat", "Dépense publique totale, France (gov_10a_main, TE)", "A",
+           EUROSTAT + "gov_10a_main", "eurostat/gov_10a_main_te_fr.json", ["RET-06"], licence=CCBY,
+           params={"geo": "FR", "na_item": "TE", "sector": "S13", "unit": ["MIO_EUR", "PC_GDP"], "sinceTimePeriod": "2015"}),
 ]
 
 

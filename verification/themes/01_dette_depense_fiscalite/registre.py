@@ -30,6 +30,9 @@ U = {
  "e125": ("2023-08-30", "article, site NE (Rencontre des entrepreneurs)", "e12580b49ec88c41", "https://www.unenouvelleenergie.fr/david-lisnard-marque-les-esprits-a-la-rencontre-des-entrepreneurs-de-france"),
  "6fdd": ("2026-05-29", "article, site NE", "6fddb9f54cd2b339", "https://www.unenouvelleenergie.fr/pepites-francaises-carcans-francais-david-lisnard-veut-liberer-linnovation"),
  "a2af": ("2026-10-28", "article, site NE (CNEWS / Europe 1)", "a2af493d894d1b7f", "https://www.unenouvelleenergie.fr/david-lisnard-sur-cnews-et-europe-1-je-ne-suis-pas-candidat-pour-un-poste-je-viens-pour-redresser-le-pays/"),
+ "dl10": ("2026-11-10", "vidéo YouTube : DLIVE du 10/11/2026 (transcription automatique)", "prises-de-parole:youtube:pIh7AkOHYcs:1", "https://www.youtube.com/watch?v=pIh7AkOHYcs&t=45s"),
+ "hib0": ("2026-11-15", "vidéo YouTube : « Vous vous souvenez d'Hibernatus ? » (transcription automatique)", "prises-de-parole:youtube:CaeN7irj3Y8:0", "https://www.youtube.com/watch?v=CaeN7irj3Y8&t=0s"),
+ "dlcs": ("2026-11-10", "vidéo YouTube : DLIVE du 10/11/2026 (transcription automatique)", "prises-de-parole:youtube:pIh7AkOHYcs:141", "https://www.youtube.com/watch?v=pIh7AkOHYcs&t=3606s"),
  "beec": ("2026-05-01", "réseaux sociaux, mai 2026", "beec34936acdcb4f", "https://www.facebook.com/lisnard.david"),
 }
 R = [
@@ -93,6 +96,15 @@ R = [
  ("DETTE-22", "mesure", "e90c", "ramener le taux de prélèvements obligatoires à la moyenne de la zone euro à travers une baisse nette de 100 milliards",
   "« IS ramené à 20%, la taxation du capital plafonnée à 22%, et la suppression des impôts de production (C3S et CVAE) » (29/05/2026)",
   "Écart en euros entre le taux de prélèvements français et la moyenne de la zone euro", "oui", 2),
+ ("DETTE-23", "affirmation", "dl10", "Les intérêts de la dette, donc, qui dépasseront les 70 milliards d'euros cette année, avec une dette publique qui augmente de 8 650 euros par seconde, Ce qui nous fait 520 000 euros par minute, ce qui nous fait 31 200 000 euros par heure […] puisque par jour c'est 748 millions d'euros.",
+  "« Pendant que nous nous parlions, ce que nous allons devoir payer en intérêt de la seule dette de l'État a augmenté de 7 570 000 euros » (même émission, en une heure) ; « 40 minutes […] presque 5 millions d'euros d'augmentation des intérêts de la dette » (19/11/2026)",
+  "Hausse de la dette publique (Maastricht) sur un an, en euros par seconde ; intérêts versés par les administrations et charge de la dette de l'État", "oui", 1),
+ ("DETTE-24", "affirmation", "hib0", "Il s'est endormi avec 2,7% de déficit du PIB par rapport à la richesse et il se réveille avec plus de 5% de déficit du PIB.",
+  "Dans la même vidéo : « on se retrouve avec 1 400 milliards de dettes en plus » (vérifié à l'écoute le 01/12/2026 ; la transcription automatique avait omis « 1 » et écrit « 400 milliards »)",
+  "Déficit public en % du PIB, 2016-2017 puis 2025 ; hausse de la dette depuis le 1er trimestre 2017", "oui", 2),
+ ("DETTE-25", "affirmation", "dlcs", "C'est quand même incroyable qu'en France, on paie plus de CSG lorsqu'on est actif que lorsqu'on est inactif.",
+  "« on réduira, on passera de 9,2 à 6,6 […] la CSG sur les actifs » (même émission) ; « j'ai déjà annoncé la baisse de la CSG sur les actifs pour l'aligner sur les inactifs » (14/11/2026)",
+  "Taux de CSG sur les revenus d'activité, les pensions de retraite et les allocations chômage", "oui", 2),
 ]
 w = csv.writer(open(donnees_de(__file__) / "affirmations.csv", "w", encoding="utf-8", newline=""))
 w.writerow(["id", "theme", "type", "citation", "date", "support", "id_corpus", "url_source", "autres_versions",

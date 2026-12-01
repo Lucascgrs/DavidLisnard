@@ -41,6 +41,12 @@ SOURCES = [
     Source("EUROSTAT-INFLATION", "Eurostat", "Indice des prix à la consommation harmonisé, France, moyenne annuelle (prc_hicp_aind)", "A",
            EUROSTAT + "prc_hicp_aind", "eurostat/prc_hicp_aind_fr.json", ["DEC-01"], licence=CCBY,
            params={"geo": "FR", "coicop": "CP00", "unit": "INX_A_AVG", "sinceTimePeriod": "2010"}),
+    Source("EUROSTAT-INVESTISSEMENT-SECTEURS", "Eurostat", "Investissement public (formation brute de capital fixe, P51G) par sous-secteur (gov_10a_main)",
+           "A", EUROSTAT + "gov_10a_main", "eurostat/gov_10a_main_investissement_secteurs.json", ["DEC-04"], licence=CCBY,
+           params={"na_item": "P51G", "unit": "MIO_EUR", "sector": ["S13", "S1311", "S1312", "S1313", "S1314"], "sinceTimePeriod": "1995"}),
+    Source("EUROSTAT-INVESTISSEMENT-DEFENSE", "Eurostat", "Investissement public par fonction (COFOG), France : total et défense (gov_10a_exp)",
+           "A", EUROSTAT + "gov_10a_exp", "eurostat/gov_10a_exp_investissement_defense_fr.json", ["DEC-04"], licence=CCBY,
+           params={"geo": "FR", "na_item": "P51G", "unit": "MIO_EUR", "sector": "S13", "cofog99": ["TOTAL", "GF02"], "sinceTimePeriod": "1995"}),
 ]
 
 

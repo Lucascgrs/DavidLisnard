@@ -34,7 +34,16 @@ async function demander(chemin, { methode = "GET", corps, entetes = {}, signal }
 
 const memoire = new Map();
 
-/** « meta » ou « cube », calculés à la publication (commentaires/export.py). Gardés le temps de la visite. */
+/** « themes » est découpé à la publication (export.decouper_themes) : un en-tête et des morceaux, réassemblés ici. */
+async function lireThemes() {
+  const lignes = await (await demander("syntheses?nom=like.themes*&select=nom,donnees")).json();
+  const tete = lignes.find((l) => l.nom === "themes")?.donnees;
+  if (!tete) return undefined;
+  const morceaux = lignes.filter((l) => l.nom.startsWith("themes.")).sort((a, b) => a.donnees.ordre - b.donnees.ordre);
+  return { ...tete, themes: morceaux.flatMap((m) => m.donnees.themes) };
+}
+
+/** « meta », « cube » ou « themes », calculés à la publication (commentaires/export.py). Gardés le temps de la visite. */
 export function synthese(nom) {
   if (!memoire.has(nom)) {
     memoire.set(nom, (async () => {
@@ -43,8 +52,9 @@ export function synthese(nom) {
         const garde = JSON.parse(sessionStorage.getItem(cle) || "null");
         if (garde && Date.now() - garde.t < 10 * 60 * 1000) return garde.d;
       } catch { /* stockage indisponible : on relit */ }
-      const r = await demander(`syntheses?nom=eq.${nom}&select=donnees`);
-      const d = (await r.json())[0]?.donnees;
+      const d = nom === "themes"
+        ? await lireThemes()
+        : (await (await demander(`syntheses?nom=eq.${nom}&select=donnees`)).json())[0]?.donnees;
       if (!d) throw new Error(`synthèse ${nom} absente`);
       try { sessionStorage.setItem(cle, JSON.stringify({ t: Date.now(), d })); } catch { /* trop gros ou interdit */ }
       return d;

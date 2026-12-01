@@ -29,6 +29,14 @@ A = [
     dict(id="ECO-05", id_corpus="36ef214f9db258f7", priorite=2,
          citation="Celle de la recherche publique : la France y consacre 2,2 % du PIB contre 3,1 % en Allemagne et 3,5 % aux États-Unis",
          grandeur_testee="Dépense intérieure de R&D (totale et publique) en % du PIB (Eurostat)"),
+    dict(id="ECO-06", id_corpus="prises-de-parole:instagram:DfO3tagI976:0", priorite=1,
+         citation="Une activité en réalité en récession, moins 0,2 au premier trimestre, 0 au deuxième trimestre, moins 0 au troisième trimestre. Donc on produit moins, une croissance qui s'écroule",
+         autres_versions="Transcription automatique : le chiffre du 3e trimestre est mal transcrit (« moins 0 »)",
+         grandeur_testee="Croissance trimestrielle du PIB en volume, corrigée des variations saisonnières (Eurostat, données Insee)"),
+    dict(id="ECO-07", id_corpus="prises-de-parole:youtube:CaeN7irj3Y8:1", priorite=2,
+         citation="Et on vient de passer derrière l'Espagne en industrie manufacturier.",
+         autres_versions="Même vidéo sur Instagram (15/11/2026)",
+         grandeur_testee="Part de l'industrie manufacturière dans la valeur ajoutée, France et Espagne, 2000-2025 (Eurostat)"),
 ]
 
 if __name__ == "__main__":

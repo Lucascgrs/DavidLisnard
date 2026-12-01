@@ -1,6 +1,6 @@
 # Dette, dépense publique et fiscalité : analyse et verdicts
 
-**En bref.** Sur 19 affirmations chiffrées, Lisnard a raison sur l'essentiel du diagnostic. La France a la dépense
+**En bref.** Sur 22 affirmations chiffrées, Lisnard a raison sur l'essentiel du diagnostic. La France a la dépense
 publique et les prélèvements parmi les plus élevés du monde développé. Sa dette a augmenté bien plus vite que sa
 richesse depuis 2017. Les intérêts dépassent de loin le budget de la Justice. L'impôt sur le revenu et les droits de
 succession sont très concentrés. Mais il pousse presque toujours le chiffre ou le classement d'un cran :
@@ -8,7 +8,11 @@ succession sont très concentrés. Mais il pousse presque toujours le chiffre ou
 - « record du monde » là où la France est 1re ou 2e selon l'année et la source ;
 - « premier poste de l'État » un an trop tôt et en mélangeant deux périmètres ;
 - « 60 % » de taxes sur le carburant au lieu de 45 à 57 % ;
-- « record absolu par habitant » pour des dépenses sociales qui sont 8es par habitant.
+- « record absolu par habitant » pour des dépenses sociales qui sont 8es par habitant ;
+- une dette qui augmenterait de « 8 650 € par seconde » quand le rythme réel sur un an est d'environ 5 650 €.
+
+Nouveau en novembre 2026 : il a raison de dire que les actifs paient plus de CSG que les retraités et les chômeurs,
+et que le déficit est repassé au-dessus de 5 % du PIB.
 
 Sur ses mesures, les ordres de grandeur annoncés sont cohérents : 200 Md€ représentent bien 7 points de PIB et environ
 370 € par mois et par salarié. Une phrase est fausse : après ces économies, la France ne resterait pas « le pays à la
@@ -16,15 +20,15 @@ dépense la plus élevée d'Europe ».
 
 | Verdict | Nombre | Affirmations |
 | --- | --- | --- |
-| Exact | 6 | DETTE-02, 05, 06, 15, 16, 17 |
-| Plutôt exact | 6 | DETTE-01, 03, 08, 11, 13, 19 |
-| Trompeur | 4 | DETTE-04, 07, 09, 12 |
+| Exact | 7 | DETTE-02, 05, 06, 15, 16, 17, 25 |
+| Plutôt exact | 7 | DETTE-01, 03, 08, 11, 13, 19, 24 |
+| Trompeur | 5 | DETTE-04, 07, 09, 12, 23 |
 | Faux | 3 | DETTE-10, 14, 18 |
 | Opinion ou promesse | 3 | DETTE-20, 21, 22 (faits sous-jacents vérifiés, chiffrages = estimations) |
 
 Les chiffres cités ci-dessous viennent de `calculs/resultats.csv`. Le détail de chaque calcul est dans
 `calculs/METHODE.md` (section indiquée entre crochets), et les fichiers d'origine sont dans `brut/` (catalogue :
-`sources.csv`). Données téléchargées le 14/11/2026.
+`sources.csv`). Données téléchargées le 14/11/2026 (DETTE-23 à 25 : ajoutées le 01/12/2026).
 
 ![Dépense publique, France, Finlande et moyenne de l'UE](calculs/graphiques/depense_publique_ue.png)
 
@@ -277,6 +281,50 @@ Les chiffres cités ci-dessous viennent de `calculs/resultats.csv`. Le détail d
 
 - En 2025, l'écart avec la zone euro est de 4,7 points de PIB (46,0 % contre 41,3 %, Eurostat). Le combler
   demanderait environ 140 Md€ à PIB inchangé, pas 100 Md€. Avec 100 Md€, il resterait environ 1,4 point d'écart.
+
+## DETTE-23 — « Les intérêts de la dette […] dépasseront les 70 milliards d'euros cette année, avec une dette publique qui augmente de 8 650 euros par seconde […] par jour c'est 748 millions d'euros » (10/11/2026, DLive)
+
+**Verdict : trompeur.** Confiance : forte. [M23]
+
+- Sur les douze derniers mois connus (2e trimestre 2025 → 2e trimestre 2026), la dette publique a augmenté de
+  178,4 Md€, soit 5 652 € par seconde et 488 M€ par jour. Sur l'année 2025, la hausse est de 4 880 € par seconde.
+- 8 650 € par seconde (environ 273 Md€ par an) n'a été atteint qu'en 2020, l'année du Covid (8 760 € par seconde).
+  On retrouve aussi ce rythme en ne regardant que le 1er semestre 2026 (8 582 € par seconde une fois annualisé),
+  mais le premier semestre est toujours plus fort que le reste de l'année : le même calcul donnait 7 039 € par
+  seconde au 1er semestre 2025, pour 4 880 € sur l'année entière.
+- Les intérêts : les administrations publiques ont versé 65,7 Md€ d'intérêts en 2025 et 72,8 Md€ sur les douze mois
+  à mi-2026. « Plus de 70 milliards » est donc exact pour l'ensemble des administrations. Pour l'État seul, la charge
+  de la dette est de 61,6 Md€ en 2026 (prévision révisée) et de 71,9 Md€ prévus pour 2027. Son propre compteur
+  (7 570 000 € d'intérêts de l'État en une heure) correspond à 66,4 Md€ par an.
+- Conclusion : la dette augmente très vite, et la charge des intérêts dépasse bien 70 Md€ pour l'ensemble des
+  administrations. Mais la vitesse annoncée est grossie d'environ 50 % par rapport au rythme réel sur un an.
+
+## DETTE-24 — « Il s'est endormi avec 2,7 % de déficit du PIB […] et il se réveille avec plus de 5 % de déficit du PIB » (15/11/2026, vidéo « Hibernatus »)
+
+**Verdict : plutôt exact.** Confiance : forte. [M24]
+
+- Dans la série actuelle d'Eurostat, le déficit public était de 3,8 % du PIB en 2016 et de 3,4 % en 2017. Il est
+  descendu à 2,3 % en 2018 et à 2,4 % en 2019, puis il est de 5,1 % en 2025. « Plus de 5 % » est exact.
+- Le point de départ de 2,7 % est plus bas que la série actuelle pour 2016-2017 : la dégradation réelle depuis 2017
+  est de 1,7 point (3,4 % → 5,1 %), un peu moins que les 2,3 points qu'implique sa phrase. Les premières estimations
+  publiées en 2018 pour 2017 étaient plus basses que la série actuelle (révisions non recalculées ici).
+- Dans la même vidéo, il dit « 1 400 milliards de dettes en plus » (vérifié à l'écoute le 01/12/2026 ; la
+  transcription automatique avait omis le « 1 » et écrit « 400 milliards »). La dette a augmenté de 1 339,5 Md€ du
+  1er trimestre 2017 au 2e trimestre 2026 : son chiffre est juste, à un arrondi près.
+- Conclusion : le constat (un déficit revenu au-dessus de 5 % après être passé sous 3 %) est juste ; le point de
+  départ est un peu flatteur pour sa démonstration.
+
+## DETTE-25 — « C'est quand même incroyable qu'en France, on paie plus de CSG lorsqu'on est actif que lorsqu'on est inactif » (10/11/2026, DLive)
+
+**Verdict : exact.** Confiance : forte. [M25]
+
+- La CSG est de 9,2 % sur les salaires et revenus d'activité. Sur les pensions de retraite, elle est au plus de
+  8,3 % (taux normal), et de 6,6 % au taux médian, 3,8 % au taux réduit, 0 pour les plus modestes. Sur les
+  allocations chômage, elle est de 6,2 % au taux normal (service-public.gouv.fr, page vérifiée le 01/12/2026).
+- Sa mesure, « passer de 9,2 à 6,6 », revient à aligner les actifs sur le taux médian des retraités. Son coût n'est
+  pas chiffré dans ses interventions.
+- Nuance : l'assiette diffère un peu (98,25 % du salaire brut pour les salariés, 100 % de la pension brute) ; cela
+  ne change pas le sens de la comparaison.
 
 ---
 

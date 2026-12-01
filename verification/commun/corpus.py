@@ -16,6 +16,7 @@ from pathlib import Path
 from .personnes import personne as fiche
 
 BUCKET = "rag-politique-sources"
+LOT_ORIGINE_LISNARD = "2026-11-12"
 
 
 def client():
@@ -43,9 +44,11 @@ def telecharger_corpus(cle: str | None = None) -> list[Path]:
             if len(morceaux) != 4 or morceaux[2] not in p.partis_r2 or not cle_r2.endswith(".parquet"):
                 continue
             type_source = morceaux[1]
-            # un seul lot par type chez Nouvelle Énergie (nom d'origine) ; plusieurs lots par type ailleurs
+            # Nouvelle Énergie : le premier lot (2026-11-12) garde son nom d'origine (<type>.parquet) ; les lots suivants,
+            # comme ailleurs, sont nommés <type>__<lot>.parquet (sinon ils s'écraseraient l'un l'autre)
             lot = Path(morceaux[-1]).stem
-            local = CORPUS / (f"{type_source}.parquet" if p.cle == "lisnard" else f"{type_source}__{lot}.parquet")
+            local = CORPUS / (f"{type_source}.parquet" if p.cle == "lisnard" and lot == LOT_ORIGINE_LISNARD
+                              else f"{type_source}__{lot}.parquet")
             octets = s3.get_object(Bucket=BUCKET, Key=cle_r2)["Body"].read()
             local.write_bytes(octets)
             inventaire.append({"fichier": local.name, "cle_r2": cle_r2, "bucket": BUCKET, "octets": len(octets),

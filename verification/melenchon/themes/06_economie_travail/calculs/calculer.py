@@ -160,7 +160,110 @@ def main():
           "€", "2026", "EUROSTAT-SMIC-PAYS", "M12", "1 700 € net",
           f"ESTIMATION, non fiable à 100 % : SMIC brut {brut:.0f} € ; 1 700 € net = hausse d'environ "
           f"{(1700 / net - 1) * 100:.0f} %", 0)
+
+    investissement_et_allemagne()
     C.ecrire()
+
+
+def investissement_et_allemagne():
+    """ECO-13 (investissement « effondré », « récession »), ECO-14 (investissement des entreprises « en chute depuis
+    2 ans », communiqué LFI), ECO-15 (Allemagne, « trois années de récession »)."""
+    q = L.eurostat(B / "eurostat/namq_10_gdp_fr_pib_fbcf.json").pivot_table(index="time", columns=["na_item", "unit"],
+                                                                               values="valeur")
+    src = "EUROSTAT-PIB-FBCF-TRIM"
+    vol = q[("P51G", "CLV10_MEUR")]
+    pic = vol.loc["2022-Q1":].idxmax()
+    dernier = vol.index.max()
+    C.res("ECO-13", f"{pic} → {dernier}", "Investissement total (FBCF en volume), recul depuis le point haut",
+          (vol[dernier] / vol[pic] - 1) * 100, "%", dernier[:4], src, "M13", "« effondré »",
+          f"point haut au {pic} ; FBCF {vol[pic] / 1e3:.1f} → {vol[dernier] / 1e3:.1f} Md€ de 2010 par trimestre")
+    un_an = f"{int(dernier[:4]) - 1}{dernier[4:]}"
+    C.res("ECO-13", f"{un_an} → {dernier}", "Investissement total (FBCF en volume), sur un an", (vol[dernier] / vol[un_an] - 1) * 100,
+          "%", dernier[:4], src, "M13", "« effondré »")
+    pib = q[("B1GQ", "CLV_PCH_PRE")]
+    for t in ["2026-Q1", "2026-Q2", "2026-Q3"]:
+        C.res("ECO-13", t, "Croissance du PIB en volume par rapport au trimestre précédent", pib[t], "%", "2026", src, "M13",
+              "« nous entrons en récession »", decimales=1)
+    # ECO-14 : investissement des sociétés non financières, valeur, et volume estimé avec le prix de l'investissement total
+    snf = L.eurostat(B / "eurostat/nasq_10_nf_tr_fr_snf_fbcf.json").set_index("time").valeur
+    prix = q[("P51G", "CP_MEUR")] / q[("P51G", "CLV10_MEUR")]
+    fin = snf.index.max()
+    debut = f"{int(fin[:4]) - 2}{fin[4:]}"
+    C.res("ECO-14", f"{debut} → {fin}", "Investissement des sociétés non financières, en valeur", (snf[fin] / snf[debut] - 1) * 100, "%",
+          fin[:4], "EUROSTAT-FBCF-SNF-TRIM", "M14", "« en chute depuis 2 ans »",
+          f"{snf[debut] / 1e3:.1f} → {snf[fin] / 1e3:.1f} Md€ par trimestre")
+    reel = snf / prix
+    C.res("ECO-14", f"{debut} → {fin}", "Investissement des sociétés non financières, en volume (estimation)",
+          (reel[fin] / reel[debut] - 1) * 100, "%", fin[:4], "EUROSTAT-FBCF-SNF-TRIM ; EUROSTAT-PIB-FBCF-TRIM", "M14",
+          "« en chute depuis 2 ans »",
+          "ESTIMATION, non fiable à 100 % : valeur divisée par le prix de l'investissement total (pas de série en volume "
+          "par secteur chez Eurostat)")
+    # ECO-15 : Allemagne
+    c = L.eurostat(B / "eurostat/croissance_pib_pays.json").pivot_table(index="time", columns="geo", values="valeur")
+    for an in ["2023", "2024", "2025"]:
+        C.res("ECO-15", f"Allemagne, {an}", "Croissance annuelle du PIB en volume", c.loc[an, "DE"], "%", an, "EUROSTAT-CROISSANCE",
+              "M15", "trois années de récession", f"France : {c.loc[an, 'FR']} %", 1)
+    graphiques_investissement(vol, snf / prix, c)
+
+
+def graphiques_investissement(vol, snf_reel, c):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
+                         "axes.edgecolor": "#b9b8b3", "xtick.color": "#52514e", "ytick.color": "#52514e"})
+    g = C.ici / "graphiques"
+    g.mkdir(exist_ok=True)
+    base = "2023-Q4"
+    t = [x for x in vol.index if x >= "2022-Q1"]
+    fig, ax = plt.subplots(figsize=(8, 4.4), dpi=200)
+    for serie, nom, coul in [(vol, "Investissement total (volume)", "#2a78d6"),
+                             (snf_reel, "Investissement des entreprises (volume estimé)", "#1baf7a")]:
+        s = serie.loc[t] / serie[base] * 100
+        ax.plot(range(len(t)), s.values, color=coul, lw=2.2, label=nom)
+        fin = s.dropna()
+        ax.text(len(fin) - 0.6, fin.iloc[-1] + 0.25, f"{fin.iloc[-1]:.1f}".replace(".", ","), va="center", fontsize=8.5,
+                color="#0b0b0b")
+    ax.axhline(100, color="#8a8984", lw=0.8, ls=":")
+    ax.set_xticks(range(0, len(t), 2))
+    ax.set_xticklabels([t[i].replace("-Q", "\nT") for i in range(0, len(t), 2)], fontsize=8)
+    ax.set_ylabel(f"indice, {base.replace('-Q', ' T')} = 100")
+    ax.set_ylim(92, 104)
+    ax.legend(frameon=False, loc="lower left", fontsize=8.5)
+    ax.grid(axis="y", color="#e4e3df", lw=0.8)
+    ax.set_axisbelow(True)
+    ax.set_title("Investissement en France depuis 2022 : un recul en 2026, pas un effondrement", loc="left", fontsize=11.5,
+                 color="#0b0b0b")
+    fig.text(0.01, 0.01, "FBCF, corrigée des variations saisonnières. Entreprises : sociétés non financières, valeur divisée par le "
+             "prix de l'investissement total (estimation).\nSource : Eurostat (namq_10_gdp, nasq_10_nf_tr), données de l'Insee.",
+             fontsize=7.5, color="#52514e")
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    fig.savefig(g / "investissement_france_2022_2026.png")
+    plt.close(fig)
+    # Allemagne et France, croissance annuelle
+    ans = [a for a in c.index if a >= "2022"]
+    fig, ax = plt.subplots(figsize=(7.5, 4.2), dpi=200)
+    x = range(len(ans))
+    for k, (geo, nom, coul) in enumerate([("DE", "Allemagne", "#2a78d6"), ("FR", "France", "#b9cde8")]):
+        v = [c.loc[a, geo] for a in ans]
+        ax.bar([i + (k - 0.5) * 0.38 for i in x], v, width=0.36, color=coul, label=nom)
+        for i, y in zip(x, v):
+            ax.text(i + (k - 0.5) * 0.38, y + (0.06 if y >= 0 else -0.22), f"{y:+.1f}".replace(".", ",").replace("+0,0", "0,0"),
+                    ha="center", fontsize=8.5)
+    ax.axhline(0, color="#52514e", lw=0.8)
+    ax.set_ylim(-1.4, 3.1)
+    ax.set_xticks(list(x))
+    ax.set_xticklabels(ans)
+    ax.set_ylabel("croissance du PIB en volume, %")
+    ax.legend(frameon=False, fontsize=8.5)
+    ax.grid(axis="y", color="#e4e3df", lw=0.8)
+    ax.set_axisbelow(True)
+    ax.set_title("Allemagne : une année de récession (2023), puis la stagnation", loc="left", fontsize=11.5, color="#0b0b0b")
+    fig.text(0.01, 0.01, "Il dit « trois années de récession » (Berlin, 27/11/2026). Source : Eurostat, nama_10_gdp.", fontsize=7.5,
+             color="#52514e")
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.savefig(g / "croissance_allemagne_france.png")
+    plt.close(fig)
 
 
 if __name__ == "__main__":

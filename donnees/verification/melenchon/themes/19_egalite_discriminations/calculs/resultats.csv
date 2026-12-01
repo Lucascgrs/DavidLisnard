@@ -2,3 +2,10 @@ affirmation,variante,grandeur,valeur,unite,annee,chiffre_annonce,sources,methode
 EGAL-01,"secteur privé, 2024",Écart de revenu salarial moyen (femmes par rapport aux hommes),21.8,%,2024,22 %,INSEE-FOCUS-ECARTS-SALAIRE-2024,M1,à temps de travail égal (équivalent temps plein) : 14.0 %
 EGAL-02,mai 2017,"Rang de la France (droits LGBTI, lois et politiques)",5.0,rang,2017,cinquième,ILGA-RAINBOW-MAP-2017,M2,"après Malte, la Norvège, le Royaume-Uni et la Belgique"
 EGAL-02,mai 2026,"Rang de la France (droits LGBTI, lois et politiques)",15.0,rang,2026,quinzième,ILGA-RAINBOW-MAP-2026,M2,"sur 49 pays, score de 60 %"
+EGAL-03,2015,Part des femmes parmi les personnes à temps partiel (15-64 ans),79.1,%,2015,80 %,EUROSTAT-TEMPS-PARTIEL,M3,3800 milliers de femmes sur 4802 milliers (salariés et non-salariés)
+EGAL-03,2024,Part des femmes parmi les personnes à temps partiel (15-64 ans),76.2,%,2024,80 %,EUROSTAT-TEMPS-PARTIEL,M3,3628 milliers de femmes sur 4762 milliers (salariés et non-salariés)
+EGAL-03,2025,Part des femmes parmi les personnes à temps partiel (15-64 ans),74.7,%,2025,80 %,EUROSTAT-TEMPS-PARTIEL,M3,3639 milliers de femmes sur 4874 milliers (salariés et non-salariés)
+EGAL-04,1998,Part des naissances hors mariage,41.7,%,1998,un sur dix (1958) → 60 % aujourd'hui,EUROSTAT-NAISSANCES-HORS-MARIAGE,M4,
+EGAL-04,2022,Part des naissances hors mariage,65.2,%,2022,un sur dix (1958) → 60 % aujourd'hui,EUROSTAT-NAISSANCES-HORS-MARIAGE,M4,"baisse brutale entre 2022 et 2023, probablement une rupture de série (non documentée ici)"
+EGAL-04,2023,Part des naissances hors mariage,58.5,%,2023,un sur dix (1958) → 60 % aujourd'hui,EUROSTAT-NAISSANCES-HORS-MARIAGE,M4,"baisse brutale entre 2022 et 2023, probablement une rupture de série (non documentée ici)"
+EGAL-04,2024,Part des naissances hors mariage,59.7,%,2024,un sur dix (1958) → 60 % aujourd'hui,EUROSTAT-NAISSANCES-HORS-MARIAGE,M4,

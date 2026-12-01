@@ -9,14 +9,17 @@ PIB, que la moyenne des administrations locales de l'UE (11,3 % contre 11,2 %). 
 n'apparaissent qu'en ajoutant les Länder allemands et les communautés autonomes espagnoles, c'est-à-dire des États
 fédérés.
 
+Nouveau en novembre 2026 : les collectivités portent un peu plus de la moitié de l'investissement public (53 % en
+2025, 58 % hors défense), nettement plus que dans la moyenne de l'UE (43 %), mais pas « 70 % ».
+
 | Verdict | Nombre | Affirmations |
 | --- | --- | --- |
 | Exact | 1 | DEC-02 |
 | Plutôt exact | 1 | DEC-01 |
-| Trompeur | 1 | DEC-03 |
+| Trompeur | 2 | DEC-03, 04 |
 
 Chiffres : `calculs/resultats.csv`. Méthode : `calculs/METHODE.md`. Fichiers : `brut/`, `sources.csv`. Données du
-14/11/2026.
+14/11/2026 (DEC-04 : 01/12/2026).
 
 ---
 
@@ -63,3 +66,19 @@ Chiffres : `calculs/resultats.csv`. Méthode : `calculs/METHODE.md`. Fichiers : 
 - Son argument de fond, une France très centralisée, reste défendable : dans les pays fédéraux, les États fédérés
   gèrent une grande partie de la dépense. Mais il compare des choses différentes. Le dossier du collègue faisait la
   même remarque.
+
+## DEC-04 — « Les collectivités […] représentent 70 % de l'investissement public » (23/11/2026, Public Sénat)
+
+**Verdict : trompeur.** Confiance : forte. [M4]
+
+- En 2025, les administrations publiques locales ont investi 70,7 Md€ sur 132,2 Md€ d'investissement public, soit
+  53,5 %. La part n'a jamais dépassé 55 % depuis 1995 (55,0 % en 2007).
+- En retirant l'investissement de défense (10,0 Md€ en 2024), la part des collectivités dans l'investissement civil
+  monte à 58,2 %. On reste loin de 70 %.
+- Son argument de fond tient : les collectivités sont le premier investisseur public, et leur poids est bien plus
+  élevé en France que dans la moyenne de l'UE (42,9 % en 2024 pour les administrations locales seules) ; en Allemagne,
+  35,2 %. Réduire leur capacité d'autofinancement pèse donc sur l'investissement public.
+- Conclusion : la réalité va dans son sens, mais le chiffre est grossi : un peu plus de la moitié, pas 70 %.
+
+![Part des collectivités dans l'investissement public](calculs/graphiques/investissement_public_local.png)
+

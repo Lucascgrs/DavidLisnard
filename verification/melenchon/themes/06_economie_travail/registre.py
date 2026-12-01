@@ -59,6 +59,18 @@ A = [
     dict(id="ECO-12", type="mesure", id_corpus=PROG, date="2026", support=AEC, priorite=1,
          citation="Augmenter immédiatement le SMIC à 1 700 € net mensuel et les minima sociaux",
          grandeur_testee="SMIC mensuel brut en 2026 et hausse impliquée", verifiable="partiellement"),
+    dict(id="ECO-13", id_corpus="complements:youtube:EzPlwo39AJ8:72", priorite=1,
+         citation="En France, l'investissement s'est effondré et maintenant c'est nous qui entrons en récession.",
+         autres_versions="Communiqué du groupe LFI, 23/11/2026 : « Depuis 2 ans les investissements des entreprises sont en "
+                         "chute dans le pays, l'industrie est en berne » (voir ECO-14)",
+         grandeur_testee="Investissement total (FBCF en volume) et croissance trimestrielle du PIB, France, 2024-2026 (Eurostat)"),
+    dict(id="ECO-14", id_corpus="complements:flux:941d5d780522588e", priorite=2,
+         support="communiqué du groupe LFI à l'Assemblée nationale (site de la France insoumise)",
+         citation="Depuis 2 ans les investissements des entreprises sont en chute dans le pays, l'industrie est en berne.",
+         grandeur_testee="Investissement des sociétés non financières (FBCF, valeur et volume estimé), France, 2024-2026 (Eurostat)"),
+    dict(id="ECO-15", id_corpus="complements:youtube:EzPlwo39AJ8:72", priorite=2,
+         citation="Les Allemands se sont tapés trois années de récession et ils vont sortir comment? En mettant 130 milliards dans l'économie d'armement.",
+         grandeur_testee="Croissance annuelle du PIB de l'Allemagne en volume, 2023-2025 (Eurostat)"),
 ]
 
 if __name__ == "__main__":

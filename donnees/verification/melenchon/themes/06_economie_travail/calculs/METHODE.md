@@ -67,3 +67,24 @@ chiffres lus dans les documents sont dans `LUS`, avec la phrase exacte vérifié
 
 - Entrée : `EUROSTAT-SMIC-PAYS` (SMIC brut, 1er semestre 2026). Le net est estimé en retirant 20,95 % de
   cotisations salariales (taux moyen au niveau du SMIC). **Estimation, non fiable à 100 %.**
+
+## M13 — « L'investissement s'est effondré », « nous entrons en récession » (`ECO-13`)
+
+- Entrée : `EUROSTAT-PIB-FBCF-TRIM` (PIB et formation brute de capital fixe, France, trimestriel, CVS-CJO : volume
+  aux prix de 2010, valeur, évolution trimestrielle ; dernier trimestre connu : 3e trimestre 2026).
+- Calcul : recul de la FBCF en volume depuis son point haut (depuis 2022) et sur un an ; croissance du PIB des trois
+  trimestres de 2026.
+
+## M14 — « Depuis 2 ans les investissements des entreprises sont en chute » (`ECO-14`) — ESTIMATION
+
+- Entrées : `EUROSTAT-FBCF-SNF-TRIM` (FBCF des sociétés non financières, valeur, CVS) ; `EUROSTAT-PIB-FBCF-TRIM`.
+- Calcul : évolution sur deux ans (même trimestre) en valeur ; en volume, la valeur est divisée par le prix de
+  l'investissement total (valeur / volume de la FBCF de toute l'économie).
+- **Estimation, non fiable à 100 %** : Eurostat ne publie pas de série en volume par secteur ; le prix de
+  l'investissement des entreprises peut différer de celui de l'investissement total.
+
+## M15 — « Trois années de récession » en Allemagne (`ECO-15`)
+
+- Entrée : `EUROSTAT-CROISSANCE` (croissance annuelle du PIB en volume, déjà téléchargée pour ECO-02).
+- Calcul : lecture directe de 2023, 2024 et 2025 pour l'Allemagne et la France.
+

@@ -2,3 +2,9 @@ affirmation,variante,grandeur,valeur,unite,annee,chiffre_annonce,sources,methode
 DEC-01,maires en fonction,Part des maires de 60 ans ou plus,53.7,%,2026,80 % ont la soixantaine et plus,RNE-MAIRES,M1,34845 maires ; âge au jour du débat (27/08/2026)
 DEC-01,maires en fonction,Part des maires retraités (catégorie « ancien … »),36.2,%,2026,80 % sont partis en retraite,RNE-MAIRES,M1,
 DEC-01,maires en fonction,Part des maires de 60 ans ou plus et retraités,35.4,%,2026,80 %,RNE-MAIRES,M1,
+DEC-02,"France, 2023",Investissement des administrations locales / investissement public total,52.8,%,2023,près de 60 %,EUROSTAT-INVESTISSEMENT-SECTEURS,M2,63.3 Md€ sur 119.8 Md€
+DEC-02,"France, 2024",Investissement des administrations locales / investissement public total,53.6,%,2024,près de 60 %,EUROSTAT-INVESTISSEMENT-SECTEURS,M2,68.4 Md€ sur 127.5 Md€
+DEC-02,"France, 2025",Investissement des administrations locales / investissement public total,53.5,%,2025,près de 60 %,EUROSTAT-INVESTISSEMENT-SECTEURS,M2,70.7 Md€ sur 132.2 Md€
+DEC-02,"France, 2024, hors défense",Investissement local / investissement public civil,58.2,%,2024,près de 60 %,EUROSTAT-INVESTISSEMENT-SECTEURS ; EUROSTAT-INVESTISSEMENT-DEFENSE,M2,
+DEC-02,"UE à 27, 2024",Investissement local / investissement public total,42.9,%,2024,,EUROSTAT-INVESTISSEMENT-SECTEURS,M2,
+DEC-02,"France, 2026-Q2",Dette des administrations locales / dette publique,7.7,%,2026,"environ 7,6 %",EUROSTAT-DETTE-LOCALE-TRIM,M2,277.3 Md€ sur 3595.5 Md€

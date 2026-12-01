@@ -19,7 +19,7 @@ ACCROCHES = {
     "04": "Le décompte des organismes publics est exact, mais la présentation des agences prête à confusion et "
           "trois chiffres n'ont pas de source.",
     "05": "Proche des chiffres officiels sur la dette locale et les dotations ; sa comparaison européenne mélange "
-          "communes et États fédérés.",
+          "communes et États fédérés, et les collectivités font 53 % de l'investissement public, pas 70 %.",
     "06": "Les grandes lignes du diagnostic sont confirmées, mais deux chiffres sont loin des données ou mal étiquetés.",
     "07": "Les difficultés d'accès aux soins sont réelles, mais ses chiffres les grossissent systématiquement.",
     "08": "La baisse du niveau est réelle, mais la France n'est pas « dernière d'Europe » et ses chiffres de dépense "
@@ -70,9 +70,17 @@ ECARTS = {
 FIGURES = {
     "DETTE-01": ("depense_publique_ue.png", "Dépense publique en % du PIB : France, Finlande et moyenne de l'UE."),
     "DETTE-03": ("charge_dette_2026.png", "Intérêts de la dette et grandes missions de l'État en 2026."),
+    "DETTE-23": ("dette_par_seconde.png", "Hausse de la dette publique, en euros par seconde, chaque année depuis 2017."),
+    "DETTE-24": ("deficit_2012_2025.png", "Déficit public de la France en % du PIB, 2012-2025."),
     "SECU-01": ("violences_2016_2025.png", "Violences et homicides enregistrés, base 100 en 2017."),
     "IMMI-01": ("premiers_titres_motifs.png", "Premiers titres de séjour délivrés, par motif."),
+    "DEC-04": ("investissement_public_local.png", "Part des collectivités dans l'investissement public, 1995-2025."),
+    "IMMI-06": ("naissances_1998_2025.png", "Naissances vivantes en France depuis 1998."),
+    "ECO-06": ("pib_trimestriel_2023_2026.png", "Croissance du PIB français, trimestre par trimestre, depuis 2023."),
+    "ECO-07": ("industrie_manufacturiere_4_pays.png",
+               "Poids de l'industrie manufacturière : France, Espagne, Italie, Allemagne, 2000-2025."),
     "ECO-03": ("productivite_2010_2024.png", "Productivité horaire depuis 2010."),
+    "RET-06": ("retraites_ue_2024.png", "Dépenses de retraite (vieillesse et réversion) en % du PIB, pays de l'UE, 2024."),
     "LOG-01": ("logements_commences.png", "Logements commencés par an."),
     "NRJ-05": ("prix_electricite_entreprises.png",
                "Prix de l'électricité des entreprises françaises en 2024, selon leur consommation."),
@@ -218,6 +226,28 @@ LECTURE = {
                "environ 140 Md€, pas 100.",
         barres=_b("Baisse de prélèvements nécessaire", "Md€",
                   ("Il annonce", "100", "dit"), ("Pour atteindre la moyenne de la zone euro", "140", "fait"))),
+    "DETTE-23": dict(
+        resume="La dette a augmenté de 5 652 € par seconde sur les douze derniers mois connus, pas de 8 650 € : ce "
+               "rythme n'a été atteint qu'en 2020, l'année du Covid. Les intérêts dépassent bien 70 Md€ pour "
+               "l'ensemble des administrations.",
+        ecart="gonfle",
+        barres=_b("Hausse de la dette publique", "€ par seconde",
+                  ("Il annonce", "8 650", "dit"), ("12 mois à mi-2026", "5 652", "fait"), ("Année 2025", "4 880", "fait"),
+                  ("2020, année du Covid", "8 760", "repere"))),
+    "DETTE-24": dict(
+        resume="Le déficit est bien de 5,1 % du PIB en 2025. Le point de départ est un peu bas : 3,4 % en 2017 dans "
+               "la série actuelle, même s'il est descendu à 2,3 % en 2018. Ses « 1 400 milliards de dettes en plus » "
+               "sont justes (+1 339,5 Md€ depuis début 2017).",
+        ecart="arrondi",
+        barres=_b("Déficit public", "% du PIB",
+                  ("Il annonce, à l'élection de 2017", "2,7", "dit"), ("2017, série actuelle", "3,4", "fait"),
+                  ("2018", "2,3", "fait"), ("2025", "5,1", "fait"))),
+    "DETTE-25": dict(
+        resume="Exact : 9,2 % de CSG sur les salaires, au plus 8,3 % sur les retraites et 6,2 % sur le chômage. Sa "
+               "mesure alignerait les actifs sur le taux médian des retraités (6,6 %).",
+        barres=_b("Taux de CSG en 2026", "%",
+                  ("Salaires", "9,2", "fait"), ("Retraites, taux normal", "8,3", "fait"),
+                  ("Retraites, taux médian", "6,6", "fait"), ("Chômage, taux normal", "6,2", "fait"))),
 
     # ------------------------------------------------------------------ 02 Sécurité, justice et narcotrafic
     "SECU-01": dict(
@@ -358,6 +388,13 @@ LECTURE = {
                   ("France, il annonce", "11", "dit"), ("France", "11,3", "fait"),
                   ("Moyenne européenne, il annonce", "20", "dit"), ("UE, administrations locales", "11,2", "fait"),
                   ("UE, États fédérés compris", "17,1", "fait"))),
+    "DEC-04": dict(
+        resume="Les collectivités font un peu plus de la moitié de l'investissement public (53,5 % en 2025, 58,2 % "
+               "hors défense), bien plus que dans la moyenne de l'UE, mais pas 70 %.",
+        ecart="gonfle",
+        barres=_b("Part des collectivités dans l'investissement public", "%",
+                  ("Il annonce", "70", "dit"), ("France, 2025", "53,5", "fait"), ("France, hors défense, 2024", "58,2", "fait"),
+                  ("UE, administrations locales, 2024", "42,9", "repere"))),
 
     # ------------------------------------------------------------------ 06 Économie, travail et entreprises
     "ECO-01": dict(
@@ -397,6 +434,16 @@ LECTURE = {
                   ("France, il annonce", "2,2", "dit"), ("France", "0,70", "fait"),
                   ("Allemagne, il annonce", "3,1", "dit"), ("Allemagne", "0,90", "fait"),
                   ("États-Unis, il annonce", "3,5", "dit"), ("États-Unis", "0,65", "fait"))),
+    "ECO-06": dict(
+        resume="Exact : le PIB a reculé de 0,2 % au 1er trimestre 2026, stagné au 2e et reculé de 0,2 % au 3e. Ce "
+               "n'est pas une récession « technique » au sens strict, mais l'activité a baissé de 0,4 % sur neuf mois."),
+    "ECO-07": dict(
+        resume="La France est bien derrière l'Espagne pour le poids de l'industrie (11,2 % contre 11,7 %), mais "
+               "c'est le cas chaque année depuis 2000 : rien de récent.",
+        ecart="contexte",
+        barres=_b("Industrie manufacturière, part de la valeur ajoutée", "%",
+                  ("France, 2000", "16,1", "fait"), ("Espagne, 2000", "17,9", "repere"),
+                  ("France, 2025", "11,2", "fait"), ("Espagne, 2025", "11,7", "repere"))),
 
     # ------------------------------------------------------------------ 07 Santé et hôpital
     "SANTE-01": dict(
@@ -491,6 +538,12 @@ LECTURE = {
         barres=_b("Régime de retraite de la SNCF et budget de la Justice, 2025", "Md€",
                   ("Il annonce (total des pensions)", "5,5", "dit"), ("Subvention de l'État au régime", "3,2", "fait"),
                   ("Budget de la Justice", "10,5", "repere"))),
+    "RET-06": dict(
+        resume="Exact pour les deux chiffres testés : 426,7 Md€ de retraites en 2024, soit 25,5 % de la dépense "
+               "publique. La France est 4e de l'UE pour leur poids dans le PIB. Le « 50 % de la dette » n'est pas "
+               "vérifiable.",
+        barres=_b("Dépenses de retraite, 2024", "Md€",
+                  ("Il annonce", "425", "dit"), ("Vieillesse et réversion (Eurostat)", "426,7", "fait"))),
 
     # ------------------------------------------------------------------ 10 Logement et urbanisme
     "LOG-01": dict(
@@ -719,4 +772,8 @@ LECTURE = {
         resume="Il ne précise pas ce qu'il compte. Pour la seule dotation globale de fonctionnement, on trouve "
                "environ 102 M€ de baisse cumulée.",
         ecart="source"),
+    "CAN-07": dict(
+        resume="Les comptes publics ne donnent pas le nombre d'agents. La masse salariale a baissé de 3,3 % de 2014 "
+               "à 2025 malgré les revalorisations : c'est compatible avec une baisse des effectifs, sans la chiffrer.",
+        ecart="inaccessible"),
 }

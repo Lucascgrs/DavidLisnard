@@ -20,6 +20,19 @@ d'un collègue. Le second est Jean-Luc Mélenchon (La France insoumise), depuis 
   reçoit le numéro suivant (17 inégalités et pauvreté, 18 climat et environnement, 19 égalité femmes-hommes et
   discriminations, ajoutés avec Mélenchon) ; une personne n'a pas forcément tous les thèmes (16, le bilan de Cannes,
   n'existe que pour Lisnard). `python -m verification themes` montre qui est vérifié sur quoi.
+- Corpus de Lisnard : le premier lot du RAG (12/11/2026) garde ses noms d'origine (`<type>.parquet`) ; les lots
+  suivants (prises de parole vidéo YouTube et Instagram découpées par locuteur, depuis le 19/11/2026) sont nommés
+  `<type>__<lot>.parquet`, comme chez Mélenchon. Seuls les passages où il parle sont lus ; certains passages de
+  plateaux (chroniqueurs, auditeurs) sont mal attribués par le découpage automatique et doivent être écartés à la
+  lecture. `python -m verification corpus` recopie tout le bucket (les fichiers inchangés gardent la même empreinte).
+- Compléments au corpus (`python -m verification <clé> complements`, `commun/complements.py`) : quand le bucket R2
+  n'a pas encore les derniers textes, on collecte directement les flux RSS du blog et du site du parti (texte intégral)
+  et les sous-titres automatiques YouTube des vidéos de la chaîne publiées depuis la dernière vidéo du corpus. Fichiers
+  bruts dans `<corpus>/web/`, empreintes dans `<corpus>/inventaire_complements.json`, textes dans
+  `communication-parti__complements-<date>.parquet` et `videos__complements-youtube-<date>.parquet`. Les sous-titres ne
+  disent pas qui parle : questions et autres orateurs sont écartés à la lecture. Un texte du site du parti engage le
+  parti, pas forcément la personne (le support le précise). Défini pour Mélenchon (site de LFI, melenchon.fr, chaîne
+  @JLMelenchon).
 - Les identifiants d'affirmation gardent le préfixe du thème (`ECO-01`, `NRJ-03`…) : ils sont propres à chaque personne.
 - Un fichier déjà téléchargé pour une personne (même série, même document) est repris tel quel pour l'autre :
   `REPRISES` dans `telecharger.py`, fonction `commun.sources.reprendre()` (copie, même empreinte, date d'origine, note
@@ -64,11 +77,12 @@ donnees/verification/             toutes les données (suivies dans git, publiqu
 
 ```
 python -m verification corpus               copie le corpus Nouvelle Énergie depuis R2
+python -m verification melenchon complements  ajoute les flux RSS (LFI, blog) et les sous-titres YouTube récents
 python -m verification chercher "<motif>"   retrouve une phrase dans le corpus
 python -m verification telecharger 1        refait les téléchargements du thème 1
 python -m verification calculer 1           refait les calculs du thème 1 (quelques minutes : lecture des PDF)
 python -m verification verifier             contrôles : catalogue, empreintes, renvois, verdicts, estimations
-python -m verification synthese             régénère registre_affirmations.csv et SYNTHESE.md
+python -m verification synthese             régénère registre_affirmations.csv, SYNTHESE.md et synthese_verdicts.png
 python -m verification site                 régénère le site statique (site/)
 python -m verification site apercu          … et l'ouvre en local (http://localhost:8010)
 python -m verification site deployer        … et le met en ligne : https://verification-politique.vercel.app

@@ -1,3 +1,5 @@
 affirmation,variante,grandeur,valeur,unite,annee,chiffre_annonce,sources,methode,note
 AGRI-01,2025,"Emploi dans l'agriculture, la sylviculture et la pêche",691.0,milliers,2025,500 000 emplois agricoles en plus,EUROSTAT-EMPLOI-AGRICOLE,M1,dont 365 milliers de salariés ; +500 000 = +72 %
 AGRI-01,2000 → 2025,Emplois perdus dans la branche,241.0,milliers,2025,,EUROSTAT-EMPLOI-AGRICOLE,M1,932 milliers en 2000
+AGRI-02,2019,Agriculteurs exploitants en emploi,400000.0,personnes,2019,400 000 paysans,INSEE-FOCUS-AGRICULTEURS,M2,plus 250000 ouvriers agricoles
+AGRI-02,1982,Agriculteurs exploitants en emploi,1600000.0,personnes,1982,7 millions à la Libération,INSEE-FOCUS-AGRICULTEURS,M2,le chiffre de 1945-1946 n'est pas dans la source

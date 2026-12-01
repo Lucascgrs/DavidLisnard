@@ -5,7 +5,7 @@
     "bucket": "rag-politique-sources",
     "octets": 333655,
     "sha256": "912eaad491ce75cb52ff4c6a0fc6feb38a63f098a65aacc5772f54e4c548b8d7",
-    "telecharge_le": "2026-11-14T01:01:25"
+    "telecharge_le": "2026-12-01T02:21:55"
   },
   {
     "fichier": "communication-parti.parquet",
@@ -13,7 +13,7 @@
     "bucket": "rag-politique-sources",
     "octets": 1457563,
     "sha256": "8a645746c01649878765a660305ea6fe0a28a51528d31d1763f7f3d708723c25",
-    "telecharge_le": "2026-11-14T01:01:26"
+    "telecharge_le": "2026-12-01T02:21:56"
   },
   {
     "fichier": "discours.parquet",
@@ -21,7 +21,7 @@
     "bucket": "rag-politique-sources",
     "octets": 203475,
     "sha256": "d7a0d896e4117432d722c85f5b7200e713a24c8d837de6f34f9a59f933ec0ed0",
-    "telecharge_le": "2026-11-14T01:01:26"
+    "telecharge_le": "2026-12-01T02:21:57"
   },
   {
     "fichier": "documents.parquet",
@@ -29,7 +29,7 @@
     "bucket": "rag-politique-sources",
     "octets": 40654,
     "sha256": "5f9f1f83e6e44533be0a5993c8013b53b9c99487e526f3280c501c5ca98e83d9",
-    "telecharge_le": "2026-11-14T01:01:26"
+    "telecharge_le": "2026-12-01T02:21:57"
   },
   {
     "fichier": "entretiens.parquet",
@@ -37,7 +37,7 @@
     "bucket": "rag-politique-sources",
     "octets": 227627,
     "sha256": "3357161a5ba000d7e0f3b4548fc97147e2beeddec15286dbab694766225c933c",
-    "telecharge_le": "2026-11-14T01:01:26"
+    "telecharge_le": "2026-12-01T02:21:58"
   },
   {
     "fichier": "programmes.parquet",
@@ -45,7 +45,7 @@
     "bucket": "rag-politique-sources",
     "octets": 55440,
     "sha256": "527a654a1dc8ae2dbfeae310fe5fe15fb11cca361c45c85d0defd06d737a2513",
-    "telecharge_le": "2026-11-14T01:01:27"
+    "telecharge_le": "2026-12-01T02:21:58"
   },
   {
     "fichier": "reseaux-sociaux.parquet",
@@ -53,7 +53,7 @@
     "bucket": "rag-politique-sources",
     "octets": 3417129,
     "sha256": "0487e3f5fdc123c6ac344fb64d54e2db693dbb8c44cbb7991c7e72eef36ac5fa",
-    "telecharge_le": "2026-11-14T01:01:27"
+    "telecharge_le": "2026-12-01T02:21:59"
   },
   {
     "fichier": "tribunes.parquet",
@@ -61,7 +61,7 @@
     "bucket": "rag-politique-sources",
     "octets": 219810,
     "sha256": "a5dfba0942ba3c7be3cb18ec74622d40fb867e43881341555bbf0a9b9d528cdb",
-    "telecharge_le": "2026-11-14T01:01:28"
+    "telecharge_le": "2026-12-01T02:22:00"
   },
   {
     "fichier": "videos.parquet",
@@ -69,6 +69,30 @@
     "bucket": "rag-politique-sources",
     "octets": 206478,
     "sha256": "691fea0980836e1764a663cdba6bf928bb95e4386b89bcedec5658a7783b3ede",
-    "telecharge_le": "2026-11-14T01:01:28"
+    "telecharge_le": "2026-12-01T02:22:00"
+  },
+  {
+    "fichier": "videos__prises-de-parole-instagram_2026-11-19.parquet",
+    "cle_r2": "data/videos/nouvelle-energie/prises-de-parole-instagram_2026-11-19.parquet",
+    "bucket": "rag-politique-sources",
+    "octets": 166225,
+    "sha256": "50f9bfb95ccb4ad5a04b3e837ee3a0d31429dfa3d7ae540c8cf907bd86793563",
+    "telecharge_le": "2026-12-01T02:22:01"
+  },
+  {
+    "fichier": "videos__prises-de-parole-youtube-lucas_2026-11-19.parquet",
+    "cle_r2": "data/videos/nouvelle-energie/prises-de-parole-youtube-lucas_2026-11-19.parquet",
+    "bucket": "rag-politique-sources",
+    "octets": 517749,
+    "sha256": "32c9508e8d72d6c9471d36f43233c5785c99dc19ba58b9e4b756ef44c0db1ce0",
+    "telecharge_le": "2026-12-01T02:22:01"
+  },
+  {
+    "fichier": "videos__prises-de-parole-youtube-remi_2026-11-25.parquet",
+    "cle_r2": "data/videos/nouvelle-energie/prises-de-parole-youtube-remi_2026-11-25.parquet",
+    "bucket": "rag-politique-sources",
+    "octets": 2466470,
+    "sha256": "e7eb8fb9e54cde14482824dcabf101b7db0bb4c1e9c662febc298931d4c52ffc",
+    "telecharge_le": "2026-12-01T02:22:02"
   }
 ]

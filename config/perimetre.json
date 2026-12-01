@@ -107,12 +107,12 @@
     "depuis": "2026-07-31",
     "relire_si_moins_de_jours": 7,
     "attendre_reponses_jours": 2,
-    "minutes_par_lancement": 120,
-    "requetes_par_jour": 3000,
-    "recherches_par_quart_heure": 40,
+    "minutes_par_lancement": 90,
+    "requetes_par_jour": 800,
+    "recherches_par_quart_heure": 20,
     "pause_entre_requetes_s": [
-      3,
-      8
+      6,
+      15
     ],
     "repos_apres_freinage_heures": 3
   }

@@ -124,6 +124,9 @@ input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible
 .carte-connexion h1 { color: var(--bleu-texte); }
 .carte-connexion label { margin-top: 8px; font-weight: 600; font-size: 14px; }
 .carte-connexion button { margin-top: 16px; padding: 11px; }
+.groupes-connexion { margin-top: 8px; }
+.groupes-connexion .cases { flex-direction: column; gap: 4px; font-weight: 400; }
+.groupes-connexion .pale { text-transform: none; letter-spacing: 0; font-weight: 400; }
 .erreur { color: var(--insultant-texte); margin: 8px 0 0; }
 
 /* En-tête */

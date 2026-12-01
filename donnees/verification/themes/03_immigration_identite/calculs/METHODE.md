@@ -14,6 +14,9 @@ Le champ diffère un peu des publications françaises : premiers titres d'au moi
   motifs : famille, études, activité rémunérée, autres).
 - Calcul : part du motif « activité rémunérée » (EMP) dans le total, par année. Le motif « autres » comprend la
   protection internationale (réfugiés), les titres humanitaires et divers.
+- Ajout du 01/12/2026 : premières demandes d'asile en 2025 (`EUROSTAT-ASILE`, migr_asyappctza, demandeurs pour la
+  première fois), additionnées aux premiers titres pour tester « 500 000 avec les demandeurs d'asile ». Cette somme
+  compte deux fois les demandeurs qui obtiennent ensuite un titre ; elle ne mesure pas des personnes distinctes.
 
 ## M2 — Diviser par huit (`IMMI-02`) — ESTIMATION
 

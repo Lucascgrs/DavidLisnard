@@ -41,6 +41,10 @@ SOURCES = [
     Source("EUROSTAT-RD", "Eurostat", "Dépense intérieure de recherche et développement par secteur d'exécution, % du PIB (rd_e_gerdtot)", "A",
            EUROSTAT + "rd_e_gerdtot", "eurostat/rd_e_gerdtot.json", ["ECO-05"], licence=CCBY,
            params={"unit": "PC_GDP", "sectperf": ["TOTAL", "GOV", "HES", "BES"], "sinceTimePeriod": "2018"}),
+    Source("EUROSTAT-PIB-TRIM", "Eurostat (comptes nationaux trimestriels, données Insee)",
+           "PIB en volume, évolution par rapport au trimestre précédent, France, CVS-CJO (namq_10_gdp)", "A",
+           EUROSTAT + "namq_10_gdp", "eurostat/namq_10_gdp_fr_croissance.json", ["ECO-06"], licence=CCBY,
+           params={"geo": "FR", "na_item": "B1GQ", "unit": "CLV_PCH_PRE", "s_adj": "SCA", "sinceTimePeriod": "2019-Q1"}),
 ]
 
 

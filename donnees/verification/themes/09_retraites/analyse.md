@@ -9,15 +9,18 @@ la capitalisation que les sources publiques.
 - Les 320 000 € du smicard demandent un rendement de 5,8 % par an pendant 40 ans, sans frais.
 - Son plan de capitalisation (116 Md€ « soit 40 % des retraites ») est incohérent : 116 Md€ font 30 % des retraites
   actuelles.
+- Nouveau en novembre 2026 : ses « 425 milliards de retraites » et « 25 % des dépenses » sont exacts (426,7 Md€
+  en 2024, 25,5 % de la dépense publique). La France est 4e de l'UE pour le poids des retraites dans le PIB.
 
 | Verdict | Nombre | Affirmations |
 | --- | --- | --- |
+| Plutôt exact | 1 | RET-06 |
 | Trompeur | 3 | RET-01, 03, 05 |
 | Faux | 1 | RET-04 |
 | Opinion ou promesse | 1 | RET-02 |
 
 Chiffres : `calculs/resultats.csv`. Méthode : `calculs/METHODE.md`. Fichiers : `brut/`, `sources.csv`. Données du
-14/11/2026.
+14/11/2026 (RET-06 : 01/12/2026).
 
 ---
 
@@ -77,6 +80,22 @@ Chiffres : `calculs/resultats.csv`. Méthode : `calculs/METHODE.md`. Fichiers : 
 - Mais ce qui pèse sur le contribuable, c'est la subvention de l'État au régime : 3,2 Md€ en 2025, soit 31 % du
   budget de la Justice. Le reste est financé par les cotisations de la SNCF et de ses agents.
 - La comparaison suggère un coût public de 5,5 Md€, ce qui est inexact.
+
+
+## RET-06 — « Ça a été 50 % d'augmentation de la dette et c'est 25 % des dépenses […] les 425 milliards de retraites dépensées » (22/11/2026, BFMTV)
+
+**Verdict : plutôt exact.** Confiance : forte pour les deux chiffres testés. [M6]
+
+- En 2024, la France a dépensé 426,7 Md€ pour les retraites (381,4 Md€ de pensions de vieillesse et 45,3 Md€ de
+  pensions de réversion), et 440,4 Md€ en 2025 (Eurostat). Ses « 425 milliards » correspondent à 2024.
+- Rapportées à la dépense publique totale, ces pensions en représentent 25,5 % en 2024 et 25,7 % en 2025 : « 25 % des
+  dépenses » est exact.
+- Dans l'UE, la France est 4e pour le poids des retraites dans le PIB (14,5 % en 2024), derrière l'Italie, l'Autriche
+  et la Finlande ; la moyenne de l'UE est de 12,8 %.
+- « 50 % d'augmentation de la dette » n'est pas vérifié : aucune source publique ne répartit directement la dette
+  accumulée entre les régimes de retraite et le reste des administrations.
+
+![Dépenses de retraite dans l'UE en 2024](calculs/graphiques/retraites_ue_2024.png)
 
 ---
 

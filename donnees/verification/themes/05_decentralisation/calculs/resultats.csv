@@ -24,3 +24,14 @@ DEC-03,"UE à 27, 2024",Dépense locale + États fédérés / dépense publique 
 DEC-03,"Allemagne, 2024","Dépense des administrations locales seules, % du PIB",9.4,% du PIB,2024,,EUROSTAT-DEPENSES-SECTEURS,M3,États fédérés / régions autonomes : 14.1 % du PIB
 DEC-03,"Italie, 2024","Dépense des administrations locales seules, % du PIB",14.3,% du PIB,2024,,EUROSTAT-DEPENSES-SECTEURS,M3,États fédérés / régions autonomes : 0.0 % du PIB
 DEC-03,"Espagne, 2024","Dépense des administrations locales seules, % du PIB",6.1,% du PIB,2024,,EUROSTAT-DEPENSES-SECTEURS,M3,États fédérés / régions autonomes : 16.7 % du PIB
+DEC-04,"France, 2000",Investissement des administrations locales / investissement public total,52.01,%,2000,70 %,EUROSTAT-INVESTISSEMENT-SECTEURS,M4,32.8 Md€ sur 63.1 Md€
+DEC-04,"France, 2010",Investissement des administrations locales / investissement public total,46.07,%,2010,70 %,EUROSTAT-INVESTISSEMENT-SECTEURS,M4,44.1 Md€ sur 95.8 Md€
+DEC-04,"France, 2019",Investissement des administrations locales / investissement public total,52.82,%,2019,70 %,EUROSTAT-INVESTISSEMENT-SECTEURS,M4,53.4 Md€ sur 101.1 Md€
+DEC-04,"France, 2024",Investissement des administrations locales / investissement public total,53.62,%,2024,70 %,EUROSTAT-INVESTISSEMENT-SECTEURS,M4,68.4 Md€ sur 127.5 Md€
+DEC-04,"France, 2025",Investissement des administrations locales / investissement public total,53.46,%,2025,70 %,EUROSTAT-INVESTISSEMENT-SECTEURS,M4,70.7 Md€ sur 132.2 Md€
+DEC-04,"France, 2024, hors défense",Investissement local / investissement public civil (hors défense),58.18,%,2024,70 %,EUROSTAT-INVESTISSEMENT-SECTEURS ; EUROSTAT-INVESTISSEMENT-DEFENSE,M4,investissement de défense : 10.0 Md€
+DEC-04,"France, part la plus élevée depuis 1995",Investissement local / investissement public total,55.01,%,2007,70 %,EUROSTAT-INVESTISSEMENT-SECTEURS,M4,
+DEC-04,"UE à 27, 2024",Investissement local / investissement public total,42.87,%,2024,,EUROSTAT-INVESTISSEMENT-SECTEURS,M4,États fédérés ou régions autonomes : 10.5 %
+DEC-04,"Allemagne, 2024",Investissement local / investissement public total,35.18,%,2024,,EUROSTAT-INVESTISSEMENT-SECTEURS,M4,États fédérés ou régions autonomes : 27.0 %
+DEC-04,"Italie, 2024",Investissement local / investissement public total,54.47,%,2024,,EUROSTAT-INVESTISSEMENT-SECTEURS,M4,États fédérés ou régions autonomes : nan %
+DEC-04,"Espagne, 2024",Investissement local / investissement public total,24.8,%,2024,,EUROSTAT-INVESTISSEMENT-SECTEURS,M4,États fédérés ou régions autonomes : 46.3 %

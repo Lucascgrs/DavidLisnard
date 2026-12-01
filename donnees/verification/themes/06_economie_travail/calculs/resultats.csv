@@ -30,3 +30,12 @@ ECO-05,"Allemagne, 2023","Dépense intérieure de R&D totale, % du PIB",3.1,% du
 ECO-05,"Allemagne, 2023","R&D exécutée par l'État et l'enseignement supérieur (« recherche publique »), % du PIB",0.9,% du PIB,2023,"3,1 %",EUROSTAT-RD,M5,entreprises : 2.12 % du PIB
 ECO-05,"États-Unis, 2023","Dépense intérieure de R&D totale, % du PIB",3.42,% du PIB,2023,"3,5 %",EUROSTAT-RD,M5,
 ECO-05,"États-Unis, 2023","R&D exécutée par l'État et l'enseignement supérieur (« recherche publique »), % du PIB",0.65,% du PIB,2023,"3,5 %",EUROSTAT-RD,M5,entreprises : 2.66 % du PIB
+ECO-06,"France, 2026-Q1",Croissance du PIB en volume par rapport au trimestre précédent,-0.2,%,2026,"-0,2",EUROSTAT-PIB-TRIM,M6,
+ECO-06,"France, 2026-Q2",Croissance du PIB en volume par rapport au trimestre précédent,0.0,%,2026,0,EUROSTAT-PIB-TRIM,M6,
+ECO-06,"France, 2026-Q3",Croissance du PIB en volume par rapport au trimestre précédent,-0.2,%,2026,« moins 0 » (transcription),EUROSTAT-PIB-TRIM,M6,
+ECO-06,"France, 2026-Q1 à 2026-Q3",Évolution cumulée du PIB sur trois trimestres,-0.4,%,2026,« on produit moins »,EUROSTAT-PIB-TRIM,M6,
+ECO-07,2000,"Industrie manufacturière, % de la valeur ajoutée : France / Espagne",16.07,%,2000,« on vient de passer derrière l'Espagne »,EUROSTAT-VA-BRANCHES,M7,Espagne : 17.9 %
+ECO-07,2019,"Industrie manufacturière, % de la valeur ajoutée : France / Espagne",11.21,%,2019,« on vient de passer derrière l'Espagne »,EUROSTAT-VA-BRANCHES,M7,Espagne : 11.8 %
+ECO-07,2025,"Industrie manufacturière, % de la valeur ajoutée : France / Espagne",11.23,%,2025,« on vient de passer derrière l'Espagne »,EUROSTAT-VA-BRANCHES,M7,Espagne : 11.7 %
+ECO-07,2000-2025,Années où la part française dépasse la part espagnole,0.0,années,2025,« on vient de passer derrière »,EUROSTAT-VA-BRANCHES,M7,aucune
+ECO-07,2025,Valeur ajoutée manufacturière en euros : France / Espagne,1.67,fois,2025,,EUROSTAT-VA-BRANCHES,M7,"France 299 Md€, Espagne 179 Md€"

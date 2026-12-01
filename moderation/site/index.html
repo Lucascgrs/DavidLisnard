@@ -22,6 +22,10 @@
       <input id="mdp" type="password" autocomplete="current-password" required>
       <label for="prenom">Votre prénom <span class="pale">(affiché sur ce que vous marquez, et dans les statistiques)</span></label>
       <input id="prenom" type="text" autocomplete="given-name" maxlength="40">
+      <fieldset class="groupes-connexion">
+        <legend>Groupes à charger <span class="pale">(seuls ceux-ci sont téléchargés sur cet ordinateur)</span></legend>
+        <div id="f-groupes-connexion" class="cases"></div>
+      </fieldset>
       <button class="bouton principal" type="submit">Entrer</button>
       <p id="erreur-connexion" class="erreur" role="alert" hidden></p>
     </form>

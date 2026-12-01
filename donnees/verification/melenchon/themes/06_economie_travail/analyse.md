@@ -8,17 +8,21 @@ de salaire minimum chez les voisins, le record européen des morts au travail, l
   un peu la hausse française (24 %, pas 27 %).
 - Deux chiffres ne tiennent pas : l'Espagne n'a pas « le plus fort taux de croissance de toute l'Europe », et il n'y a
   pas « 17 chômeurs » par emploi vacant mais environ 5.
+- Nouveau en novembre 2026 : l'activité recule bien en 2026 et l'investissement baisse, mais de 2 à 3 %, pas
+  un « effondrement » ; l'investissement des entreprises n'est pas « en chute depuis 2 ans » (communiqué LFI) ; et
+  l'Allemagne a connu une année de récession, pas trois.
 - Les « 1 000 décès » au travail sont même en dessous des 1 295 décès reconnus en 2024 en comptant les trajets.
 
 | Verdict | Nombre | Affirmations |
 | --- | --- | --- |
 | Exact | 2 | ECO-05, 07 |
-| Plutôt exact | 6 | ECO-01, 04, 06, 08, 09, 10 |
+| Plutôt exact | 7 | ECO-01, 04, 06, 08, 09, 10, 13 |
+| Trompeur | 2 | ECO-14, 15 |
 | Faux | 2 | ECO-02, 03 |
 | Opinion ou promesse | 2 | ECO-11, 12 |
 
 Chiffres : `calculs/resultats.csv`. Méthode : `calculs/METHODE.md`. Fichiers : `brut/`, `sources.csv`. Données du
-20/11/2026.
+20/11/2026 (ECO-13 à 15 : 01/12/2026).
 
 ---
 
@@ -139,6 +143,43 @@ Chiffres : `calculs/resultats.csv`. Méthode : `calculs/METHODE.md`. Fichiers : 
   d'environ 18 %.
 - Le coût dépend de la diffusion de la hausse aux salaires proches du SMIC et de la compensation des allègements de
   cotisations, que le programme ne chiffre pas ici.
+
+
+## ECO-13 — « En France, l'investissement s'est effondré et maintenant c'est nous qui entrons en récession » (conférence à Berlin, 27/11/2026)
+
+**Verdict : plutôt exact.** Confiance : forte. [M13]
+
+- Le PIB a reculé de 0,2 % au 1er trimestre 2026, stagné au 2e et reculé de 0,2 % au 3e (Eurostat, données de
+  l'Insee) : l'économie française se contracte bien en 2026, sans être en récession « technique » au sens strict
+  (deux trimestres de baisse d'affilée).
+- L'investissement total (FBCF en volume) recule : −2,24 % sur un an au 3e trimestre 2026, et −2,58 % depuis son point
+  haut du 2e trimestre 2023.
+- « Effondré » est excessif : un recul de 2 à 3 % n'a rien de comparable avec 2020 ou 2009. Le sens est juste, le mot
+  grossit l'ampleur.
+
+![Investissement en France depuis 2022](calculs/graphiques/investissement_france_2022_2026.png)
+
+## ECO-14 — « Depuis 2 ans les investissements des entreprises sont en chute dans le pays, l'industrie est en berne » (communiqué du groupe LFI, 23/11/2026)
+
+**Verdict : trompeur.** Confiance : moyenne. **Estimation, non fiable à 100 %** pour le volume. [M14]
+
+- Affirmation du groupe parlementaire LFI (site de la France insoumise), pas de Jean-Luc Mélenchon lui-même.
+- En valeur, l'investissement des sociétés non financières a augmenté de 3,05 % en deux ans (2e trimestre 2024 → 2e
+  trimestre 2026), de 86,2 à 88,8 Md€ par trimestre.
+- En volume (estimation : valeur divisée par le prix de l'investissement), il est quasiment stable : −0,37 % sur deux
+  ans. Il stagne ; il n'est pas « en chute ».
+- C'est l'investissement total qui baisse en 2026 (voir ECO-13), sur trois trimestres et non sur deux ans.
+
+## ECO-15 — « Les Allemands se sont tapés trois années de récession » (conférence à Berlin, 27/11/2026)
+
+**Verdict : trompeur.** Confiance : forte. [M15]
+
+- Le PIB allemand a reculé de 1,0 % en 2023, puis il a stagné : 0,0 % en 2024 et +0,2 % en 2025 (Eurostat).
+- Il y a donc eu une année de récession et deux années de stagnation. L'économie allemande est bien en panne depuis
+  trois ans, mais « trois années de récession » est faux au sens strict.
+- Sur la même période, la France a fait mieux : +1,6 %, +1,5 % puis +0,8 %.
+
+![Allemagne et France, croissance annuelle](calculs/graphiques/croissance_allemagne_france.png)
 
 ---
 

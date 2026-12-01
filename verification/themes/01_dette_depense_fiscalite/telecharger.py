@@ -180,6 +180,10 @@ SOURCES = [
     Source("SP-CEHR-CDHR", "Service-public.fr (DILA)", "Contribution exceptionnelle et contribution différentielle sur les hauts revenus",
            "A", "https://www.service-public.fr/particuliers/vosdroits/F31130", "droit/service_public_CEHR_CDHR.html",
            ["DETTE-19"], licence=LO),
+    Source("SP-CSG-ACTIVITE-REMPLACEMENT", "Service-public.gouv.fr (DILA)",
+           "CSG et CRDS sur les revenus d'activité et de remplacement (salaires, chômage, pensions de retraite)", "A",
+           "https://www.service-public.gouv.fr/particuliers/vosdroits/F2971", "droit/service_public_CSG_activite_remplacement.html",
+           ["DETTE-25"], licence=LO),
 ]
 
 

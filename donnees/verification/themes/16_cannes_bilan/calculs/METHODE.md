@@ -59,3 +59,12 @@ téléchargées le 14/11/2026. Graphique : `graphiques/dette_cannes.png`.
   - Avec 2014 comme référence.
 - **Estimation, non fiable à 100 %** : la DGF n'est qu'une partie des « ponctions » possibles. La péréquation (FPIC)
   et d'autres prélèvements ne sont pas comptés.
+
+## M7 — Effectifs de la commune (`CAN-07`)
+
+- Entrée : comptes du budget principal de Cannes (DGFiP, mêmes fichiers que M1), poste « charges de personnel ».
+- Calcul : charges de personnel 2014 et 2025, évolution en euros courants, point bas de la période.
+- Limite : les comptes ne donnent pas le nombre d'agents. La masse salariale dépend aussi des hausses de rémunération
+  décidées par l'État (point d'indice relevé en 2016, 2017, 2022 et 2023), de l'ancienneté et des transferts de
+  services à l'intercommunalité ; elle ne permet pas de calculer une baisse d'effectifs.
+

@@ -118,6 +118,86 @@ def graphique(vol):
     plt.close(fig)
 
 
+def croissance_trimestrielle():
+    """ECO-06 : croissance trimestrielle du PIB en 2026."""
+    q = L.eurostat(BRUT / "eurostat/namq_10_gdp_fr_croissance.json").set_index("time").valeur
+    for t, lis in [("2026-Q1", "-0,2"), ("2026-Q2", "0"), ("2026-Q3", "« moins 0 » (transcription)")]:
+        res("ECO-06", f"France, {t}", "Croissance du PIB en volume par rapport au trimestre précédent", q[t], "%", t[:4], "EUROSTAT-PIB-TRIM",
+            "M6", lis)
+    res("ECO-06", "France, 2026-Q1 à 2026-Q3", "Évolution cumulée du PIB sur trois trimestres",
+        ((1 + q["2026-Q1"] / 100) * (1 + q["2026-Q2"] / 100) * (1 + q["2026-Q3"] / 100) - 1) * 100, "%", "2026", "EUROSTAT-PIB-TRIM", "M6",
+        "« on produit moins »")
+    return q
+
+
+def industrie_espagne():
+    """ECO-07 : la France « vient de passer derrière l'Espagne » en industrie manufacturière."""
+    v = L.eurostat(BRUT / "eurostat/nama_10_a10.json")
+    p = v[v.geo.isin(["FR", "ES", "IT", "DE"])].pivot_table(index=["geo", "time"], columns="nace_r2", values="valeur")
+    part = (p["C"] / p["TOTAL"] * 100).unstack(0)
+    devant = part[part["FR"] > part["ES"]].index.tolist()
+    src = "EUROSTAT-VA-BRANCHES"
+    for an in ["2000", "2019", "2025"]:
+        res("ECO-07", an, "Industrie manufacturière, % de la valeur ajoutée : France / Espagne", part.loc[an, "FR"], "%", an, src, "M7",
+            "« on vient de passer derrière l'Espagne »", f"Espagne : {part.loc[an, 'ES']:.1f} %")
+    res("ECO-07", f"{part.index.min()}-{part.index.max()}", "Années où la part française dépasse la part espagnole", len(devant), "années",
+        part.index.max(), src, "M7", "« on vient de passer derrière »", ", ".join(devant) or "aucune")
+    c = p["C"].unstack(0)
+    res("ECO-07", "2025", "Valeur ajoutée manufacturière en euros : France / Espagne", c.loc["2025", "FR"] / c.loc["2025", "ES"], "fois",
+        "2025", src, "M7", "", f"France {c.loc['2025', 'FR'] / 1e3:.0f} Md€, Espagne {c.loc['2025', 'ES'] / 1e3:.0f} Md€")
+    return part
+
+
+def graphiques_novembre(q, part):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
+                         "axes.edgecolor": "#b9b8b3", "xtick.color": "#52514e", "ytick.color": "#52514e"})
+    GRAPH.mkdir(exist_ok=True)
+    # Croissance trimestrielle depuis 2023
+    t = [x for x in q.index if x >= "2023-Q1"]
+    fig, ax = plt.subplots(figsize=(8, 4.2), dpi=200)
+    etiq = [x.replace("-Q", "\nT") for x in t]
+    v = [q[x] for x in t]
+    ax.bar(etiq, v, color=["#eb6834" if x >= "2026" else "#2a78d6" for x in t], width=0.62)
+    for e, x in zip(etiq, v):
+        ax.text(e, x + (0.03 if x >= 0 else -0.08), f"{x:+.1f}".replace(".", ",").replace("+0,0", "0,0"), ha="center", fontsize=8.5)
+    ax.axhline(0, color="#52514e", lw=0.8)
+    ax.set_ylim(-0.45, 1.05)
+    ax.set_ylabel("% par rapport au trimestre précédent")
+    ax.grid(axis="y", color="#e4e3df", lw=0.8)
+    ax.set_axisbelow(True)
+    ax.text(len(t) - 3.4, 0.75, "2026 : ce qu'il décrit\n(−0,2 / 0 / −0,2)", fontsize=9, color="#0b0b0b")
+    ax.set_title("Croissance du PIB français, trimestre par trimestre", loc="left", fontsize=12, color="#0b0b0b")
+    fig.text(0.01, 0.01, "PIB en volume, corrigé des variations saisonnières et des jours ouvrables. Source : Eurostat (namq_10_gdp), "
+             "données de l'Insee.", fontsize=7.5, color="#52514e")
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.savefig(GRAPH / "pib_trimestriel_2023_2026.png")
+    plt.close(fig)
+    # Industrie manufacturière : France, Espagne, Italie, Allemagne
+    fig, ax = plt.subplots(figsize=(8, 4.4), dpi=200)
+    x = [int(a) for a in part.index]
+    for geo, nom, coul in [("DE", "Allemagne", "#1baf7a"), ("IT", "Italie", "#eda100"), ("ES", "Espagne", "#eb6834"),
+                           ("FR", "France", "#2a78d6")]:
+        ax.plot(x, part[geo].values, color=coul, lw=2.4 if geo == "FR" else 1.8, label=nom)
+        decal = {"ES": 0.55, "FR": -0.55}.get(geo, 0)
+        ax.text(x[-1] + 0.4, part[geo].iloc[-1] + decal, f"{nom} {part[geo].iloc[-1]:.1f} %".replace(".", ","), fontsize=8.5, va="center")
+    ax.set_xlim(x[0], x[-1] + 5)
+    ax.set_xticks(range(2000, x[-1] + 1, 5))
+    ax.set_ylim(0, 25)
+    ax.set_ylabel("% de la valeur ajoutée")
+    ax.legend(frameon=False, ncol=4, loc="upper left", fontsize=8.5)
+    ax.grid(axis="y", color="#e4e3df", lw=0.8)
+    ax.set_axisbelow(True)
+    ax.set_title("Poids de l'industrie manufacturière dans l'économie", loc="left", fontsize=12, color="#0b0b0b")
+    fig.text(0.01, 0.01, "Valeur ajoutée de l'industrie manufacturière (NACE C) / valeur ajoutée totale, prix courants. "
+             "Source : Eurostat, nama_10_a10.", fontsize=7.5, color="#52514e")
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.savefig(GRAPH / "industrie_manufacturiere_4_pays.png")
+    plt.close(fig)
+
+
 def main():
     commerce()
     industrie()
@@ -125,6 +205,7 @@ def main():
     chomage()
     recherche()
     graphique(vol)
+    graphiques_novembre(croissance_trimestrielle(), industrie_espagne())
     with open(SORTIE, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(R[0]))
         w.writeheader()

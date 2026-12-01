@@ -37,3 +37,13 @@ ECO-10,2025,"Consommation des ménages et des institutions sans but lucratif, en
 ECO-10,2025,"Rémunération des salariés, en % du PIB",51.4,% du PIB,2025,55 % du PIB,EUROSTAT-PIB-EMPLOIS,M10,
 ECO-11,"Allemagne, 2024",Robots industriels pour 10 000 salariés de l'industrie manufacturière,449.0,robots,2024,400 robots pour 10 000 salariés,IFR-DENSITE-2025,M11,moyenne de l'UE : 231
 ECO-12,2026,"SMIC mensuel net (estimation : brut Eurostat moins 20,95 % de cotisations salariales)",1441.0,€,2026,1 700 € net,EUROSTAT-SMIC-PAYS,M12,"ESTIMATION, non fiable à 100 % : SMIC brut 1823 € ; 1 700 € net = hausse d'environ 18 %"
+ECO-13,2023-Q2 → 2026-Q3,"Investissement total (FBCF en volume), recul depuis le point haut",-2.58,%,2026,« effondré »,EUROSTAT-PIB-FBCF-TRIM,M13,point haut au 2023-Q2 ; FBCF 131.3 → 127.9 Md€ de 2010 par trimestre
+ECO-13,2025-Q3 → 2026-Q3,"Investissement total (FBCF en volume), sur un an",-2.24,%,2026,« effondré »,EUROSTAT-PIB-FBCF-TRIM,M13,
+ECO-13,2026-Q1,Croissance du PIB en volume par rapport au trimestre précédent,-0.2,%,2026,« nous entrons en récession »,EUROSTAT-PIB-FBCF-TRIM,M13,
+ECO-13,2026-Q2,Croissance du PIB en volume par rapport au trimestre précédent,0.0,%,2026,« nous entrons en récession »,EUROSTAT-PIB-FBCF-TRIM,M13,
+ECO-13,2026-Q3,Croissance du PIB en volume par rapport au trimestre précédent,-0.2,%,2026,« nous entrons en récession »,EUROSTAT-PIB-FBCF-TRIM,M13,
+ECO-14,2024-Q2 → 2026-Q2,"Investissement des sociétés non financières, en valeur",3.05,%,2026,« en chute depuis 2 ans »,EUROSTAT-FBCF-SNF-TRIM,M14,86.2 → 88.8 Md€ par trimestre
+ECO-14,2024-Q2 → 2026-Q2,"Investissement des sociétés non financières, en volume (estimation)",-0.37,%,2026,« en chute depuis 2 ans »,EUROSTAT-FBCF-SNF-TRIM ; EUROSTAT-PIB-FBCF-TRIM,M14,"ESTIMATION, non fiable à 100 % : valeur divisée par le prix de l'investissement total (pas de série en volume par secteur chez Eurostat)"
+ECO-15,"Allemagne, 2023",Croissance annuelle du PIB en volume,-1.0,%,2023,trois années de récession,EUROSTAT-CROISSANCE,M15,France : 1.6 %
+ECO-15,"Allemagne, 2024",Croissance annuelle du PIB en volume,0.0,%,2024,trois années de récession,EUROSTAT-CROISSANCE,M15,France : 1.5 %
+ECO-15,"Allemagne, 2025",Croissance annuelle du PIB en volume,0.2,%,2025,trois années de récession,EUROSTAT-CROISSANCE,M15,France : 0.8 %

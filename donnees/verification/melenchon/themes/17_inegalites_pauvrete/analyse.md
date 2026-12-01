@@ -40,6 +40,7 @@ Chiffres : `calculs/resultats.csv`. Méthode : `calculs/METHODE.md`. Fichiers : 
 
 - L'Insee compte 9,82 millions de personnes pauvres en 2024. « Plus de 10 millions » arrondit vers le haut ; sa
   version du 18 octobre, « 9 millions », arrondit vers le bas. [M1]
+- À Berlin, le 27/11/2026, il dit « 11 millions de pauvres » : c'est 1,2 million de plus que le chiffre de l'Insee.
 
 ## INEG-04 — « 8 millions de personnes à l'aide alimentaire » (Fête de l'Humanité, 12/09/2026)
 
@@ -50,6 +51,7 @@ Chiffres : `calculs/resultats.csv`. Méthode : `calculs/METHODE.md`. Fichiers : 
 - 8 millions, c'est deux fois le haut de cette fourchette. L'Insee souligne que les sources se recoupent mal et
   qu'aucune estimation nationale plus récente n'a été trouvée : le besoin a pu augmenter depuis 2021, mais pas dans
   ces proportions selon les données disponibles.
+- Il le redit à Berlin le 27/11/2026 (« 8 millions à 9 millions ») : même verdict.
 
 ## INEG-05 — « 4 millions d'entre eux ne parviennent pas à se chauffer correctement » (programme)
 

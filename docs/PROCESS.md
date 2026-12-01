@@ -51,6 +51,12 @@ journal. X peut aussi prendre jusqu'à 120 min tant que son arriéré n'est pas 
 Si la publication est refusée par le classifieur de Claude Code (« Production Deploy »), ne pas la contourner : le
 dire à l'utilisateur, qui la lance lui-même (étape 10).
 
+La notation automatique dépend de l'option « noter après la collecte » de l'onglet Analyse (`apres_collecte` dans
+les réglages de l'analyse). Si elle est décochée, ou si une collecte a été arrêtée avant sa fin (processus tué : son
+`EN_COURS` reste, sans bilan), rien n'est noté ni publié pour ce neuf : lancer à la main, dans l'ordre,
+`python -u -m commun.analyse` (seuls les commentaires sans note du modèle en service), `python -m moderation classer`
+si Facebook a ramené du neuf, puis l'étape 10. Un `EN_COURS` dont le processus n'existe plus peut être supprimé.
+
 ## 2. Contrôler le bilan
 
 - Lire `donnees/bilan.md` : nouveaux commentaires par source, erreurs.
@@ -63,15 +69,23 @@ dire à l'utilisateur, qui la lance lui-même (étape 10).
 - Session Instagram expirée : `python -m commun.collecte.connexion_instagram` (demande l'utilisateur).
 - Facebook :
   - « partiel (temps ou quota) » : normal tant que l'arriéré n'est pas fini, la suite reprend au lancement suivant ;
-  - « partiel (freinage) » ou « en repos » : Facebook a freiné, la source se repose 3 h ; ne pas relancer avant ;
-  - « impossible » : Facebook demande une vérification ; `python -m commun.collecte.connexion_facebook` (Chrome visible,
-    l'utilisateur peut devoir valider), puis `--verifier`. Une simple session expirée se refait seule.
+  - deux comptes alternent (`config/facebook.env`) : un compte freiné, au quota ou à vérifier passe la main à l'autre ;
+  - « partiel (freinage) » : un compte a été freiné et se repose 3 h, l'autre a continué ; « en repos » : tous les
+    comptes se reposent ; ne pas relancer avant ;
+  - un message « vérification du compte N » (dans le bilan, même si l'état est « ok » ou « partiel ») ou « impossible »
+    (tous les comptes) : `python -m commun.collecte.connexion_facebook --compte N` (Chrome visible, l'utilisateur peut
+    devoir valider), puis `--verifier`. Une simple session expirée se refait seule.
 - X : mêmes états que Facebook. « impossible » : session refusée même après une nouvelle connexion ;
   `python -m commun.collecte.connexion_x --verifier`, puis `python -m commun.collecte.connexion_x` (Chrome visible). Si X répond
   « temporairement limité votre connexion », ne pas réessayer le jour même : demander à l'utilisateur les cookies
   `auth_token` et `ct0` du compte (navigateur connecté, F12 → Application → Cookies) et les mettre dans
   `donnees/sessions/x_cookies.json`, puis lancer `python -m commun.collecte.connexion_x --profil` (les recopie dans le profil, qui
-  renouvellera ensuite la session seul). Une session simplement expirée se refait seule, sans mot de passe.
+  renouvellera ensuite la session seul). Si `--profil` échoue, vérifier quand même avec `--verifier` : la session
+  enregistrée peut être bonne et suffit à la collecte (cas du 2026-11-26), seul le renouvellement automatique par le
+  profil manque alors. Une session simplement expirée se refait seule, sans mot de passe.
+- X, compte suspendu (« ProductDisabled … LatestTabSrpDenySuspendedUsers » : toute recherche refusée) : plus rien à
+  attendre de ce compte. En créer un autre, le mettre dans `config/x.env`, mettre l'ancienne session de côté
+  (`donnees/sessions/x_*` dans un sous-dossier) puis se connecter comme ci-dessus.
 
 ## 3. Annoter, si besoin
 

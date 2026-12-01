@@ -170,13 +170,21 @@ class Carte:
                 arriere = ("terminé" if e.get("complet") else
                            f"remonté jusqu'au {date_paris(f['date'])[:10]}" if f.get("date") else "pas commencé")
                 sortie.append(f"{g['nom']} : arriéré {arriere} (jusqu'au {conf.get('depuis', '?')})")
-            jour = etat.get("jour") or {}
-            sortie.append(f"Groupes publics et Page officielle lus avec le compte de collecte, sans navigateur : "
-                          f"{jour.get('requetes', 0) if jour.get('date') == datetime.now().strftime('%Y-%m-%d') else 0}"
-                          f" requêtes aujourd'hui sur {conf.get('requetes_par_jour', 6000)}, "
+            from commun.collecte.connexion_facebook import comptes
+            from commun.collecte.sources.facebook import repos, requetes_du_jour
+            etat = {**etat, "comptes": {k: dict(v) for k, v in (etat.get("comptes") or {}).items()}}
+            if "jour" in etat or "repos_jusqua" in etat:  # etat.json d'avant les comptes multiples : compte 1
+                etat["comptes"].setdefault("1", {k: etat[k] for k in ("jour", "repos_jusqua") if k in etat})
+            sortie.append(f"Groupes publics et Page officielle lus sans navigateur, les comptes de collecte à tour de "
+                          f"rôle ; {conf.get('requetes_par_jour', 6000)} requêtes par jour et par compte, "
                           f"{conf.get('minutes_par_lancement', 120)} min au plus par lancement.")
-            if etat.get("repos_jusqua"):
-                sortie.append(f"Au repos jusqu'au {etat['repos_jusqua'].replace('T', ' ')[:16]} (Facebook a freiné).")
+            for c in comptes():
+                r = repos(etat, c.numero)
+                sortie.append(f"{c.libelle} : {requetes_du_jour(etat, c.numero)} requêtes aujourd'hui"
+                              + (f", au repos jusqu'au {r.isoformat(sep=' ', timespec='minutes')} (Facebook a freiné)"
+                                 if r else "")
+                              + (" ; commence le prochain lancement" if len(comptes()) > 1 and
+                                 int(etat.get("compte_suivant", 1)) == c.numero else ""))
             return sortie or ["Aucun groupe ni Page suivis : en ajouter dans l'onglet Facebook."]
         if self.source == "x":
             from commun.collecte.sources.x import date_de

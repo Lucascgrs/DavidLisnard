@@ -13,6 +13,7 @@ corrections.csv).
   critiques), recomptés sur les seules sources publiées, sans auteur (page Thèmes). Chaque critique ou doute porte
   sa catégorie (« cat », de 1 à 5 : critiques.CATEGORIES), que la page propose en filtre.
 """
+import json
 from collections import defaultdict
 from datetime import date, timedelta
 
@@ -157,6 +158,26 @@ def themes() -> dict | None:
             "definitions_categories": critiques.DEFINITIONS_CATEGORIES, "n_lus": r["n_lus"], "n_selection": r["n_selection"], "a_lire": r["a_lire"],
             "regles": {"pertinence_min": critiques.PERTINENCE_MIN, "mots_min": critiques.MOTS_MIN},
             "themes": sortie}
+
+
+MORCEAU_THEMES = 900_000  # caractères par ligne : une seule ligne de 8 Mo dépasse le délai d'écriture de la base
+
+
+def decouper_themes(lecture: dict) -> list[dict]:
+    """La synthèse « themes » en lignes de la table syntheses : « themes » (le reste) puis « themes.1 », « themes.2 »…
+    (la liste des thèmes, en morceaux d'environ 1 Mo). Le site réassemble les morceaux dans l'ordre."""
+    lignes = [{"nom": "themes", "donnees": {k: v for k, v in lecture.items() if k != "themes"}}]
+    morceau, taille = [], 0
+    for t in lecture["themes"]:
+        n = len(json.dumps(t, ensure_ascii=False))
+        if morceau and taille + n > MORCEAU_THEMES:
+            lignes.append({"nom": f"themes.{len(lignes)}", "donnees": {"ordre": len(lignes), "themes": morceau}})
+            morceau, taille = [], 0
+        morceau.append(t)
+        taille += n
+    if morceau:
+        lignes.append({"nom": f"themes.{len(lignes)}", "donnees": {"ordre": len(lignes), "themes": morceau}})
+    return lignes
 
 
 def derniere_collecte() -> str | None:

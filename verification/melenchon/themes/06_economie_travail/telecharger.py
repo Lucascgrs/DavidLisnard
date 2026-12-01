@@ -66,6 +66,16 @@ SOURCES = [
            "Robot Density Surges in Europe, Asia, and Americas (World Robotics 2025, communiqué)", "D",
            "https://ifr.org/ifr-press-releases/news/robot-density-surges-in-europe-asia-and-americas",
            "ifr/robot_density_2025.html", ["ECO-11"], outil="curl"),
+    Source("EUROSTAT-PIB-FBCF-TRIM", "Eurostat (comptes trimestriels, données Insee)",
+           "PIB et investissement (FBCF), France, trimestriel, CVS-CJO (namq_10_gdp)", "A", EUROSTAT + "namq_10_gdp",
+           "eurostat/namq_10_gdp_fr_pib_fbcf.json", ["ECO-13", "ECO-14"], licence=CCBY,
+           params={"geo": "FR", "na_item": ["B1GQ", "P51G"], "unit": ["CLV_PCH_PRE", "CP_MEUR", "CLV10_MEUR"], "s_adj": "SCA",
+                   "sinceTimePeriod": "2019-Q1"}),
+    Source("EUROSTAT-FBCF-SNF-TRIM", "Eurostat (comptes trimestriels par secteur, données Insee)",
+           "Investissement (FBCF) des sociétés non financières, France, trimestriel, CVS (nasq_10_nf_tr)", "A",
+           EUROSTAT + "nasq_10_nf_tr", "eurostat/nasq_10_nf_tr_fr_snf_fbcf.json", ["ECO-14"], licence=CCBY,
+           params={"geo": "FR", "sector": "S11", "na_item": "P51G", "direct": "PAID", "unit": "CP_MEUR", "s_adj": "SCA",
+                   "sinceTimePeriod": "2019-Q1"}),
 ]
 
 if __name__ == "__main__":

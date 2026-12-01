@@ -17,6 +17,13 @@ A = [
          citation="Placé au cinquième rang des États européens pour les droits LGBTI en 2017, notre pays a dégringolé à "
                   "la quinzième place",
          grandeur_testee="Rang de la France dans la carte des droits LGBTI d'ILGA-Europe, 2017 et 2026"),
+    dict(id="EGAL-03", id_corpus="complements:youtube:BWGz0_CCoe8:81", priorite=2,
+         citation="80 % des salariés à temps partiel, ce sont des femmes.",
+         grandeur_testee="Part des femmes parmi les personnes en emploi à temps partiel, 15-64 ans (Eurostat, enquête Emploi)"),
+    dict(id="EGAL-04", id_corpus="complements:youtube:abNC9fWHpyE:6", priorite=3,
+         citation="On passe de un gamin sur dix hors mariage à 60% du contraire aujourd'hui.",
+         autres_versions="« à l'époque [en 1958] 1/10 naissait hors mariage […] maintenant nous sommes à une majorité d'enfants qui naissent hors mariage » (Sciences Po, 20/11/2026)",
+         grandeur_testee="Part des naissances hors mariage, France (Eurostat, depuis 1998)", verifiable="partiellement"),
 ]
 
 if __name__ == "__main__":

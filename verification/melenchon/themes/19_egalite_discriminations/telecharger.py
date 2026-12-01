@@ -21,6 +21,16 @@ SOURCES = [
     Source("ILGA-RAINBOW-MAP-2026", "ILGA-Europe (association)", "Rainbow Map 2026 (classement et commentaires par pays)",
            "D", "https://www.ilga-europe.org/report/rainbow-map-2026/", "ilga/rainbow_map_2026.html", ["EGAL-02"],
            outil="curl", date_publication="2026-05"),
+    Source("EUROSTAT-TEMPS-PARTIEL", "Eurostat (enquête sur les forces de travail)",
+           "Emploi à temps partiel par sexe, 15-64 ans, France (lfsa_epgaed)", "A",
+           "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_epgaed",
+           "eurostat/lfsa_epgaed_fr_temps_partiel.json", ["EGAL-03"], licence="CC BY 4.0",
+           params={"geo": "FR", "age": "Y15-64", "isced11": "TOTAL", "worktime": ["PT", "TOTAL"], "sex": ["T", "M", "F"],
+                   "sinceTimePeriod": "2015"}),
+    Source("EUROSTAT-NAISSANCES-HORS-MARIAGE", "Eurostat (données de l'Insee)", "Part des naissances hors mariage, France (demo_find)",
+           "A", "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_find",
+           "eurostat/demo_find_fr_hors_mariage.json", ["EGAL-04"], licence="CC BY 4.0",
+           params={"geo": "FR", "indic_de": "NMARPCT"}),
 ]
 
 if __name__ == "__main__":

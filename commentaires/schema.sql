@@ -328,6 +328,21 @@ as $$
 $$;
 revoke execute on function public.moderation_publications() from public, anon;
 grant execute on function public.moderation_publications() to authenticated;
+
+-- Les groupes Facebook de la base, pour la page de connexion du site de modération (2026-11-24) : la liste suit
+-- les nouvelles données, sans redéployer le site. Seuls les noms sont rendus (ils sont publics sur Facebook) ; la
+-- fonction lit comptes en tant que propriétaire, car le rôle anonyme n'y a pas accès.
+create or replace function public.moderation_groupes()
+returns setof text
+language sql stable security definer set search_path = ''
+as $$
+  select k.nom from public.comptes k
+  where k.source = (select id from public.sources where nom = 'facebook')
+  order by k.nom
+$$;
+revoke execute on function public.moderation_groupes() from public;
+grant execute on function public.moderation_groupes() to anon, authenticated;
+
 -- La table ne contient que des commentaires Facebook, et tous les groupes sont montrés (2026-11-22) : la règle se
 -- limite au rôle. Le filtre par publication, recalculé ligne à ligne (la publication est souvent dans commentaires),
 -- faisait dépasser les 8 s permises à la première page du site (erreur 57014, 2026-11-23).
@@ -384,14 +399,27 @@ revoke all on moderation_lignes, moderation_pubs from anon;
 -- La page suivante des lignes, après (_maj, _code), dans l'ordre (maj, code) : c'est ce que lit le site (2026-11-23).
 -- Les lignes sont choisies d'abord dans l'index moderation_maj, puis seulement complétées par le commentaire et
 -- l'auteur : la vue, elle, joignait tout avant de trier et dépassait les 8 s permises. Mêmes colonnes que la vue.
+-- _groupes (2026-11-24) : seuls les commentaires des groupes choisis à la connexion sont rendus ; null = tous. Le
+-- groupe se lit sur la publication, filtre fait avant la limite pour que chaque page soit pleine.
+drop function if exists public.moderation_page(timestamptz, text, integer);
 create or replace function public.moderation_page(_maj timestamptz default null, _code text default null,
-                                                  _n integer default 1000)
+                                                  _n integer default 1000, _groupes text[] default null)
 returns setof public.moderation_lignes
 language sql stable
 as $$
-  with k as (
+  -- Ensembles calculés une fois (publications des groupes, puis commentaires de ces publications) : un filtre par
+  -- ligne, avec une sous-requête à chaque fois, dépassait les 4 s pour un petit groupe (2026-11-24).
+  with g as (
+    select p.id from public.publications p join public.comptes k on k.id = p.compte
+    where _groupes is not null and k.nom = any(_groupes)
+      and k.source = (select id from public.sources where nom = 'facebook')),
+  gc as (
+    select c.source, c.code from public.commentaires c where c.publication in (select id from g)),
+  k as (
     select m.* from public.moderation m
-    where _maj is null or (m.maj, m.code) > (_maj, _code)
+    where (_maj is null or (m.maj, m.code) > (_maj, _code))
+      and (_groupes is null or m.publication in (select id from g)
+           or (m.publication is null and (m.source, m.code) in (select source, code from gc)))
     order by m.maj, m.code
     limit least(coalesce(_n, 1000), 1000)
   )
@@ -413,8 +441,8 @@ as $$
   left join public.utilisateurs u on u.id = coalesce(k.utilisateur, c.utilisateur)
   order by k.maj, k.code
 $$;
-revoke execute on function public.moderation_page(timestamptz, text, integer) from public, anon;
-grant execute on function public.moderation_page(timestamptz, text, integer) to authenticated;
+revoke execute on function public.moderation_page(timestamptz, text, integer, text[]) from public, anon;
+grant execute on function public.moderation_page(timestamptz, text, integer, text[]) to authenticated;
 grant select on moderation_complete, moderation_lignes, moderation_pubs to authenticated;
 
 -- Marquer un commentaire : « traite », « sans_suite », ou « a_traiter » (retire la marque). Rend l'heure

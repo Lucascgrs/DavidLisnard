@@ -1,15 +1,17 @@
 # Synthèse de la vérification des affirmations de Jean-Luc Mélenchon
 
-57 affirmations et mesures dans 18 thème(s) terminé(s) ou en cours. Fichier complet : `registre_affirmations.csv`. Détail et preuves : `themes/<thème>/analyse.md`.
+64 affirmations et mesures dans 18 thème(s) terminé(s) ou en cours. Fichier complet : `registre_affirmations.csv`. Détail et preuves : `themes/<thème>/analyse.md`.
 
 | Verdict | Nombre |
 | --- | --- |
 | Exact | 9 |
-| Plutôt exact | 22 |
-| Trompeur | 4 |
+| Plutôt exact | 27 |
+| Trompeur | 6 |
 | Faux | 10 |
 | Invérifiable | 1 |
 | Opinion ou promesse | 11 |
+
+![Verdicts par thème](synthese_verdicts.png)
 
 ## Dette, dépense publique et fiscalité
 
@@ -57,6 +59,7 @@ Analyse : `themes/05_decentralisation/analyse.md`
 | Id | Date | Citation | Verdict |
 | --- | --- | --- | --- |
 | DEC-01 | 2026-08-27 | « 80% des maires ont la soixantaine et plus et sont partis en retraite. » | Faux |
+| DEC-02 | 2026-11-06 | « Considérant que les collectivités territoriales, qui assurent près de 60 % de l’investissement public 9 , dont les deux tiers par le bloc… » | Plutôt exact |
 
 ## Économie, travail et entreprises
 
@@ -76,6 +79,9 @@ Analyse : `themes/06_economie_travail/analyse.md`
 | ECO-10 | 2026-08-27 | « Et dans ce pays, les salaires et la consommation populaire, la consommation populaire, c'est 55% du PIB. » | Plutôt exact |
 | ECO-11 | 2026 | « Planifier le rattrapage de la France en matière de robotisation de l’industrie pour revenir à hauteur avec l’Allemagne, soit 400 robots p… » | Opinion ou promesse |
 | ECO-12 | 2026 | « Augmenter immédiatement le SMIC à 1 700 € net mensuel et les minima sociaux » | Opinion ou promesse |
+| ECO-13 | 2026-11-27 | « En France, l'investissement s'est effondré et maintenant c'est nous qui entrons en récession. » | Plutôt exact |
+| ECO-14 | 2026-11-23 | « Depuis 2 ans les investissements des entreprises sont en chute dans le pays, l'industrie est en berne. » | Trompeur |
+| ECO-15 | 2026-11-27 | « Les Allemands se sont tapés trois années de récession et ils vont sortir comment? En mettant 130 milliards dans l'économie d'armement. » | Trompeur |
 
 ## Santé et hôpital
 
@@ -133,6 +139,7 @@ Analyse : `themes/12_agriculture/analyse.md`
 | Id | Date | Citation | Verdict |
 | --- | --- | --- | --- |
 | AGRI-01 | 2026 | « Instaurer une agriculture relocalisée, diversifiée et écologique et créer 500 000 emplois agricoles » | Opinion ou promesse |
+| AGRI-02 | 2026-11-20 | « dans la ruralité il ne reste plus que 400000 paysans. Il y en avait 7 millions à la libération. » | Plutôt exact |
 
 ## Europe et international
 
@@ -193,3 +200,5 @@ Analyse : `themes/19_egalite_discriminations/analyse.md`
 | --- | --- | --- | --- |
 | EGAL-01 | 2026 | « Les femmes gagnent en moyenne 22 % de moins que les hommes » | Plutôt exact |
 | EGAL-02 | 2026 | « Placé au cinquième rang des États européens pour les droits LGBTI en 2017, notre pays a dégringolé à la quinzième place » | Exact |
+| EGAL-03 | 2026-11-20 | « 80 % des salariés à temps partiel, ce sont des femmes. » | Plutôt exact |
+| EGAL-04 | 2026-11-19 | « On passe de un gamin sur dix hors mariage à 60% du contraire aujourd'hui. » | Plutôt exact |

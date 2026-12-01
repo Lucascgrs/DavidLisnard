@@ -14,11 +14,13 @@ ACCROCHES = {
     "09": "La retraite à 60 ans pour 40 annuités défait deux réformes : âge légal et durée de cotisation.",
     "14": "Juste sur le référendum de 2005 ; le décompte des 49.3 n'est pas vérifiable au-delà de 2024.",
     "03": "Une description juste, mais incomplète, du droit du sol actuel.",
-    "12": "Une mesure très ambitieuse : 72 % d'emplois agricoles en plus.",
+    "12": "Juste sur les 400 000 agriculteurs ; une mesure très ambitieuse : 72 % d'emplois agricoles en plus.",
     "04": "La part de l'État dans le PIB a bien baissé, mais trois à six fois moins qu'il ne le dit.",
-    "05": "Les retraités sont nombreux parmi les maires, mais bien moins que les 80 % annoncés.",
+    "05": "Les retraités sont nombreux parmi les maires, mais bien moins que les 80 % annoncés ; le vœu de LFI est "
+          "juste sur le poids des collectivités dans l'investissement et la dette.",
     "15": "Le constat d'orbites encombrées est juste, mais le nombre de gros débris est multiplié par quinze.",
-    "06": "Ses chiffres sur les salaires, les prix et les morts au travail tiennent ; deux comparaisons sont fausses.",
+    "06": "Ses chiffres sur les salaires, les prix et les morts au travail tiennent ; il grossit le recul de "
+          "l'investissement et la récession allemande.",
     "07": "La baisse des lits est même plus forte qu'il ne le dit ; déserts médicaux et cancers évitables sont "
           "grossis.",
     "08": "Juste sur le poids des filières professionnelles ; faux sur l'illettrisme, qui touche plus les hommes.",
@@ -28,12 +30,19 @@ ACCROCHES = {
     "13": "Des ordres de grandeur justes sur le poids de la France en Europe et la dette américaine.",
     "17": "Des chiffres de l'Insee justes sur la pauvreté, parfois arrondis vers le haut ; l'aide alimentaire est "
           "très surestimée.",
-    "19": "Deux chiffres exacts, dont l'écart de salaire de 22 %, qui tient surtout au temps de travail.",
+    "19": "Des chiffres exacts ou proches : écart de salaire (22 %, surtout dû au temps de travail), droits LGBTI, "
+          "temps partiel féminin, naissances hors mariage.",
     "18": "Fidèle à l'inventaire forestier ; deux des quatre records de chaleur annoncés n'en sont pas.",
 }
 
 # Graphiques produits par calculs/calculer.py : affirmation → (fichier de calculs/graphiques/, légende).
-FIGURES = {}
+FIGURES = {
+    "DEC-02": ("investissement_collectivites_lisnard_lfi.png",
+               "Part des collectivités dans l'investissement public : ce que disent Lisnard et LFI, et les données."),
+    "EGAL-04": ("naissances_hors_mariage.png", "Part des naissances hors mariage en France depuis 1998."),
+    "ECO-13": ("investissement_france_2022_2026.png", "Investissement en France depuis 2022 (indice, fin 2023 = 100)."),
+    "ECO-15": ("croissance_allemagne_france.png", "Croissance annuelle du PIB, Allemagne et France, 2022-2025."),
+}
 
 
 def _b(titre: str, unite: str, *lignes: tuple) -> dict:
@@ -98,6 +107,13 @@ LECTURE = {
         ecart="gonfle",
         barres=_b("Maires élus en 2026", "%",
                   ("Il annonce", "80", "dit"), ("60 ans ou plus", "53,7", "fait"), ("Retraités", "36,2", "fait"))),
+    "DEC-02": dict(
+        resume="Vœu publié par LFI. La dette des collectivités fait bien 7,7 % de la dette publique ; leur part de "
+               "l'investissement public est de 53,5 % (58,2 % hors défense) : « près de 60 % » est un peu arrondi.",
+        ecart="arrondi",
+        barres=_b("Part des collectivités dans l'investissement public", "%",
+                  ("LFI annonce", "60", "dit"), ("France, 2025", "53,5", "fait"), ("France, hors défense, 2024", "58,2", "fait"),
+                  ("Lisnard annonce", "70", "repere"))),
     # ------------------------------------------------------------------ 06 Économie, travail et entreprises
     "ECO-01": dict(
         resume="Exact pour l'Espagne, le Portugal et l'Allemagne ; la hausse française est de 24 %, pas 27 %.",
@@ -154,6 +170,18 @@ LECTURE = {
                "actuel."),
     "ECO-12": dict(
         resume="Le SMIC net est d'environ 1 441 € en 2026 : 1 700 € net, c'est une hausse d'environ 18 %."),
+    "ECO-13": dict(
+        resume="L'activité recule bien en 2026 et l'investissement baisse de 2,24 % sur un an, mais « effondré » "
+               "grossit un recul modéré.",
+        ecart="gonfle"),
+    "ECO-14": dict(
+        resume="Communiqué LFI. En deux ans, l'investissement des entreprises a augmenté de 3,05 % en valeur et est "
+               "resté à peu près stable en volume : il stagne, il n'est pas en chute.",
+        ecart="erreur"),
+    "ECO-15": dict(
+        resume="Une seule année de récession en Allemagne (−1,0 % en 2023), puis la stagnation : 0,0 % en 2024 et "
+               "+0,2 % en 2025.",
+        ecart="gonfle"),
     # ------------------------------------------------------------------ 07 Santé et hôpital
     "SANTE-01": dict(
         resume="98 198 lits publics en moins de 1999 à 2024, dont une bonne part de lits de long séjour devenus des "
@@ -231,6 +259,13 @@ LECTURE = {
         resume="Le secteur emploie 691 000 personnes : 500 000 de plus, c'est +72 %.",
         barres=_b("Emploi dans l'agriculture, la sylviculture et la pêche", "milliers",
                   ("2000", "932", "repere"), ("2025", "691", "fait"), ("Avec la mesure", "1 191", "dit"))),
+    "AGRI-02": dict(
+        resume="400 000 agriculteurs exploitants en 2019 selon l'Insee : exact. Ils étaient 1,6 million en 1982 ; les "
+               "« 7 millions à la Libération » ne sont pas dans la source.",
+        ecart="arrondi",
+        barres=_b("Agriculteurs exploitants en emploi", "millions",
+                  ("Il annonce, aujourd'hui", "0,4", "dit"), ("2019 (Insee)", "0,4", "fait"),
+                  ("1982 (Insee)", "1,6", "fait"))),
     # ------------------------------------------------------------------ 13 Europe et international
     "EUR-01": dict(
         resume="18,8 % du PIB de la zone euro, 15,8 % de celui de l'UE ; la Grèce pèse 1,6 % et 1,3 %.",
@@ -306,4 +341,15 @@ LECTURE = {
                   ("À temps de travail égal", "14,0", "fait"))),
     "EGAL-02": dict(
         resume="5e en 2017, 15e sur 49 en 2026 dans le classement d'ILGA-Europe."),
+    "EGAL-03": dict(
+        resume="74,7 % des personnes à temps partiel sont des femmes en 2025 : « 80 % » était vrai il y a dix ans "
+               "(79,1 % en 2015).",
+        ecart="date",
+        barres=_b("Part des femmes parmi les personnes à temps partiel", "%",
+                  ("Il annonce", "80", "dit"), ("2015", "79,1", "fait"), ("2025", "74,7", "fait"))),
+    "EGAL-04": dict(
+        resume="59,7 % des enfants naissent hors mariage en 2024 : « 60 % » est exact. Le « un sur dix » de 1958 "
+               "n'est pas dans la série d'Eurostat.",
+        barres=_b("Naissances hors mariage", "%",
+                  ("Il annonce, aujourd'hui", "60", "dit"), ("1998", "41,7", "fait"), ("2024", "59,7", "fait"))),
 }

@@ -81,8 +81,9 @@ def verifier(cookies: dict[str, str] | None = None) -> str | None:
     except Exception:
         return None
     # Connecté, la page porte l'écran du compte (« screen_name » de l'utilisateur) ; déconnecté, la page d'accueil.
+    # Depuis novembre 2026, ces données sont dans une chaîne JSON : guillemets échappés (\"screen_name\":\"…\").
     import re
-    m = re.search(r'"screen_name":"([A-Za-z0-9_]{1,15})"', r.text)
+    m = re.search(r'\\?"screen_name\\?":\\?"([A-Za-z0-9_]{1,15})\\?"', r.text)
     return m.group(1) if r.status_code == 200 and m else None
 
 

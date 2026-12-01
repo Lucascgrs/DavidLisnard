@@ -33,3 +33,15 @@ Données téléchargées le 14/11/2026.
   pas de sous-secteur S1312 : ses régions sont dans S1313.
 - Les dépenses des sous-secteurs ne sont pas consolidées (les transferts entre administrations sont comptés deux
   fois) : les parts sont des ordres de grandeur, comparables entre pays.
+
+## M4 — Part des collectivités dans l'investissement public (`DEC-04`)
+
+- Entrées : `EUROSTAT-INVESTISSEMENT-SECTEURS` (formation brute de capital fixe P51G, par sous-secteur des
+  administrations publiques, 1995-2025) ; `EUROSTAT-INVESTISSEMENT-DEFENSE` (P51G de la fonction défense, COFOG).
+- Calcul : FBCF des administrations publiques locales (S1313) / FBCF de l'ensemble des administrations (S13). Variante
+  « investissement civil » : même numérateur, dénominateur diminué de l'investissement de défense (dernière année
+  connue). Comparaison avec l'UE, l'Allemagne, l'Italie et l'Espagne en 2024.
+- Limite : la FBCF des comptes nationaux comprend la recherche et développement et les logiciels, que l'État et ses
+  opérateurs portent davantage que les collectivités. Les chiffres de 70 % qui circulent viennent de présentations
+  plus anciennes ou d'un périmètre plus étroit (investissement « civil » hors R&D) ; ils ne sont pas recalculés ici.
+

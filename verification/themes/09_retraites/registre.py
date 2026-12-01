@@ -22,6 +22,11 @@ A = [
     dict(id="RET-05", id_corpus="6c735fa2b3e701c2", date="2026-06-10", priorite=3,
          citation="En ce jour de grève de la SNCF, rappelons que le montant de son régime spécial des retraites, à 5,5 milliards d’euros, représente à lui seul une grosse moitié de tout le budget de la Justice",
          grandeur_testee="Subvention de l'État au régime de retraite de la SNCF et crédits de la mission Justice (budget de l'État)", verifiable="partiellement"),
+    dict(id="RET-06", id_corpus="prises-de-parole:youtube:_AWWtgUQ2dA:211", priorite=2,
+         citation="Deux, de réforme des retraites, puisqu'aujourd'hui, ça a été 50% d'augmentation de la dette et c'est 25% des dépenses. Qu'on a des cotisations les plus aimées sur les 425 milliards de retraites dépensées",
+         autres_versions="Transcription automatique (BFMTV, « Le Grand Oral 2027 ») : « les plus aimées » est probablement « les plus élevées »",
+         grandeur_testee="Dépenses de retraite (vieillesse et survie, Eurostat) en milliards et en part de la dépense publique ; comparaison européenne",
+         verifiable="partiellement"),
 ]
 
 if __name__ == "__main__":

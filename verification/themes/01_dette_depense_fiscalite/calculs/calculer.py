@@ -487,6 +487,135 @@ def graphiques(main, charges):
     plt.close(fig)
 
 
+# ------------------------------------------------------------------------------------------- ajouts de novembre 2026
+SECONDES_AN = 365.25 * 24 * 3600
+CSG_HTML = "droit/service_public_CSG_activite_remplacement.html"
+LUS_DANS_LE_HTML = {  # phrases recopiées de la page service-public (balises retirées), contrôlées avant calcul
+    "csg_activite": (CSG_HTML, "Revenus d'activité salariée 9,2 %", 9.2),
+    "csg_retraite_normal": (CSG_HTML, "Taux médian ( 6,6 % ) Taux normal ( 8,3 % )", 8.3),
+    "csg_retraite_median": (CSG_HTML, "Taux médian ( 6,6 % ) Taux normal ( 8,3 % )", 6.6),
+    "csg_chomage_normal": (CSG_HTML, "Taux réduit ( 3,8 % ) Taux normal ( 6,2 % )", 6.2),
+    "csg_reduit": (CSG_HTML, "Taux réduit ( 3,8 % ) Taux normal ( 6,2 % )", 3.8),
+}
+
+
+def verifier_html() -> None:
+    for cle, (f, phrase, _) in LUS_DANS_LE_HTML.items():
+        t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", (BRUT / f).read_text(encoding="utf-8")))
+        if phrase not in t:
+            raise SystemExit(f"Introuvable dans {f} : {cle} « {phrase} »")
+
+
+def dette_23_vitesse(edp, q, d41q):
+    """DETTE-23 : vitesse de hausse de la dette (euros par seconde) et intérêts annuels."""
+    a = edp[(edp.geo == "FR") & (edp.unit == "MIO_EUR")].set_index("time").valeur
+    qq = q[q.unit == "MIO_EUR"].set_index("time").valeur
+    src_a, src_q = "EUROSTAT-EDP-DETTE", "EUROSTAT-DETTE-TRIM"
+    par_an = {}
+    for an in range(2017, 2026):
+        par_an[str(an)] = (a[str(an)] - a[str(an - 1)]) * 1e6 / SECONDES_AN
+    glissant = qq["2026-Q2"] - qq["2025-Q2"]
+    par_an["12 mois à mi-2026"] = glissant * 1e6 / SECONDES_AN
+    res("DETTE-23", "12 mois, du 2e trimestre 2025 au 2e trimestre 2026", "Hausse de la dette publique", glissant / 1e3, "Md€", "2026",
+        src_q, "M23", "8 650 €/s, soit environ 273 Md€ par an")
+    res("DETTE-23", "12 mois, du 2e trimestre 2025 au 2e trimestre 2026", "Hausse de la dette publique par seconde",
+        par_an["12 mois à mi-2026"], "€/s", "2026", src_q, "M23", "8 650 €/s",
+        f"soit {glissant / 365.25:.0f} M€ par jour (il annonce 748 M€)")
+    res("DETTE-23", "année 2025 (fin 2024 → fin 2025)", "Hausse de la dette publique par seconde", par_an["2025"], "€/s", "2025", src_a,
+        "M23", "8 650 €/s", f"hausse sur l'année : {(a['2025'] - a['2024']) / 1e3:.1f} Md€")
+    s1 = (qq["2026-Q2"] - qq["2025-Q4"]) * 2
+    s1_2025 = (qq["2025-Q2"] - qq["2024-Q4"]) * 2
+    res("DETTE-23", "1er semestre 2026, rythme annualisé", "Hausse de la dette publique par seconde", s1 * 1e6 / SECONDES_AN, "€/s",
+        "2026", src_q, "M23", "8 650 €/s",
+        f"le premier semestre est plus fort que le reste de l'année : au 1er semestre 2025, le même calcul donnait "
+        f"{s1_2025 * 1e6 / SECONDES_AN:.0f} €/s pour une hausse réelle de {par_an['2025']:.0f} €/s sur l'année")
+    i = d41q.set_index("time").valeur
+    res("DETTE-23", "toutes administrations, année 2025", "Intérêts versés (D41)", i[[f"2025-Q{k}" for k in range(1, 5)]].sum() / 1e3,
+        "Md€", "2025", "EUROSTAT-INTERETS-TRIM", "M23", "plus de 70 Md€ cette année")
+    res("DETTE-23", "toutes administrations, 12 mois à mi-2026", "Intérêts versés (D41)",
+        i[["2025-Q3", "2025-Q4", "2026-Q1", "2026-Q2"]].sum() / 1e3, "Md€", "2026", "EUROSTAT-INTERETS-TRIM", "M23",
+        "plus de 70 Md€ cette année")
+    res("DETTE-23", "État seul, 2026 (prévision révisée)", "Charge de la dette de l'État", V("charge_etat_revise2026"), "Md€", "2026",
+        "SENAT-EFE-PLF2027", "M23", "plus de 70 Md€ cette année", f"PLF 2027 : {V('charge_etat_plf2027')} Md€")
+    res("DETTE-23", "son propre compteur : 7 570 000 € d'intérêts de l'État en une heure", "Intérêts de l'État sur un an au rythme du compteur",
+        7.57e6 * 24 * 365.25 / 1e9, "Md€", "2026", "SENAT-EFE-PLF2027", "M23", "plus de 70 Md€", "calcul à partir de son propre compteur")
+    return par_an
+
+
+def dette_24_hibernatus(main, q):
+    """DETTE-24 : déficit à l'arrivée d'Emmanuel Macron et aujourd'hui ; hausse de la dette depuis 2017."""
+    m = main[(main.geo == "FR") & (main.na_item == "B9") & (main.unit == "PC_GDP")].set_index("time").valeur
+    for an in ["2016", "2017", "2018", "2025"]:
+        res("DETTE-24", an, "Déficit public", -m[an], "% du PIB", an, "EUROSTAT-GOV10A-MAIN", "M24",
+            "2,7 % à son élection, plus de 5 % aujourd'hui")
+    qq = q[q.unit == "MIO_EUR"].set_index("time").valeur
+    res("DETTE-24", "1er trimestre 2017 → 2e trimestre 2026", "Hausse de la dette publique", (qq["2026-Q2"] - qq["2017-Q1"]) / 1e3, "Md€",
+        "2026", "EUROSTAT-DETTE-TRIM", "M24", "1 400 milliards (vérifié à l'écoute ; « 400 » dans la transcription automatique)",
+        f"de {qq['2017-Q1'] / 1e3:.0f} à {qq['2026-Q2'] / 1e3:.0f} Md€")
+    return m
+
+
+def dette_25_csg():
+    """DETTE-25 : taux de CSG selon la nature du revenu."""
+    verifier_html()
+    for cle, nom in [("csg_activite", "salaires et revenus d'activité"), ("csg_retraite_normal", "pensions de retraite, taux normal"),
+                     ("csg_retraite_median", "pensions de retraite, taux médian"),
+                     ("csg_chomage_normal", "allocations chômage, taux normal"), ("csg_reduit", "pensions et chômage, taux réduit")]:
+        res("DETTE-25", nom, "Taux de CSG", LUS_DANS_LE_HTML[cle][2], "%", "2026", "SP-CSG-ACTIVITE-REMPLACEMENT", "M25",
+            "plus de CSG pour un actif que pour un inactif ; de 9,2 à 6,6")
+
+
+def graphiques_novembre(par_an, deficit):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
+                         "axes.edgecolor": "#b9b8b3", "xtick.color": "#52514e", "ytick.color": "#52514e"})
+    GRAPH.mkdir(exist_ok=True)
+    # 1. Vitesse de la dette, en euros par seconde
+    fig, ax = plt.subplots(figsize=(8, 4.4), dpi=200)
+    noms = list(par_an)
+    etiq = [n if n != "12 mois à mi-2026" else "12 mois\nà mi-2026" for n in noms]
+    ax.bar(etiq, [par_an[n] for n in noms], color=["#9ec0ea" if n == "2020" else "#2a78d6" for n in noms], width=0.66)
+    for x, n in zip(etiq, noms):
+        ax.text(x, par_an[n] + 120, f"{par_an[n]:,.0f}".replace(",", " "), ha="center", fontsize=8, color="#0b0b0b")
+    ax.axhline(8650, color="#eb6834", lw=1.6, ls="--")
+    ax.text(4.6, 8650 + 300, "Il annonce : 8 650 € par seconde (DLive du 10/11/2026)", color="#0b0b0b", fontsize=9)
+    ax.set_ylabel("euros par seconde")
+    ax.set_ylim(0, 10500)
+    ax.grid(axis="y", color="#e4e3df", lw=0.8)
+    ax.set_axisbelow(True)
+    ax.set_title("De combien la dette publique augmente-t-elle chaque seconde ?", loc="left", fontsize=12, color="#0b0b0b")
+    fig.text(0.01, 0.01, "Hausse de la dette au sens de Maastricht sur l'année (fin d'année à fin d'année), divisée par le nombre de "
+             "secondes. 2020 : année Covid.\nSource : Eurostat (gov_10dd_edpt1, gov_10q_ggdebt).", fontsize=7.5, color="#52514e")
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    fig.savefig(GRAPH / "dette_par_seconde.png")
+    plt.close(fig)
+    # 2. Déficit public depuis 2012
+    ans = [str(a) for a in range(2012, 2026)]
+    fig, ax = plt.subplots(figsize=(8, 4.4), dpi=200)
+    v = [-deficit[a] for a in ans]
+    ax.bar(ans, v, color=["#9ec0ea" if a in ("2020", "2021") else "#2a78d6" for a in ans], width=0.66)
+    for a, x in zip(ans, v):
+        ax.text(a, x + 0.12, f"{x:.1f}".replace(".", ","), ha="center", fontsize=8, color="#0b0b0b")
+    for y in (2.7, 5):
+        ax.axhline(y, color="#eb6834", lw=1.4, ls="--")
+    ax.text(-0.4, 8.7, "Pointillés : ce qu'il annonce\n(2,7 % à l'élection de 2017,\nplus de 5 % aujourd'hui)", fontsize=8.5,
+            color="#0b0b0b", va="center")
+    ax.axvspan(4.6, 13.4, color="#f1f0ec", zorder=0)
+    ax.text(4.7, 10.4, "Présidence d'Emmanuel Macron (depuis mai 2017)", fontsize=8.5, color="#52514e")
+    ax.set_ylabel("déficit public, % du PIB")
+    ax.set_ylim(0, 11)
+    ax.grid(axis="y", color="#e4e3df", lw=0.8)
+    ax.set_axisbelow(True)
+    ax.set_title("Déficit public de la France, 2012-2025", loc="left", fontsize=12, color="#0b0b0b")
+    fig.text(0.01, 0.01, "2020-2021 : années Covid (barres claires). Série actuelle d'Eurostat ; les premières estimations publiées "
+             "pour 2017 étaient plus basses.\nSource : Eurostat, gov_10a_main.", fontsize=7.5, color="#52514e")
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    fig.savefig(GRAPH / "deficit_2012_2025.png")
+    plt.close(fig)
+
+
 def main():
     manquants = verifier_pdf()
     if manquants:
@@ -513,6 +642,10 @@ def main():
     dette_19_capital()
     dette_20_21_22_mesures(main_, gdp, taxag, eu("nama_10_a10_e_fr.json"))
     graphiques(main_, charges)
+    par_an = dette_23_vitesse(eu("gov_10dd_edpt1.json"), eu("gov_10q_ggdebt_fr.json"), eu("gov_10q_ggnfa_fr_d41.json"))
+    deficit = dette_24_hibernatus(main_, eu("gov_10q_ggdebt_fr.json"))
+    dette_25_csg()
+    graphiques_novembre(par_an, deficit)
     with open(SORTIE, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(RESULTATS[0]))
         w.writeheader()

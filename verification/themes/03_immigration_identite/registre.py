@@ -9,7 +9,7 @@ P = "01248e4dc513596d"  # page programme Immigration (site Nouvelle Énergie, sa
 A = [
     dict(id="IMMI-01", id_corpus="8ca17e14d81e76af", priorite=1,
          citation="L’immigration de travail a été remplacée par une immigration de peuplement : seuls 13 % des nouveaux titres de séjour sont délivrés pour travailler.",
-         autres_versions="« Savez-vous, le pourcentage de nouveaux titres de séjour sur ces quatre cent mille personnes pour des gens qui sont venus bosser ? 17 % » (29/08/2026) ; « 400 000 titres de séjour supplémentaires. 17% seulement pour le travail » (09/09/2026) ; « l’immigration est devenue une immigration de peuplement, avec 500 000 entrées annuelles légales » (03/07/2026)",
+         autres_versions="« En 2025, la France a délivré 380 000 titres de séjour supplémentaires. Mais si vous ajoutez les demandeurs d'asile, c'est 500 000 personnes qui ont été autorisées en plus en une année […] seuls 17 % sont venus pour un motif professionnel » (20/11/2026) ; « Savez-vous, le pourcentage de nouveaux titres de séjour sur ces quatre cent mille personnes pour des gens qui sont venus bosser ? 17 % » (29/08/2026) ; « 400 000 titres de séjour supplémentaires. 17% seulement pour le travail » (09/09/2026) ; « l’immigration est devenue une immigration de peuplement, avec 500 000 entrées annuelles légales » (03/07/2026)",
          grandeur_testee="Premiers titres de séjour par motif (Eurostat, données du ministère de l'Intérieur)"),
     dict(id="IMMI-02", type="mesure", id_corpus=P, date="2026-09-01", priorite=1,
          citation="Diviser par huit la délivrance de titres de séjour",
@@ -28,7 +28,7 @@ A = [
          grandeur_testee="Résultat publié par l'Ifop, méthode et comparabilité dans le temps"),
     dict(id="IMMI-06", id_corpus="0d24f6cdeaa224bf", priorite=2,
          citation="en vingt ans, le nombre de naissances d’enfants dont les deux parents sont Français a diminué de 13,7 % quand le nombre de naissances d’enfants dont au moins un des deux parents est étranger a augmenté de 63 %",
-         autres_versions="« nous n’avons jamais fait aussi peu d’enfants – près de 25% de naissances en moins qu’en 2010 ! » (03/07/2026)",
+         autres_versions="« Vous savez qu'il y a 25% d'enfants de moins depuis 15 ans » (14/11/2026) ; « nous n’avons jamais fait aussi peu d’enfants – près de 25% de naissances en moins qu’en 2010 ! » (03/07/2026)",
          grandeur_testee="Naissances selon la nationalité des parents (Insee, état civil)"),
 ]
 

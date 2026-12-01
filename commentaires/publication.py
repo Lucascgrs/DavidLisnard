@@ -194,8 +194,11 @@ def publier(tout: bool = False, journal=print) -> dict:
                  {"nom": "cube", "donnees": export.cube(commentaires)}]
     lecture = export.themes()
     if lecture:
-        syntheses.append({"nom": "themes", "donnees": lecture})
+        syntheses += export.decouper_themes(lecture)
     base.ecrire("syntheses", syntheses, "nom", paquet=1)  # une par envoi : ensemble, elles dépassent le délai de la base
+    # morceaux de thèmes en trop (il y a moins de thèmes qu'à l'envoi précédent) : supprimés
+    morceaux = sum(s["nom"].startswith("themes.") for s in syntheses)
+    base.supprimer("syntheses", "nom", [f"themes.{i}" for i in range(morceaux + 1, 400)])
     bilan = {"commentaires": len(a_envoyer), "retires": len(retires), "publications": len(publications)}
     journal(f"   publié : {bilan['commentaires']} commentaires nouveaux ou changés, {bilan['retires']} retirés "
             f"({len(commentaires)} en ligne, {len(publications)} publications) ; statistiques recalculées"

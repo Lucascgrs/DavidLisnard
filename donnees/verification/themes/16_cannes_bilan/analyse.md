@@ -19,10 +19,10 @@ Il y a deux nuances :
 | --- | --- | --- |
 | Exact | 3 | CAN-01, 03, 05 |
 | Plutôt exact | 2 | CAN-02, 04 |
-| Invérifiable | 1 | CAN-06 |
+| Invérifiable | 2 | CAN-06, 07 |
 
 Chiffres : `calculs/resultats.csv`. Méthode : `calculs/METHODE.md`. Graphique :
-`calculs/graphiques/dette_cannes.png`. Fichiers : `brut/`, `sources.csv`. Données du 14/11/2026.
+`calculs/graphiques/dette_cannes.png`. Fichiers : `brut/`, `sources.csv`. Données du 14/11/2026 (CAN-07 : 01/12/2026).
 
 ---
 
@@ -39,6 +39,8 @@ Chiffres : `calculs/resultats.csv`. Méthode : `calculs/METHODE.md`. Graphique :
 - Contexte : la dette avait plus que doublé entre 2001 et 2008 (de 147 à 315 M€), sous la mandature précédente, où
   Lisnard était premier adjoint. Le désendettement depuis 2009 corrige en partie ce pic. Il affirmait en 2011 avoir
   obtenu le plan de désendettement en 2008.
+- En novembre 2026, il dit « 84 millions d'euros en 12 ans ». Les comptes donnent −81,2 M€ de fin 2013 à fin
+  2025 sur le budget principal : l'ordre de grandeur est juste, à 3 M€ près.
 
 ## CAN-02 — « Une multiplication par dix de la capacité d'autofinancement (55,92 M€ en 2024 contre 5,48 M€ en 2014) » (21/08/2025)
 
@@ -81,6 +83,8 @@ Chiffres : `calculs/resultats.csv`. Méthode : `calculs/METHODE.md`. Graphique :
 
 - Selon l'Insee (Filosofi 2021), le taux de pauvreté est de 21,0 % à Cannes, contre 14,9 % en France
   métropolitaine. [M5]
+- Le 24/11/2026, il dit « 23 % ». Filosofi 2021 reste la dernière donnée communale téléchargée ici (21,0 %) ;
+  le chiffre de 23 % n'est pas retrouvé et peut venir d'un millésime plus récent ou d'un autre périmètre.
 
 ## CAN-06 — « Les ponctions de l'État sur les finances de la Ville de Cannes qui s'élèvent à 139 millions d'euros depuis 2014 » (14/02/2023)
 
@@ -93,6 +97,20 @@ Chiffres : `calculs/resultats.csv`. Méthode : `calculs/METHODE.md`. Graphique :
     la communauté d'agglomération. Ce point n'a pas été vérifié.
 - Son chiffre de 139 M€ se situe entre ces deux calculs et peut inclure d'autres prélèvements (péréquation). Il
   n'est pas reproductible avec les données téléchargées.
+
+
+## CAN-07 — « À Cannes, on a réduit les effectifs en valeur absolue depuis que je suis maire de 20 % […] la baisse nette doit être à 18 % quasiment » (22/11/2026, BFMTV)
+
+**Verdict : invérifiable** avec les données publiques téléchargées. [M7]
+
+- Les comptes publiés par la DGFiP ne donnent pas le nombre d'agents de la commune.
+- Ils donnent la masse salariale du budget principal : 108,7 M€ en 2014, 105,1 M€ en 2025 (−3,3 % en euros
+  courants), avec un point bas à 96,3 M€ en 2022. Une masse salariale en légère baisse alors que les rémunérations
+  publiques ont été revalorisées plusieurs fois est compatible avec une baisse sensible des effectifs, mais ne permet
+  pas de la chiffrer.
+- Ses versions varient : « plus de 15 % à périmètre constant » (01/11/2026), « 18 % quasiment » (22/11/2026). Le
+  bilan social de la ville (rapport annuel sur les effectifs) permettrait de trancher ; il n'a pas été trouvé en
+  téléchargement libre.
 
 ---
 

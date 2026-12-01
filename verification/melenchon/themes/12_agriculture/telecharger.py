@@ -17,6 +17,9 @@ SOURCES = [
            EUROSTAT + "nama_10_a10_e", "eurostat/nama_10_a10_e_agriculture_fr.json", ["AGRI-01"], licence="CC BY 4.0",
            params={"geo": "FR", "nace_r2": "A", "unit": "THS_PER", "na_item": ["EMP_DC", "SAL_DC"],
                    "sinceTimePeriod": "2000"}),
+    Source("INSEE-FOCUS-AGRICULTEURS", "Insee", "Insee Focus n° 212 : Les agriculteurs, de moins en moins nombreux et de plus "
+           "en plus d'hommes (23/10/2020)", "A", "https://www.insee.fr/fr/statistiques/4806717", "insee/focus_212_agriculteurs.html",
+           ["AGRI-02"], licence="Licence ouverte Etalab 2.0", outil="curl", date_publication="2020-10-23"),
 ]
 
 if __name__ == "__main__":

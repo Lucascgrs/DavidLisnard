@@ -5,9 +5,11 @@
 // - toutes les quelques secondes, page visible : les marques de suivi seulement (marquesRecentes), pour que chacun
 //   voie aussitôt ce que font les autres. Quand rien n'a changé, la requête rend une liste vide en moins d'une ms.
 // Filtres, tris et comptages se font ici, sur l'ordinateur du modérateur. Tout est effacé à la déconnexion.
+// Seuls les groupes choisis à la connexion sont demandés à la base (commentaires et publications) : le cache ne
+// sert que si ce sont les mêmes groupes.
 import { rest } from "./api.js";
 
-const VERSION = 5;          // changer quand la forme des données change : tout est retéléchargé (2 : cible, un seul groupe ; 3 : thèmes, réponses ; 4 : cible retirée ; 5 : tous les groupes)
+const VERSION = 6;          // changer quand la forme des données change : tout est retéléchargé (2 : cible, un seul groupe ; 3 : thèmes, réponses ; 4 : cible retirée ; 5 : tous les groupes ; 6 : groupes choisis à la connexion)
 const PAGE = 1000;          // lignes par requête (plafond de l'API Supabase)
 const RECHARGER_JOURS = 7;  // filet de sécurité : tout retélécharger au-delà
 
@@ -57,14 +59,34 @@ export const etat = {
   curseurs: { maj: null, code: null, retires: null, suivi: null, pub: 0, reponses: null, themes: null },
   complet: 0,          // heure du dernier téléchargement complet
   synchro: 0,          // heure de la dernière actualisation
+  groupes: [],         // noms des groupes choisis à la connexion (ce qui est demandé à la base)
 };
 
-/** Lit toutes les pages d'une requête triée, en suivant le curseur rendu par suite(ligne). */
+/** Fixe les groupes à charger (ceux cochés à la connexion). */
+export function fixerGroupes(liste) {
+  etat.groupes = [...liste].sort();
+}
+
+/** Vide l'état en mémoire (le cache du navigateur n'est pas touché ici). */
+function vider() {
+  etat.lignes.clear(); etat.pubs.clear(); etat.suivi.clear(); etat.reponses.clear(); etat.themesRep.clear();
+  etat.curseurs = { maj: null, code: null, retires: null, suivi: null, pub: 0, reponses: null, themes: null };
+  etat.complet = 0;
+  etat.synchro = 0;
+}
+
+/** Liste de noms pour un filtre PostgREST « in.(…) » : chaque nom entre guillemets. */
+const enListe = (noms) => `(${noms.map((n) => `"${n.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`).join(",")})`;
+
+/** Lit toutes les pages d'une requête triée, en suivant le curseur rendu par suite(ligne). construire rend soit un
+ *  chemin (GET), soit { chemin, corps } (appel de fonction en POST). */
 async function pages(construire, suite, avancement) {
   const toutes = [];
   let curseur = null;
   for (;;) {
-    const ls = await (await rest(construire(curseur))).json();
+    const q = construire(curseur);
+    const r = typeof q === "string" ? await rest(q) : await rest(q.chemin, { methode: "POST", corps: q.corps });
+    const ls = await r.json();
     toutes.push(...ls);
     if (avancement) avancement(toutes.length);
     if (ls.length < PAGE) return toutes;
@@ -76,7 +98,8 @@ async function lignesDepuis(maj, code, avancement) {
   let m = maj, c = code;
   const ls = await pages(
     // Fonction moderation_page de la base (commentaires/schema.sql) : la vue triée dépassait les 8 s permises (2026-11-23).
-    (cur) => { if (cur) [m, c] = cur; return `rpc/moderation_page?_n=${PAGE}${m ? `&_maj=${enc(m)}&_code=${enc(c)}` : ""}`; },
+    // Seuls les groupes choisis sont rendus (2026-11-24).
+    (cur) => { if (cur) [m, c] = cur; return { chemin: "rpc/moderation_page", corps: { _n: PAGE, _maj: m, _code: c, _groupes: etat.groupes } }; },
     (l) => [l.maj, l.code], avancement);
   for (const l of ls) etat.lignes.set(l.code, l);
   if (ls.length) { etat.curseurs.maj = ls[ls.length - 1].maj; etat.curseurs.code = ls[ls.length - 1].code; }
@@ -106,7 +129,7 @@ async function retiresDepuis(le) {
 async function pubsDepuis(id) {
   let depuis = id;
   const ls = await pages(
-    (cur) => { if (cur) depuis = cur; return `moderation_pubs?select=*&id=gt.${depuis}&order=id.asc&limit=${PAGE}`; },
+    (cur) => { if (cur) depuis = cur; return `moderation_pubs?select=*&id=gt.${depuis}&groupe=in.${enc(enListe(etat.groupes))}&order=id.asc&limit=${PAGE}`; },
     (p) => p.id);
   for (const p of ls) etat.pubs.set(p.id, p);
   if (ls.length) etat.curseurs.pub = ls[ls.length - 1].id;
@@ -129,8 +152,7 @@ async function bibliotheque() {
 }
 
 async function toutTelecharger(avancement) {
-  etat.lignes.clear(); etat.pubs.clear(); etat.suivi.clear(); etat.reponses.clear(); etat.themesRep.clear();
-  etat.curseurs = { maj: null, code: null, retires: null, suivi: null, pub: 0, reponses: null, themes: null };
+  vider();
   // Les retraits antérieurs ne comptent pas : on part de l'état actuel. Repère pris avant, pour ne rien manquer.
   const dernier = await (await rest("moderation_retires?select=le&order=le.desc&limit=1")).json();
   etat.curseurs.retires = dernier[0]?.le || "1970-01-01T00:00:00Z";
@@ -143,17 +165,21 @@ async function toutTelecharger(avancement) {
 
 function sauver() {
   ecrireCache({
-    version: VERSION, complet: etat.complet, synchro: etat.synchro, curseurs: etat.curseurs,
+    version: VERSION, groupes: etat.groupes, complet: etat.complet, synchro: etat.synchro, curseurs: etat.curseurs,
     lignes: [...etat.lignes.values()], pubs: [...etat.pubs.values()],
     suivi: [...etat.suivi].map(([code, s]) => ({ code, ...s })),
     reponses: [...etat.reponses.values()], themesRep: [...etat.themesRep.values()],
   });
 }
 
-/** Au démarrage : ce qui est déjà dans le navigateur (affichage immédiat), sinon rien. */
+/** Au démarrage : ce qui est déjà dans le navigateur (affichage immédiat), sinon rien. Un cache fait pour d'autres
+ *  groupes ne sert à rien : l'état en mémoire est alors vidé, et tout sera retéléchargé. */
 export async function charger() {
   const c = await lireCache();
-  if (!c || c.version !== VERSION) return false;
+  if (!c || c.version !== VERSION || JSON.stringify(c.groupes) !== JSON.stringify(etat.groupes)) {
+    vider();
+    return false;
+  }
   etat.lignes = new Map(c.lignes.map((l) => [l.code, l]));
   etat.pubs = new Map(c.pubs.map((p) => [p.id, p]));
   etat.suivi = new Map(c.suivi.map(({ code, ...s }) => [code, s]));

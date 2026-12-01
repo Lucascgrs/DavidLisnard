@@ -19,7 +19,7 @@ et asile représentent 208 000 titres, soit quatre fois l'objectif.
 | Opinion ou promesse | 1 | IMMI-02 |
 
 Chiffres : `calculs/resultats.csv`. Méthode : `calculs/METHODE.md`. Fichiers : `brut/`, `sources.csv`. Données du
-14/11/2026.
+14/11/2026 (demandes d'asile : 01/12/2026).
 
 ![Premiers titres de séjour par motif](calculs/graphiques/premiers_titres_motifs.png)
 
@@ -35,6 +35,11 @@ Chiffres : `calculs/resultats.csv`. Méthode : `calculs/METHODE.md`. Fichiers : 
   exactes pour leur année, mais il les mélange à trois semaines d'intervalle.
 - « 400 000 titres » est un arrondi acceptable (377 000 selon Eurostat). Les « 500 000 entrées annuelles légales »
   (juillet 2026) ne correspondent à aucun chiffre de premiers titres.
+- Le 20/11/2026, il précise : « 380 000 titres de séjour » en 2025 (exact : 377 462), et « si vous ajoutez les
+  demandeurs d'asile, c'est 500 000 personnes ». Avec les 116 475 premières demandes d'asile de 2025, on arrive bien à
+  493 937. Mais l'addition compte deux fois une partie des personnes : un demandeur d'asile qui obtient une protection
+  reçoit ensuite un titre de séjour, et les déboutés ne sont pas « autorisés » à rester. Dans la même phrase, il
+  redit « 17 % » pour le travail : c'est le chiffre de 2022-2024 ; en 2025, c'est 13,5 %.
 - « Immigration de peuplement » est une lecture politique, pas un fait statistique. Une partie des étudiants repart,
   et les titres humanitaires répondent au droit d'asile.
 
@@ -96,7 +101,10 @@ approximatif).
 - En 2025, 28 % des naissances ont au moins un parent étranger. Attention : la série est rompue en 2023, le « second
   parent » pouvant désormais être une femme.
 - « Près de 25 % de naissances en moins qu'en 2010 » (juillet 2026) : 833 654 en 2010, 644 343 en 2025, soit −22,7 %.
-  Plutôt exact.
+  Plutôt exact. Il le redit le 14/11/2026 (« 25 % d'enfants de moins depuis 15 ans ») : même verdict, l'arrondi
+  est un peu fort mais la baisse est réelle et rapide.
+
+![Naissances en France depuis 1998](calculs/graphiques/naissances_1998_2025.png)
 
 ---
 

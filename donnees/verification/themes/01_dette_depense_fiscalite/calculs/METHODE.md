@@ -219,3 +219,30 @@ Lisnard a parlé. Les verdicts en tiennent compte quand l'écart compte.
 - Entrées : `EUROSTAT-TAXAG` (France 46,0 %, zone euro 41,3 % en 2025), `EUROSTAT-PIB`.
 - Calcul : (taux France − taux zone euro) × PIB 2025.
 - **Estimation, non fiable à 100 %** : à PIB inchangé ; avec la définition de l'OCDE l'écart serait différent.
+
+## M23 — La dette « qui augmente de 8 650 euros par seconde » et les intérêts (`DETTE-23`)
+
+- Entrées : `EUROSTAT-EDP-DETTE` (dette au sens de Maastricht en fin d'année), `EUROSTAT-DETTE-TRIM` (dette
+  trimestrielle, jusqu'au 2e trimestre 2026), `EUROSTAT-INTERETS-TRIM` (intérêts versés, D41, toutes administrations),
+  `SENAT-EFE-PLF2027` (charge de la dette de l'État : 61,6 Md€ en 2026 révisé, 71,9 Md€ au PLF 2027).
+- Calcul : hausse de la dette sur une période / nombre de secondes de la période (365,25 × 24 × 3 600 par an).
+  Périodes : chaque année civile 2017-2025 ; les 12 derniers mois connus (2e trimestre 2025 → 2e trimestre 2026) ;
+  le 1er semestre 2026 annualisé (× 2), pour montrer d'où peut venir un chiffre plus élevé.
+- Intérêts : somme des quatre derniers trimestres (D41, toutes administrations) ; son propre compteur
+  (7 570 000 € en une heure) est ramené à l'année (× 24 × 365,25).
+- Limite : la dette progresse plus vite au premier semestre qu'au second (gestion de la trésorerie de l'État) ; un
+  rythme calculé sur quelques mois ne vaut pas pour l'année.
+
+## M24 — « 2,7 % de déficit » à l'élection d'Emmanuel Macron, « plus de 5 % » aujourd'hui (`DETTE-24`)
+
+- Entrées : `EUROSTAT-GOV10A-MAIN` (B9, solde public en % du PIB, série actuelle) ; `EUROSTAT-DETTE-TRIM`.
+- Calcul : lecture directe des déficits 2016, 2017, 2018 et 2025 ; hausse de la dette du 1er trimestre 2017 au 2e
+  trimestre 2026.
+- Limite : les chiffres de 2017 ont été révisés depuis (changements de base, reclassement de la dette de SNCF
+  Réseau). La valeur publiée à l'époque n'est pas recalculée ici.
+
+## M25 — La CSG des actifs et des inactifs (`DETTE-25`)
+
+- Entrée : `SP-CSG-ACTIVITE-REMPLACEMENT` (page service-public.gouv.fr, vérifiée le 01/12/2026).
+- Calcul : aucun ; les phrases donnant les taux sont recopiées dans `calculer.py` (`LUS_DANS_LE_HTML`) et le script
+  vérifie qu'elles figurent dans la page avant d'écrire les résultats.

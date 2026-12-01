@@ -109,11 +109,63 @@ def depenses():
             src, "M3", "", f"États fédérés / régions autonomes : {g(geo, 'S1312', 'PC_GDP')} % du PIB")
 
 
+def investissement():
+    """DEC-04 : part des administrations locales dans l'investissement public (FBCF, P51G)."""
+    e = L.eurostat(BRUT / "eurostat/gov_10a_main_investissement_secteurs.json")
+    p = e[e.unit == "MIO_EUR"].pivot_table(index=["geo", "time"], columns="sector", values="valeur")
+    fr = p.loc["FR"]
+    part = fr["S1313"] / fr["S13"] * 100
+    src = "EUROSTAT-INVESTISSEMENT-SECTEURS"
+    for an in ["2000", "2010", "2019", "2024", "2025"]:
+        res("DEC-04", f"France, {an}", "Investissement des administrations locales / investissement public total", part[an], "%", an, src,
+            "M4", "70 %", f"{fr.loc[an, 'S1313'] / 1e3:.1f} Md€ sur {fr.loc[an, 'S13'] / 1e3:.1f} Md€")
+    d = L.eurostat(BRUT / "eurostat/gov_10a_exp_investissement_defense_fr.json").pivot_table(index="time", columns="cofog99",
+                                                                                                values="valeur")
+    an = d["GF02"].dropna().index.max()
+    civil = fr.loc[an, "S1313"] / (fr.loc[an, "S13"] - d.loc[an, "GF02"]) * 100
+    res("DEC-04", f"France, {an}, hors défense", "Investissement local / investissement public civil (hors défense)", civil, "%", an,
+        src + " ; EUROSTAT-INVESTISSEMENT-DEFENSE", "M4", "70 %", f"investissement de défense : {d.loc[an, 'GF02'] / 1e3:.1f} Md€")
+    res("DEC-04", "France, part la plus élevée depuis 1995", "Investissement local / investissement public total", part.max(), "%",
+        part.idxmax(), src, "M4", "70 %")
+    for geo, nom in [("EU27_2020", "UE à 27"), ("DE", "Allemagne"), ("IT", "Italie"), ("ES", "Espagne")]:
+        x = p.loc[geo].loc["2024"]
+        res("DEC-04", f"{nom}, 2024", "Investissement local / investissement public total", x["S1313"] / x["S13"] * 100, "%", "2024", src, "M4",
+            "", f"États fédérés ou régions autonomes : {x.get('S1312', 0) / x['S13'] * 100:.1f} %")
+    return part
+
+
+def graphique_investissement(part):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
+                         "axes.edgecolor": "#b9b8b3", "xtick.color": "#52514e", "ytick.color": "#52514e"})
+    (ICI / "graphiques").mkdir(exist_ok=True)
+    x = [int(a) for a in part.index]
+    fig, ax = plt.subplots(figsize=(7.5, 4.2), dpi=200)
+    ax.plot(x, part.values, color="#2a78d6", lw=2)
+    for a in ["1995", "2025"]:
+        ax.annotate(f"{part[a]:.0f} %", (int(a), part[a]), textcoords="offset points", xytext=(0, -16), ha="center", fontsize=9)
+    ax.axhline(70, color="#eb6834", lw=1.6, ls="--")
+    ax.text(1995, 71.5, "Il annonce : 70 % (23/11/2026)", fontsize=9, color="#0b0b0b")
+    ax.set_ylim(0, 80)
+    ax.set_ylabel("% de l'investissement public")
+    ax.grid(axis="y", color="#e4e3df", lw=0.8)
+    ax.set_axisbelow(True)
+    ax.set_title("Part des collectivités dans l'investissement public", loc="left", fontsize=12, color="#0b0b0b")
+    fig.text(0.01, 0.01, "Formation brute de capital fixe des administrations publiques locales / ensemble des administrations "
+             "publiques (R&D comprise).\nSource : Eurostat, gov_10a_main.", fontsize=7.5, color="#52514e")
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    fig.savefig(ICI / "graphiques" / "investissement_public_local.png")
+    plt.close(fig)
+
+
 def main():
     verifier_pdf()
     dgf()
     dette()
     depenses()
+    graphique_investissement(investissement())
     with open(SORTIE, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(R[0]))
         w.writeheader()

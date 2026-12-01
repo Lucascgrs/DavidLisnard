@@ -10,6 +10,12 @@ from verification.commun.sources import Source, executer
 ICI = donnees_de(__file__)
 BRUT, CATALOGUE = ICI / "brut", ICI / "sources.csv"
 
+T05 = "05_decentralisation"
+REPRISES = [
+    ("EUROSTAT-INVESTISSEMENT-SECTEURS", T05, ["DEC-02"]),
+    ("EUROSTAT-INVESTISSEMENT-DEFENSE", T05, ["DEC-02"]),
+    ("EUROSTAT-DETTE-LOCALE-TRIM", T05, ["DEC-02"]),
+]
 SOURCES = [
     Source("RNE-MAIRES", "Ministère de l'Intérieur (répertoire national des élus)",
            "Répertoire national des élus : maires (date de naissance, catégorie socioprofessionnelle)", "A",
@@ -19,4 +25,4 @@ SOURCES = [
 ]
 
 if __name__ == "__main__":
-    executer(SOURCES, BRUT, CATALOGUE, forcer="--forcer" in sys.argv)
+    executer(SOURCES, BRUT, CATALOGUE, forcer="--forcer" in sys.argv, reprises=REPRISES)

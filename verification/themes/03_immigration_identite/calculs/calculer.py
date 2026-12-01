@@ -66,6 +66,12 @@ def titres():
         res("IMMI-01", f"France, {an}", "Part des premiers titres délivrés pour un motif professionnel", t["EMP"] / t["TOTAL"] * 100, "%",
             an, "EUROSTAT-PREMIERS-TITRES", "M1", "13 % (août 2026) ; 17 % (fin août et septembre 2026)",
             f"famille {t['FAM'] / t['TOTAL'] * 100:.1f} % ; études {t['EDUC'] / t['TOTAL'] * 100:.1f} % ; autres motifs (dont humanitaire) {t['OTH'] / t['TOTAL'] * 100:.1f} %")
+    asile = L.eurostat(BRUT / "eurostat/migr_asyappctza_fr.json").set_index("time").valeur
+    res("IMMI-01", "France, 2025", "Premières demandes d'asile", asile["2025"], "personnes", "2025", "EUROSTAT-ASILE", "M1",
+        "« 500 000 » avec les demandeurs d'asile (20/11/2026)")
+    res("IMMI-01", "France, 2025", "Premiers titres + premières demandes d'asile", f.loc["2025", "TOTAL"] + asile["2025"], "personnes",
+        "2025", "EUROSTAT-PREMIERS-TITRES ; EUROSTAT-ASILE", "M1", "« 500 000 » (20/11/2026)",
+        "addition qui compte deux fois une partie des personnes : un demandeur d'asile protégé reçoit ensuite un titre")
     return f
 
 
@@ -162,6 +168,33 @@ def graphique(f):
     plt.close(fig)
 
 
+def graphique_naissances():
+    """Naissances vivantes depuis 1998, avec les deux points de sa comparaison (2010 et 2025)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    b = L.eurostat(BRUT / "eurostat/demo_gind_fr.json").set_index("time").valeur
+    x = [int(a) for a in b.index]
+    fig, ax = plt.subplots(figsize=(7.5, 4.2), dpi=200)
+    ax.plot(x, b.values / 1e3, color="#2a78d6", lw=2)
+    for a, dy in [("2010", 10), ("2025", -18)]:
+        ax.plot([int(a)], [b[a] / 1e3], "o", color="#2a78d6", ms=7, mec="white", mew=1.5)
+        ax.annotate(f"{b[a]:,.0f}".replace(",", " ") + f" en {a}", (int(a), b[a] / 1e3), textcoords="offset points",
+                    xytext=(0, dy), ha="center", fontsize=9, color="#0b0b0b")
+    baisse = (1 - b["2025"] / b["2010"]) * 100
+    ax.text(1999, 610, f"−{baisse:.1f} % de 2010 à 2025\n(il dit « 25 % d'enfants de moins depuis 15 ans »)".replace(".", ","),
+            fontsize=9, color="#0b0b0b")
+    ax.set_ylim(550, 900)
+    ax.set_ylabel("naissances vivantes (milliers)")
+    ax.grid(axis="y", color="#e4e3df", lw=0.8)
+    ax.set_axisbelow(True)
+    ax.set_title("Naissances en France depuis 1998", loc="left", fontsize=12, color="#0b0b0b")
+    fig.text(0.01, 0.01, "France entière. Source : Eurostat (demo_gind), données de l'Insee.", fontsize=8, color="#52514e")
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    fig.savefig(GRAPH / "naissances_1998_2025.png")
+    plt.close(fig)
+
+
 def main():
     verifier_pdf()
     f = titres()
@@ -171,6 +204,7 @@ def main():
     ifop()
     naissances()
     graphique(f)
+    graphique_naissances()
     with open(SORTIE, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(R[0]))
         w.writeheader()

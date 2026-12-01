@@ -12,15 +12,18 @@ de 14 %, et l'Europe de 9 %, pas de 5 %. C'est la France qui est à 6 %. Ses chi
 totale, pas de la « recherche publique ». Sur la seule recherche publique, la France dépense un peu plus que les
 États-Unis.
 
+Nouveau en novembre 2026 : il décrit exactement le recul de l'activité en 2026 (−0,2 %, 0, −0,2 %). Il a
+tort de dire que la France « vient de passer derrière l'Espagne » pour l'industrie : c'est le cas depuis au moins 2000.
+
 | Verdict | Nombre | Affirmations |
 | --- | --- | --- |
-| Exact | 1 | ECO-04 |
+| Exact | 2 | ECO-04, 06 |
 | Plutôt exact | 2 | ECO-01, 02 |
-| Trompeur | 1 | ECO-05 |
+| Trompeur | 2 | ECO-05, 07 |
 | Faux | 1 | ECO-03 |
 
 Chiffres : `calculs/resultats.csv`. Méthode : `calculs/METHODE.md`. Fichiers : `brut/`, `sources.csv`. Données du
-14/11/2026.
+14/11/2026 (ECO-06 et 07 : 01/12/2026).
 
 ![Productivité horaire depuis 2010](calculs/graphiques/productivite_2010_2024.png)
 
@@ -81,3 +84,33 @@ Chiffres : `calculs/resultats.csv`. Méthode : `calculs/METHODE.md`. Fichiers : 
   de la recherche publique.
 - Son argument de fond (la France investit moins dans la recherche) est juste, mais le diagnostic est mal placé, ce
   qui change les remèdes.
+
+## ECO-06 — « Une activité en réalité en récession, moins 0,2 au premier trimestre, 0 au deuxième trimestre, moins 0 au troisième trimestre. Donc on produit moins » (02/11/2026)
+
+**Verdict : exact.** Confiance : forte. [M6]
+
+- Le PIB français a reculé de 0,2 % au 1er trimestre 2026, stagné (0,0 %) au 2e et reculé de 0,2 % au 3e (Eurostat,
+  données de l'Insee). Sur les trois trimestres, l'activité a baissé de 0,4 %.
+- Le « moins 0 » du 3e trimestre est une erreur de la transcription automatique ; le chiffre publié fin octobre est
+  −0,2 %.
+- Nuance : au sens strict (deux trimestres de baisse consécutifs), il n'y a pas eu de récession « technique », le 2e
+  trimestre étant à zéro. Mais trois trimestres sans croissance, dont deux de recul, justifient de dire qu'on « produit
+  moins ».
+
+![Croissance du PIB français, trimestre par trimestre](calculs/graphiques/pib_trimestriel_2023_2026.png)
+
+## ECO-07 — « On vient de passer derrière l'Espagne en industrie manufacturière » (15/11/2026, vidéo « Hibernatus »)
+
+**Verdict : trompeur.** Confiance : forte. [M7]
+
+- La France est bien derrière l'Espagne pour le poids de l'industrie manufacturière : 11,2 % de la valeur ajoutée en
+  2025, contre 11,7 % en Espagne.
+- Mais ce n'est pas nouveau : la part française est inférieure à la part espagnole chaque année depuis 2000 (16,1 %
+  contre 17,9 % en 2000). Aucune année de la série ne la place devant.
+- En volume de production, la France reste loin devant : 299 Md€ de valeur ajoutée manufacturière en 2025, contre
+  179 Md€ pour l'Espagne (1,67 fois plus).
+- Conclusion : le constat de désindustrialisation est juste, mais « on vient de passer derrière » présente comme un
+  événement récent une situation qui dure depuis au moins vingt-cinq ans.
+
+![Poids de l'industrie manufacturière dans l'économie](calculs/graphiques/industrie_manufacturiere_4_pays.png)
+

@@ -50,6 +50,65 @@ def res(aff, variante, grandeur, valeur, unite, annee, sources, section, lisnard
               "note": note})
 
 
+UE27 = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "EL", "HU", "IE", "IT", "LV", "LT", "LU",
+        "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"]
+
+
+def retraites_part_depense():
+    """RET-06 : 425 Md€ de retraites, 25 % des dépenses publiques ; rang de la France dans l'UE."""
+    s = L.eurostat(BRUT / "eurostat/spr_exp_func_vieillesse_survie_ue.json")
+    p = s.pivot_table(index=["geo", "time"], columns=["spfunc", "unit"], values="valeur")
+    te = L.eurostat(BRUT / "eurostat/gov_10a_main_te_fr.json").pivot_table(index="time", columns="unit", values="valeur")["MIO_EUR"]
+    src = "EUROSTAT-PROTSOC-VIEILLESSE-UE"
+    for an in ["2024", "2025"]:
+        m = p.loc[("FR", an), ("OLD_SRV", "MIO_EUR")]
+        res("RET-06", f"France, {an}", "Dépenses de retraite (vieillesse et survie)", m / 1e3, "Md€", an, src, "M6", "425 Md€",
+            f"dont vieillesse {p.loc[('FR', an), ('OLD', 'MIO_EUR')] / 1e3:.1f} Md€, survie (pensions de réversion) "
+            f"{p.loc[('FR', an), ('SRV', 'MIO_EUR')] / 1e3:.1f} Md€")
+        res("RET-06", f"France, {an}", "Dépenses de retraite / dépense publique totale", m / te[an] * 100, "%", an,
+            src + " ; EUROSTAT-DEPENSE-PUBLIQUE-FR", "M6", "25 % des dépenses",
+            "dépenses de protection sociale (comptes Esposs) rapportées à la dépense des administrations (comptes nationaux) : "
+            "ordre de grandeur, les deux périmètres ne coïncident pas exactement")
+    pib = p.xs("2024", level=1)[("OLD_SRV", "PC_GDP")]
+    ue = pib[pib.index.isin(UE27)].sort_values(ascending=False)
+    res("RET-06", "UE à 27, 2024", "Rang de la France pour les dépenses de retraite en % du PIB", list(ue.index).index("FR") + 1, "rang",
+        "2024", src, "M6", "", f"France {ue['FR']:.1f} % du PIB ; devant elle : {', '.join(ue.index[:list(ue.index).index('FR')])} ; "
+        f"moyenne de l'UE {pib['EU27_2020']:.1f} %")
+    return ue, pib["EU27_2020"]
+
+
+def graphique_ue(args):
+    ue, moyenne = args
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
+                         "axes.edgecolor": "#b9b8b3", "xtick.color": "#52514e", "ytick.color": "#52514e"})
+    noms = {"AT": "Autriche", "BE": "Belgique", "BG": "Bulgarie", "HR": "Croatie", "CY": "Chypre", "CZ": "Tchéquie", "DK": "Danemark",
+            "EE": "Estonie", "FI": "Finlande", "FR": "France", "DE": "Allemagne", "EL": "Grèce", "HU": "Hongrie", "IE": "Irlande",
+            "IT": "Italie", "LV": "Lettonie", "LT": "Lituanie", "LU": "Luxembourg", "MT": "Malte", "NL": "Pays-Bas", "PL": "Pologne",
+            "PT": "Portugal", "RO": "Roumanie", "SK": "Slovaquie", "SI": "Slovénie", "ES": "Espagne", "SE": "Suède"}
+    g = ue.iloc[::-1]
+    graph = ICI / "graphiques"
+    graph.mkdir(exist_ok=True)
+    fig, ax = plt.subplots(figsize=(7.5, 7.2), dpi=200)
+    ax.barh([noms[c] for c in g.index], g.values, color=["#2a78d6" if c == "FR" else "#b9cde8" for c in g.index], height=0.7)
+    for i, (c, v) in enumerate(g.items()):
+        ax.text(v + 0.15, i, f"{v:.1f}".replace(".", ","), va="center", fontsize=8, fontweight="bold" if c == "FR" else "normal")
+    ax.axvline(moyenne, color="#52514e", lw=1, ls=":")
+    ax.text(moyenne + 0.15, 1.5, f"moyenne de l'UE : {moyenne:.1f} %".replace(".", ","), fontsize=8.5, color="#52514e")
+    ax.set_xlabel("% du PIB")
+    ax.set_xlim(0, 19.5)
+    ax.grid(axis="x", color="#e4e3df", lw=0.8)
+    ax.set_axisbelow(True)
+    ax.set_title("Dépenses de retraite (vieillesse et réversion) en 2024", loc="left", fontsize=12, color="#0b0b0b")
+    fig.text(0.01, 0.01, "Fonctions « vieillesse » et « survie » de la protection sociale. Source : Eurostat, spr_exp_func.", fontsize=7.5,
+             color="#52514e")
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    fig.savefig(graph / "retraites_ue_2024.png")
+    plt.close(fig)
+
+
 def main():
     verifier_pdf()
     src = "CC-RETRAITES-2025"
@@ -85,6 +144,7 @@ def main():
         "5,5 Md€, « une grosse moitié du budget de la Justice »", f"soit {sncf / justice * 100:.0f} % des crédits de la Justice ({justice:.2f} Md€, hors pensions)")
     res("RET-05", "LFI 2025", "5,5 Md€ / crédits de la Justice", 5.5 / justice * 100, "%", "2025", "BUDGET-VERT-PLF2026", "M5",
         "« une grosse moitié »", "5,5 Md€ = pensions totales du régime, financées aussi par les cotisations (montant non vérifié ici)")
+    graphique_ue(retraites_part_depense())
     with open(SORTIE, "w", encoding="utf-8", newline="") as fh:
         wr = csv.DictWriter(fh, fieldnames=list(R[0]))
         wr.writeheader()

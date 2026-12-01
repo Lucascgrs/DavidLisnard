@@ -102,3 +102,21 @@ DETTE-21,salariés 2025,Gain mensuel moyen si 120 Md€ de cotisations allaient 
 DETTE-21,première année (60 % de 80 Md€),Gain mensuel moyen la première année,147.42,€ par mois et par salarié,2025,« près de 200 euros » au départ,EUROSTAT-SALARIES,M21,"ESTIMATION, non fiable à 100 % ; même hypothèse"
 DETTE-21,C3S + CVAE,"Rendement de la C3S (2022) et de la CVAE (part État, 2025)",8.37,Md€,2025,40 Md€ de baisse des impôts de production,FIPECO-IMPOTS-PRODUCTION-2022 ; VM2026-TOME1,M21,"ESTIMATION : la suppression des deux impôts cités coûte environ 8 à 9 Md€, le reste des 40 Md€ n'est pas précisé"
 DETTE-22,Eurostat 2025,Baisse nécessaire pour atteindre la moyenne de la zone euro,140.58,Md€,2025,100 Md€,EUROSTAT-TAXAG ; EUROSTAT-PIB,M22,ESTIMATION à PIB inchangé : France 46.0 % ; zone euro 41.3 % ; écart 4.7 points
+DETTE-23,"12 mois, du 2e trimestre 2025 au 2e trimestre 2026",Hausse de la dette publique,178.36,Md€,2026,"8 650 €/s, soit environ 273 Md€ par an",EUROSTAT-DETTE-TRIM,M23,
+DETTE-23,"12 mois, du 2e trimestre 2025 au 2e trimestre 2026",Hausse de la dette publique par seconde,5651.97,€/s,2026,8 650 €/s,EUROSTAT-DETTE-TRIM,M23,soit 488 M€ par jour (il annonce 748 M€)
+DETTE-23,année 2025 (fin 2024 → fin 2025),Hausse de la dette publique par seconde,4880.42,€/s,2025,8 650 €/s,EUROSTAT-EDP-DETTE,M23,hausse sur l'année : 154.0 Md€
+DETTE-23,"1er semestre 2026, rythme annualisé",Hausse de la dette publique par seconde,8582.02,€/s,2026,8 650 €/s,EUROSTAT-DETTE-TRIM,M23,"le premier semestre est plus fort que le reste de l'année : au 1er semestre 2025, le même calcul donnait 7039 €/s pour une hausse réelle de 4880 €/s sur l'année"
+DETTE-23,"toutes administrations, année 2025",Intérêts versés (D41),65.72,Md€,2025,plus de 70 Md€ cette année,EUROSTAT-INTERETS-TRIM,M23,
+DETTE-23,"toutes administrations, 12 mois à mi-2026",Intérêts versés (D41),72.78,Md€,2026,plus de 70 Md€ cette année,EUROSTAT-INTERETS-TRIM,M23,
+DETTE-23,"État seul, 2026 (prévision révisée)",Charge de la dette de l'État,61.6,Md€,2026,plus de 70 Md€ cette année,SENAT-EFE-PLF2027,M23,PLF 2027 : 71.9 Md€
+DETTE-23,son propre compteur : 7 570 000 € d'intérêts de l'État en une heure,Intérêts de l'État sur un an au rythme du compteur,66.36,Md€,2026,plus de 70 Md€,SENAT-EFE-PLF2027,M23,calcul à partir de son propre compteur
+DETTE-24,2016,Déficit public,3.8,% du PIB,2016,"2,7 % à son élection, plus de 5 % aujourd'hui",EUROSTAT-GOV10A-MAIN,M24,
+DETTE-24,2017,Déficit public,3.4,% du PIB,2017,"2,7 % à son élection, plus de 5 % aujourd'hui",EUROSTAT-GOV10A-MAIN,M24,
+DETTE-24,2018,Déficit public,2.3,% du PIB,2018,"2,7 % à son élection, plus de 5 % aujourd'hui",EUROSTAT-GOV10A-MAIN,M24,
+DETTE-24,2025,Déficit public,5.1,% du PIB,2025,"2,7 % à son élection, plus de 5 % aujourd'hui",EUROSTAT-GOV10A-MAIN,M24,
+DETTE-24,1er trimestre 2017 → 2e trimestre 2026,Hausse de la dette publique,1339.5,Md€,2026,1 400 milliards (vérifié à l'écoute ; « 400 » dans la transcription automatique),EUROSTAT-DETTE-TRIM,M24,de 2256 à 3596 Md€
+DETTE-25,salaires et revenus d'activité,Taux de CSG,9.2,%,2026,"plus de CSG pour un actif que pour un inactif ; de 9,2 à 6,6",SP-CSG-ACTIVITE-REMPLACEMENT,M25,
+DETTE-25,"pensions de retraite, taux normal",Taux de CSG,8.3,%,2026,"plus de CSG pour un actif que pour un inactif ; de 9,2 à 6,6",SP-CSG-ACTIVITE-REMPLACEMENT,M25,
+DETTE-25,"pensions de retraite, taux médian",Taux de CSG,6.6,%,2026,"plus de CSG pour un actif que pour un inactif ; de 9,2 à 6,6",SP-CSG-ACTIVITE-REMPLACEMENT,M25,
+DETTE-25,"allocations chômage, taux normal",Taux de CSG,6.2,%,2026,"plus de CSG pour un actif que pour un inactif ; de 9,2 à 6,6",SP-CSG-ACTIVITE-REMPLACEMENT,M25,
+DETTE-25,"pensions et chômage, taux réduit",Taux de CSG,3.8,%,2026,"plus de CSG pour un actif que pour un inactif ; de 9,2 à 6,6",SP-CSG-ACTIVITE-REMPLACEMENT,M25,

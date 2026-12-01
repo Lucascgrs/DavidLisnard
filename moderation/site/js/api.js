@@ -86,6 +86,15 @@ export async function rest(chemin, { methode = "GET", corps, entetes = {} } = {}
   return r;
 }
 
+/** Les groupes Facebook de la base (noms), pour la page de connexion : lus sans connexion (fonction moderation_groupes). */
+export async function groupesDisponibles() {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/moderation_groupes`, {
+    method: "POST", headers: { apikey: SUPABASE_CLE, "Content-Type": "application/json" }, body: "{}",
+  });
+  if (!r.ok) throw new Error(`groupes : erreur ${r.status}`);
+  return r.json();
+}
+
 /** Pose une marque de suivi ; rend l'heure d'enregistrement donnée par la base. */
 export async function suivre(cle, etat, par) {
   const r = await rest("rpc/suivre", { methode: "POST", corps: { _cle: cle, _etat: etat, _par: par || null } });
