@@ -61,6 +61,15 @@ export function ouvrirReponses(c, outils) {
   dessiner();
   $("panneau").querySelector("select, input, button")?.focus();
 }
+/** Depuis l'onglet « Réponses » : le même panneau, sans commentaire, ouvert sur le formulaire d'une réponse (r.id :
+ *  la modifier ; sinon en ajouter une au thème r.theme). */
+export function ouvrirEdition(r, outils) {
+  p = { c: { themes: r.theme, auteur: "", lien: null }, theme: r.theme, recherche: "", edition: null, outils, ouverts: new Set() };
+  $("panneau").hidden = false;
+  $("voile").hidden = false;
+  document.body.classList.add("panneau-ouvert");
+  editer(r);
+}
 export function fermerReponses() {
   if (!p) return;
   p = null;

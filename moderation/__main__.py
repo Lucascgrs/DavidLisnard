@@ -23,7 +23,8 @@
                                                   --par gemini si c'est Gemini qui a lu (PROMPT_GEMINI_THEMES.md)
     python -m moderation motdepasse               choisit le mot de passe du site de modération (le demande deux
                                                   fois) ; ferme les sessions ouvertes avec l'ancien
-    python -m moderation site deployer            met en ligne le site de modération (moderation/site/)
+    python -m moderation site deployer            met en ligne le site de modération (moderation/site/), avec
+                                                  l'argumentaire de l'onglet Réponses (moderation/argumentaire.py)
     python -m moderation site apercu              ouvre le site en local (http://localhost:8001)
 
 Les annotations sont faites par Claude, ou par Gemini puis relues par Claude, à la demande de l'utilisateur. Ce qui est annoté ne l'est

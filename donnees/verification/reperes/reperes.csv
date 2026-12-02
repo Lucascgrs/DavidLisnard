@@ -1,0 +1,13 @@
+id,theme,titre,question,graphique
+REP-RET-01,09,Niveau de vie des retraités comparé à celui des actifs,"« Il s'attaque aux retraités, qui ont déjà du mal à vivre »",
+REP-RET-02,09,"Pauvreté par âge : retraités, actifs, enfants",« Les retraités crèvent de faim » ; « Il veut supprimer les aides des plus pauvres »,pauvrete_par_age.png
+REP-TRA-01,06,Taux d'emploi des seniors et de l'ensemble des 15-64 ans,"« Travailler plus, c'est pour le MEDEF » ; « Qui va embaucher les seniors ? »",emploi_seniors.png
+REP-SOC-01,01,Dépense publique de protection sociale,« Il va casser la Sécu et la protection sociale »,protection_sociale_ue.png
+REP-SOC-02,17,Pauvreté avant et après les transferts sociaux,« Son projet va creuser les inégalités »,
+REP-SANTE-01,07,Reste à charge des ménages pour la santé,« On devra payer pour se soigner »,reste_a_charge_sante.png
+REP-SANTE-02,07,Dépenses de santé,« Il va casser l'hôpital » ; « L'hôpital manque de moyens »,
+REP-SANTE-03,07,Nombre de médecins,« Et les déserts médicaux ? » ; « Pourquoi ne pas former plus de médecins ? »,
+REP-ECOLE-01,08,Dépense publique d'enseignement,« Il ne parle pas du manque de moyens de l'école »,
+REP-ECOLE-02,08,Élèves par enseignant,« Il ne parle pas du manque de profs »,
+REP-CULT-01,15,Dépense publique pour la culture,« Il va couper dans la culture »,
+REP-NRJ-01,11,Prix de l'électricité des ménages,« Le prix de l'électricité va encore exploser »,prix_electricite_menages.png

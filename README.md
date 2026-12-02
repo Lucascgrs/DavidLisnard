@@ -92,6 +92,7 @@ DavidLisnard/
 │   ├── donnees.py                   commentaires Facebook, annotations, notes, lots
 │   ├── modele.py                    entraînement, mesures, classement
 │   ├── publication.py, reponses.py  envoi vers Supabase, réponses préparées
+│   ├── argumentaire.py              onglet Réponses : grands thèmes, chiffres clés, graphiques de la vérification
 │   ├── PROMPT_GEMINI*.md            consignes de lecture des commentaires
 │   └── site.py, site/               les pages du site de modération
 ├── verification/                    le site de vérification des chiffres, « python -m verification »
@@ -624,8 +625,9 @@ Facebook collecté (groupes et Page suivis, sans les publications elles-mêmes) 
   changer le mot de passe coupe aussitôt les sessions ouvertes). À la connexion, on coche les groupes Facebook à
   charger (liste lue dans la base par `moderation_groupes()` à chaque affichage, donc un nouveau groupe apparaît sans
   redéployer ; « Cap 2027 avec David Lisnard » coché par défaut, choix gardé dans le navigateur) : la base ne rend que ces groupes
-  (`moderation_page(…, _groupes)`, `moderation_pubs` filtrée). Un filtre « Groupes » en haut de toutes les vues choisit
-  ceux qui sont montrés parmi les chargés ; seul « Cap 2027 avec David Lisnard » est rangé par thème pour les réponses préparées (le site le rappelle). Compteurs du haut calculés sur les filtres en cours (groupes, période, thème, recherches) ; compteurs « à traiter » (insultants, questions, mots surveillés),
+  (`moderation_page(…, _groupes)`, `moderation_pubs` filtrée). Toutes les vues montrent tous les groupes chargés (le
+  filtre « Groupes » en haut de page a été retiré le 2026-12-01 : le choix se fait à la connexion) ; seul « Cap 2027
+  avec David Lisnard » est rangé par thème pour les réponses préparées. Compteurs du haut calculés sur les filtres en cours (période, thème, recherches) ; compteurs « à traiter » (insultants, questions, mots surveillés),
   vue Commentaires (filtres catégorie, mots surveillés, certitude, suivi, période,
   texte, auteur, publication ; tri par date, insulte, question, auteurs signalés), vues Auteurs et Publications,
   vue Statistiques (évolution des insultants, questions et mots surveillés par jour ou par semaine ; commentaires
@@ -658,6 +660,23 @@ Facebook collecté (groupes et Page suivis, sans les publications elles-mêmes) 
   (Gemini ou Claude ; `donnees/moderation/themes.csv`, `lots_themes/`), envoyés dans la colonne `themes` de la
   table `moderation`. Chiffres des réponses : seulement des faits sourcés (`verification/`, corpus Nouvelle
   Énergie) ; les vérifier avant de publier.
+- **Onglet Réponses** (2026-12-01, `moderation/argumentaire.py`, `js/onglet-reponses.js`) : toute la bibliothèque sans
+  passer par un commentaire, rangée en grands thèmes (dette, économie, État, retraites, sécurité, immigration,
+  logement et services, énergie, Europe, numérique, Cannes, positionnement, campagne ; les thèmes M-… des modérateurs
+  vont dans « Autres sujets »). Pour chaque grand thème : un tableau de chiffres clés (chiffre des données publiques,
+  source avec lien vers la vérification, nuance à connaître), les graphiques de la vérification, les réponses de chaque
+  thème par objection avec un bouton par version (style), « Ajouter » / « Modifier » (le panneau habituel), et, replié, ce qu'il ne faut pas reprendre
+  (affirmations fausses ou trompeuses du thème). Recherche dans réponses, chiffres et graphiques. Seule la liste des grands thèmes (à gauche) donne des
+  nombres (réponses, commentaires) : le reste de l'onglet ne montre que les réponses et les chiffres. Chiffres et
+  graphiques : « Copier » (texte avec la source), « Image » (PNG 1200 × 675 dessiné dans le navigateur) ou
+  « Télécharger », et « copier l'image » pour la coller directement sous un commentaire. Les chiffres clés sont écrits
+  par Claude dans `GRANDS_THEMES`, à partir des affirmations vérifiées ou des **repères** (`verification/reperes/` :
+  chiffres publics, surtout Eurostat, qui répondent aux questions des commentaires même quand Lisnard n'en a rien
+  dit ; la question est affichée sous le chiffre ; voir verification/README.md) ; au déploiement (`site deployer` / `site apercu`), `argumentaire.ecrire()` contrôle
+  que chacun vient d'une affirmation exacte ou plutôt exacte (ou d'un repère) et que tous ses nombres figurent dans
+  `analyse.md`, puis
+  écrit `js/argumentaire.js` et copie les graphiques dans `moderation/site/graphiques/` (généré, hors git). Un
+  nouveau thème T… dans `reponses.xlsx` doit être placé dans un grand thème, sinon le déploiement s'arrête.
   Vues `moderation_lignes`, `moderation_pubs` et fonction `suivre()` dans `commentaires/schema.sql` ; rien à faire à la
   publication. Après une modification des pages : `python -m moderation site deployer`.
 

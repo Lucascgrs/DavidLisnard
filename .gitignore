@@ -24,6 +24,9 @@ __pycache__/
 config/web.json
 docs/FONCTIONNEMENT_rendu.html
 
+# Graphiques de la vérification recopiés pour le site de modération (moderation/argumentaire.py)
+moderation/site/graphiques/
+
 # Fichier Excel ouvert (verrou de Microsoft Office), écriture en cours
 ~$*.xlsx
 donnees/moderation/reponses_nouveau.xlsx

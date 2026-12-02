@@ -73,6 +73,29 @@ donnees/verification/             toutes les données (suivies dans git, publiqu
     └── analyse.md              verdict de chaque affirmation et pourquoi
 ```
 
+## Repères : répondre aux questions des commentaires
+
+Depuis le 01/12/2026, `verification/reperes/` (scripts) et `donnees/verification/reperes/` (données) rassemblent des
+**repères** : des chiffres publics qui répondent aux questions et aux critiques des commentaires Facebook (retraités,
+Sécurité sociale, santé, école, emploi des seniors, électricité…), même quand David Lisnard n'en a rien dit. Ce ne
+sont pas des affirmations : pas de citation, pas de verdict, et ils ne sont pas sur le site de vérification. Mais même
+rigueur : fichiers bruts tracés dans `sources.csv`, calculs refaits par `calculs/calculer.py` (`METHODE.md`,
+`resultats.csv`, graphiques), une section `## REP-…` par repère dans `analyse.md` (avec la question à laquelle il
+répond), liste dans `reperes.py` (→ `reperes.csv`). Ils servent l'onglet « Réponses » du site de modération
+(`moderation/argumentaire.py`, qui contrôle que chaque nombre repris figure dans `analyse.md`).
+
+Ajouter un repère : partir d'une question qui revient dans les commentaires (ou d'une objection de
+`donnees/moderation/reponses.xlsx`) sans chiffre pour y répondre ; trouver la série publique (niveau A ou B de
+préférence), l'ajouter à `telecharger.py`, le calcul à `calculer.py` (section M… de `METHODE.md`), le repère à
+`reperes.py`, sa section à `analyse.md` (ce que montrent les données, y compris quand elles nuancent l'argument),
+puis le chiffre clé dans `GRANDS_THEMES`.
+
+```
+python -m verification reperes telecharger  télécharge les sources des repères
+python -m verification reperes calculer     refait calculs/resultats.csv et les graphiques
+python -m verification reperes registre     réécrit reperes.csv
+```
+
 ## Commandes
 
 ```

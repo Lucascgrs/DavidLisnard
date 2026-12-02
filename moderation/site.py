@@ -10,7 +10,8 @@ Pages statiques sur Vercel (projet à part du site public), qui lisent Supabase 
 - changer le mot de passe recrée le compte : toutes les sessions ouvertes sont aussitôt fermées (est_moderateur()
   vérifie que le compte existe encore). Le suivi (« traité », « sans suite ») ne dépend pas du compte et reste.
 
-Rien n'est copié vers le site : il lit la base à chaque recherche. La clé dans les pages est la clé publique ; sans
+Aucun commentaire n'est copié vers le site : il lit la base. Seuls y sont écrits au déploiement js/config.js,
+js/mots.js et, pour l'onglet « Réponses », js/argumentaire.js et graphiques/ (moderation/argumentaire.py). La clé dans les pages est la clé publique ; sans
 connexion, elle ne donne accès à rien de la modération.
 """
 import functools
@@ -46,6 +47,8 @@ def ecrire_config() -> None:
         f"export const SUPABASE_CLE = {json.dumps(a['supabase_cle_publique'])};\n"
         f"export const EMAIL = {json.dumps(EMAIL)};\n", encoding="utf-8", newline="\n")
     ecrire_mots()
+    from moderation import argumentaire
+    argumentaire.ecrire()  # onglet « Réponses » : chiffres clés et graphiques de la vérification
 
 
 def lire_mots() -> list[dict]:

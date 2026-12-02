@@ -253,7 +253,18 @@ def reponses_chiffres() -> dict[str, str]:
     e = reponses.etat()
     return {"rep_reponses": entier(len(actives)), "rep_objections": entier(len({(r["theme"], r["objection"]) for r in actives})),
             "rep_themes": entier(len({r["theme"] for r in actives})), "rep_themes_tous": entier(e["themes"]),
-            "rep_ranges": entier(e["avec_theme"] + e["par_claude_analyse"]), "rep_a_ranger": entier(e["a_lire"])}
+            "rep_ranges": entier(e["avec_theme"] + e["par_claude_analyse"]), "rep_a_ranger": entier(e["a_lire"]),
+            **argumentaire_chiffres()}
+
+
+def argumentaire_chiffres() -> dict[str, str]:
+    """Schéma « L'onglet Réponses » (moderation/argumentaire.py) : contrôlé comme au déploiement du site."""
+    from moderation import argumentaire
+    g = argumentaire.construire()["dossiers"]
+    return {"arg_grands": entier(len(g)), "arg_chiffres": entier(sum(len(d["chiffres"]) for d in g)),
+            "arg_graphiques": entier(sum(len(d["graphiques"]) for d in g)),
+            "arg_eviter": entier(len({a["id"] for d in g for a in d["a_eviter"]})),
+            "arg_reperes": entier(len(argumentaire._reperes()))}
 
 
 def remplir(modele: str, valeurs: dict[str, str]) -> str:

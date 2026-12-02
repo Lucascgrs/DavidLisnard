@@ -14,6 +14,9 @@
   site [apercu|deployer]     régénère le site statique (site/) ; apercu l'ouvre en local, deployer le met en ligne
 
   themes                     catalogue commun des thèmes, et qui est vérifié sur chacun
+  reperes registre|telecharger|calculer
+                             repères : chiffres publics qui répondent aux questions des commentaires, sans être des
+                             affirmations à vérifier (verification/reperes/, donnees/verification/reperes/)
 
 <theme> = numéro (1) ou nom du dossier (01_dette_depense_fiscalite). Les numéros et les noms de dossier sont les mêmes
 pour toutes les personnes (verification/commun/themes.py).
@@ -43,6 +46,14 @@ def main(args: list[str]) -> None:
         print(__doc__)
         return
     cmd = args[0]
+    if cmd == "reperes":  # chiffres de contexte pour répondre aux commentaires (verification/reperes/)
+        modules = {"registre": "verification.reperes.reperes", "telecharger": "verification.reperes.telecharger",
+                   "calculer": "verification.reperes.calculs.calculer"}
+        if args[1:2] and args[1] in modules:
+            sys.argv = [modules[args[1]], *args[2:]]
+            runpy.run_module(modules[args[1]], run_name="__main__")
+            return
+        raise SystemExit("python -m verification reperes registre|telecharger|calculer")
     if cmd == "corpus":
         from .commun.corpus import telecharger_corpus
         for p in telecharger_corpus(cle):

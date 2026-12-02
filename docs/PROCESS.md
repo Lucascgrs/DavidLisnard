@@ -290,6 +290,15 @@ filtre du site, hors modèle) : après une modification de la liste, `python -m 
     (`python -m verification chercher`) ou des chiffres jugés exacts ou plutôt exacts dans `verification/` ; une
     mesure se présente comme une proposition. Un thème ajouté à l'analyse (étape 5) arrive seul dans le fichier à la
     synchronisation suivante.
+  - **Onglet Réponses** (2026-12-01, `moderation/argumentaire.py`) : un nouveau thème T… doit être ajouté à un grand
+    thème de `GRANDS_THEMES`, sinon `site deployer` s'arrête et le dit. Après une nouvelle vérification (thème ou
+    verdict changé), relancer `python -m moderation site deployer` : il contrôle que chaque chiffre clé vient encore
+    d'une affirmation exacte ou plutôt exacte et que ses nombres figurent dans `analyse.md` ; corriger le chiffre clé
+    sinon. Un chiffre clé nouveau ne reprend que le chiffre des données publiques, avec sa source et la nuance utile.
+    Quand une question ou une critique revient dans les commentaires sans chiffre pour y répondre (que Lisnard en ait
+    parlé ou non), ajouter un **repère** (`verification/reperes/`, marche à suivre dans verification/README.md) :
+    source publique téléchargée, calcul, section d'`analyse.md`, puis chiffre clé et graphique dans le grand thème ;
+    relancer `python -m verification reperes calculer` quand les données sont mises à jour.
 - **Supabase** : chaque `classer`, `noter` et `entrainer` envoie ensuite ce qui a changé dans la table privée
   `moderation` (probabilités, version, annotation, et le commentaire : texte, auteur, date, publication, sauf s'il
   est déjà dans `commentaires` ; catégorie retenue, auteur et lien direct se lisent dans la vue

@@ -1,20 +1,21 @@
-// Site de modération : connexion, puis quatre vues (commentaires, auteurs, publications, statistiques).
+// Site de modération : connexion, puis cinq vues (commentaires, réponses préparées, auteurs, publications, statistiques).
 // Les données sont gardées dans le navigateur (donnees.js) : filtres, tris et comptages se font ici, sans requête.
 // La base n'est interrogée que pour les nouveautés (au démarrage et au bouton « Actualiser »), pour les marques des
 // autres modérateurs (toutes les 10 s, page visible) et pour enregistrer une marque. Tout texte venu de Facebook est posé en textContent, jamais en HTML.
 // Les groupes à charger sont choisis à la connexion (cases) ; la base ne rend que ceux-là. Le filtre « Groupes » (en
-// haut, pour toutes les vues) choisit ceux qui sont montrés parmi eux. Seul « Cap 2027 avec David Lisnard » est rangé
+// haut, pour toutes les vues) a été retiré le 2026-12-01 : on montre tous les groupes chargés. Seul « Cap 2027 avec David Lisnard » est rangé
 // par thème (réponses préparées).
 import { NonConnecte, connecte, connecter, deconnecter, groupesDisponibles, suivre } from "./api.js";
 import { actualiser, charger, effacerCache, etat, fixerGroupes, marquesRecentes, noterSuivi } from "./donnees.js";
 import { RUBRIQUES, surligner, trouver } from "./surveillance.js";
 import { vueStats } from "./stats.js";
+import { vueReponses } from "./onglet-reponses.js";
 import { fermerReponses, nombreReponses, nomTheme, ouvrirReponses, reponsesDu, themesActifs, themesDu } from "./reponses.js";
 
 const PAGE = 50;                    // cartes affichées à la fois (affichage seulement : tout est déjà là)
 const SUIVI_S = 10;                 // marques des autres modérateurs : toutes les 10 s, page visible
 // Nouveaux commentaires : à l'ouverture et au bouton « Actualiser » seulement (collecte : quelques fois par jour).
-const VUES = ["commentaires", "auteurs", "publications", "stats"];
+const VUES = ["commentaires", "reponses", "auteurs", "publications", "stats"];
 const $ = (id) => document.getElementById(id);
 const CATEGORIES = { insultant: "Insultant", question: "Question", autre: "Autre" };
 const SUIVIS = { traite: "Traité", sans_suite: "Sans suite" };
@@ -75,7 +76,6 @@ let auteurs = new Map();     // auteur_id → bilan
 let publications = new Map(); // id → bilan
 const suiviDe = (c) => etat.suivi.get(c.code)?.etat || "a_traiter";
 
-let parGroupe = [];          // [groupe, nombre de commentaires], du plus gros au plus petit (tous groupes)
 const groupesChoisis = () => new Set(f.groupes ? f.groupes.split(SEP) : []);
 
 function preparer() {
@@ -83,10 +83,8 @@ function preparer() {
   publications = new Map();
   commentaires = [];
   const choisis = groupesChoisis();
-  const compte = new Map();
   for (const l of etat.lignes.values()) {
     const pub = etat.pubs.get(l.publication) || null;
-    if (pub?.groupe) compte.set(pub.groupe, (compte.get(pub.groupe) || 0) + 1);
     if (pub?.groupe && !choisis.has(pub.groupe)) continue;
     const lien = facebook(pub?.lien)
       ? pub.lien + (l.parent ? `?comment_id=${l.parent}&reply_comment_id=${l.code}` : `?comment_id=${l.code}`) : null;
@@ -115,14 +113,13 @@ function preparer() {
     }
   }
   for (const c of commentaires) c.a = c.auteur_id ? auteurs.get(c.auteur_id) : null;
-  parGroupe = [...compte].sort((a, b) => b[1] - a[1]);
 }
 const aTraiter = (liste, cats) => liste.reduce((s, c) => s + (cats.includes(c.categorie) && suiviDe(c) === "a_traiter" ? 1 : 0), 0);
 
 // ── État des filtres (gardé dans l'adresse de la page, pour la partager) ─────────────────────────────────────
 const DEFAUT = { vue: "commentaires", categorie: "insultant", theme: "", mots: "", rubrique: "", certitude: "", suivi: "a_traiter",
   periode: "", du: "", au: "", texte: "", auteur: "", publication: "", auteur_id: "", auteur_nom: "", publication_id: "",
-  publication_nom: "", tri: "date", s_periode: "91", groupes: GROUPE_DEFAUT };
+  publication_nom: "", tri: "date", s_periode: "91", r_dossier: "", r_texte: "", groupes: GROUPE_DEFAUT };
 let f = { ...DEFAUT };
 
 function lireAdresse() {
@@ -278,21 +275,6 @@ function tuiles() {
     tuile("mots", avecMots, "mots surveillés à traiter", { mots: "oui" }, "⚑"),
     tuile("ok", vus.filter((c) => suiviDe(c) === "traite").length, "marqués « traité »", { suivi: "traite" }, "✓"),
   );
-}
-
-// ── Filtre des groupes (pour toutes les vues) ────────────────────────────────────────────────────────────────
-function listeGroupes() {
-  const choisis = groupesChoisis();
-  $("f-groupes").replaceChildren(...parGroupe.map(([g, n]) => el("label", {},
-    el("input", { type: "checkbox", value: g, checked: choisis.has(g), onchange: (ev) => {
-      const s = groupesChoisis();
-      if (ev.target.checked) s.add(g); else s.delete(g);
-      f.groupes = [...s].join(SEP);
-      preparer();
-      afficher();
-    } }),
-    el("span", {}, g), el("span", { class: "n" }, nombre(n)))));
-  $("note-groupes").hidden = !parGroupe.length;
 }
 
 // ── Menu de l'auteur ─────────────────────────────────────────────────────────────────────────────────────────
@@ -566,19 +548,28 @@ function vueStatistiques() {
   });
 }
 
+// ── Vue Réponses ────────────────────────────────────────────────────────────────────────────────────────────
+function vueReponsesPreparees() {
+  vueReponses($("vue-reponses"), {
+    commentaires, themesDu, reglages: { dossier: f.r_dossier, texte: f.r_texte },
+    regler: (cle, v) => { f[`r_${cle}`] = v; ecrireAdresse(); },
+    outils: { message, echec, prenom, apres: () => afficher({ garderPosition: true }) },
+  });
+}
+
 // ── Navigation ───────────────────────────────────────────────────────────────────────────────────────────────
 function afficher({ garderPosition = false } = {}) {
   const y = window.scrollY;
   fermerMenu();
   ecrireAdresse();
-  listeGroupes();
   tuiles();
-  $("tuiles").hidden = f.vue === "stats";
+  $("tuiles").hidden = f.vue === "stats" || f.vue === "reponses";
   for (const b of document.querySelectorAll(".onglets button")) {
     if (b.dataset.vue === f.vue) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   }
   for (const v of VUES) $(`vue-${v}`).hidden = v !== f.vue;
   if (f.vue === "commentaires") vueCommentaires();
+  else if (f.vue === "reponses") vueReponsesPreparees();
   else if (f.vue === "auteurs") vueAuteurs();
   else if (f.vue === "publications") vuePublications();
   else if (f.vue === "stats") vueStatistiques();
@@ -623,9 +614,8 @@ async function demarrer() {
   $("qui").textContent = prenom() ? `Connecté : ${prenom()}` : "";
   fixerGroupes(groupesEnregistres());
   lireAdresse();
-  // Le filtre de l'adresse ne prend que des groupes chargés ; à défaut, tous ceux chargés.
-  const gardes = (f.groupes ? f.groupes.split(SEP) : []).filter((g) => etat.groupes.includes(g));
-  f.groupes = (gardes.length ? gardes : etat.groupes).join(SEP);
+  // Plus de filtre « Groupes » dans la page (2026-12-01) : on montre tous les groupes choisis à la connexion.
+  f.groupes = etat.groupes.join(SEP);
   if (await charger()) { preparer(); afficher(); }  // affichage immédiat depuis le navigateur
   else afficher();
   synchroniser();  // puis seulement les nouveautés

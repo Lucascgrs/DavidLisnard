@@ -40,6 +40,7 @@
         </span>
         <nav class="onglets" aria-label="Vues">
           <button type="button" data-vue="commentaires" aria-current="page">Commentaires</button>
+          <button type="button" data-vue="reponses">Réponses</button>
           <button type="button" data-vue="auteurs">Auteurs</button>
           <button type="button" data-vue="publications">Publications</button>
           <button type="button" data-vue="stats">Statistiques</button>
@@ -49,13 +50,6 @@
     </header>
 
     <main class="large">
-      <!-- Groupes montrés, pour toutes les vues ; « Cap 2027 avec David Lisnard » par défaut. -->
-      <section class="groupes carte" aria-label="Groupes Facebook">
-        <span class="titre-groupes">Groupes</span>
-        <div id="f-groupes" class="cases"></div>
-        <p id="note-groupes" class="pale" hidden>Seuls les commentaires du groupe « Cap 2027 avec David Lisnard » sont rangés par
-          thème : les réponses préparées et le filtre « Thème » ne servent que pour lui.</p>
-      </section>
       <section class="tuiles" id="tuiles" aria-label="À traiter"></section>
 
       <!-- Commentaires -->
@@ -140,6 +134,9 @@
           </div>
         </div>
       </section>
+
+      <!-- Réponses préparées par grand thème, chiffres clés et graphiques (js/onglet-reponses.js) -->
+      <section id="vue-reponses" class="vue" hidden></section>
 
       <!-- Auteurs -->
       <section id="vue-auteurs" class="vue" hidden>
