@@ -966,7 +966,6 @@ S2 0 | Renforcer l’Assemblée parlementaire de la Francophonie (APF)
 S2 0 | Participer à la création d’une revue scientifique francophone de premier plan au niveau mondial
 S2 0 | Créer une université francophone de l’espace proposant un cursus universitaire commun d’accès à tous les métiers relatifs au secteur aérospatial
 S2 0 | Recréer des espaces d’expressions culturelles francophones (les scènes nationales, par exemple)
-S2 0 | Renforcer le réseau des Instituts français et Alliances françaises et le renforcement de la présence de l’ONU au Liban
 ## jean-luc-melenchon/programme-livre-une-economie-au-service-des-besoins-chapitre1.txt
 E5 -3 | Revenir sur les privatisations (aéroports, autoroutes, Française des jeux, etc.)
 E5 -3 | Rendre effectif le droit de réquisition des usines et entreprises d’intérêt général par l’État

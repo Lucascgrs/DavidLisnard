@@ -391,6 +391,10 @@ def _avec_compte(depot, journal, conf, compte: Compte, fin: float):
                 connecter(journal, compte)
             except ErreurConnexion as erreur:
                 raise SourceImpossible(f"Connexion Facebook impossible : {erreur}")
+            except Exception as erreur:  # page de connexion imprévue (2026-12-05) : l'autre compte prend la main
+                raise SourceImpossible(f"Connexion Facebook du {compte.libelle} impossible (page imprévue, "
+                                       f"{type(erreur).__name__}) : lancer « python -m commun.collecte."
+                                       f"connexion_facebook --compte {compte.numero} ».")
 
 
 def _migrer(etat: dict) -> None:

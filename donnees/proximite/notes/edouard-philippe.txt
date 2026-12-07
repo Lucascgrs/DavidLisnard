@@ -12,7 +12,7 @@ E2 +2 | Regrouper ou privatiser les agences de l'État qui font doublon
 E2 +3 | Supprimer 250 000 postes de fonctionnaires sur le quinquennat
 ## edouard-philippe/programme-defense.txt
 S2 +1 | Loi de massification des armées : soldats, réservistes, munitions, drones
-O4 +1 | Service national obligatoire, militaire ou civil, et 250 000 réservistes
+O4 +1 | Service national obligatoire et universel, militaire ou civil, et 250 000 réservistes
 S2 -2 | Armements « made in Europe » : 1 % du PIB des pays de l'UE en équipements européens, préférence européenne
 S2 -2 | Soutenir pleinement l'Ukraine, qui a vocation à intégrer l'OTAN
 S2 +1 | Moderniser la dissuasion nucléaire
@@ -236,3 +236,30 @@ O5 +2 | Contre les casseurs : fichier sur le modèle du FSPRT, visites domicilia
 E3 +1 | Le travail doit toujours rapporter plus que l'inactivité ; revoir les exonérations de charges qui enferment au niveau du SMIC
 E3 +1 | Délai de 3 à 6 mois entre un arrêt maladie et une rupture conventionnelle
 E3 0 | Durée du travail fixée par le dialogue social dans l'entreprise
+## edouard-philippe/programme-sante.txt
+E4 0 | Équilibre de l'Assurance maladie sans nouvel impôt : recettes d'autres branches (retraites, chômage) réaffectées, puis dépenses au rythme de la richesse nationale
+E4 -1 | Obligation de solidarité : chaque médecin au moins une semaine par an dans les zones qui manquent de soignants, sanction si non respectée
+E4 -1 | Régulation de l'installation des médecins si la négociation échoue en un an : installation en zone dense conditionnée au départ d'un confrère
+E4 0 | Une équipe de soins primaires pluriprofessionnelle pour chaque Français ; infirmiers et pharmaciens chargés d'une partie du suivi des maladies chroniques
+O6 0 | Former 14 000 médecins par an pendant le quinquennat, plus de généralistes, psychiatres et pédiatres
+E4 -1 | Recruter 20 000 assistants médicaux et 10 000 infirmiers en pratique avancée
+E4 0 | Plan de dépistage de l'hypertension dans les pharmacies
+E4 0 | Équipe de soins traitante pour chaque personne âgée ou handicapée, pour le maintien à domicile
+O5 +1 | Vaccinations obligatoires : grippe pour les soignants et les résidents d'Ehpad, papillomavirus pour les filles et les garçons
+E4 -1 | Santé des femmes : bilans personnalisés, un centre mobile de dépistage du cancer du sein par région, une maison des femmes par département
+E4 -1 | Médecine scolaire rattachée au ministère de la Santé, davantage d'infirmiers scolaires
+E4 -1 | Bilan de santé mentale à l'école à six et à douze ans, centres d'intervention précoce pour adolescents dans chaque région
+O5 +1 | « Loi Évin des écrans » : pas d'écran avant trois ans, pas de téléphone avant onze ans, contrôle parental renforcé
+E4 -1 | Génération sans tabac en 2032 par un programme national ; prévention des stupéfiants sur le modèle islandais
+O1 +1 | Ni dépénalisation ni légalisation du cannabis ; amende proportionnelle aux revenus des consommateurs
+E5 -2 | Rendre obligatoire le Nutri-Score
+E4 +1 | Arrêts de travail : même système dans le public et le privé, contrôle systématique sur signalement de l'employeur
+E4 0 | Remboursement selon le service rendu : médicaments innovants plus vite, anciens réévalués, sans déremboursement général
+E4 +1 | Hôpitaux publics plus libres : recrutement de leurs médecins, investissement, rémunération au mérite
+E4 -1 | Plan d'investissement hospitalier : bâtiments, équipements, cybersécurité, recherche, conditions de travail
+E4 0 | Résultats de chaque hôpital et clinique publiés en ligne, un tiers de la rémunération lié à des indicateurs de qualité
+S3 +1 | Prime aux médicaments dont les principes actifs sont fabriqués dans l'Union européenne
+E5 +1 | Simplifier massivement les essais cliniques, délais garantis d'accès aux traitements innovants
+E2 +1 | Diviser par deux le nombre d'agences et d'opérateurs sanitaires (19 aujourd'hui)
+E4 -1 | Assistant médical personnel fondé sur l'IA pour chaque Français, gratuit, souverain et hébergé en France
+E4 0 | Résultats d'analyses, d'imagerie et comptes rendus versés automatiquement dans Mon espace santé

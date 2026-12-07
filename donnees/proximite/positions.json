@@ -1,5 +1,5 @@
 {
- "calcule_le": "2026-11-22 17:40:57",
+ "calcule_le": "2026-12-05 21:50:12",
  "distance_max": 10.39,
  "candidats": [
   {
@@ -321,25 +321,25 @@
    "parti": "Horizons",
    "parti_court": "HOR",
    "famille": "centre",
-   "mesures": 201,
+   "mesures": 227,
    "axes": {
     "E": {
-     "position": 0.62,
+     "position": 0.54,
      "connu": true,
      "sous_themes": 7,
-     "mesures": 104
+     "mesures": 125
     },
     "O": {
-     "position": 1.27,
+     "position": 1.25,
      "connu": true,
      "sous_themes": 6,
-     "mesures": 78
+     "mesures": 82
     },
     "S": {
      "position": -0.25,
      "connu": true,
      "sous_themes": 3,
-     "mesures": 17
+     "mesures": 18
     }
    },
    "sous_themes": {
@@ -348,12 +348,12 @@
      "mesures": 16
     },
     "E5": {
-     "note": 0.75,
-     "mesures": 12
+     "note": 0.57,
+     "mesures": 14
     },
     "E2": {
-     "note": 1.78,
-     "mesures": 9
+     "note": 1.7,
+     "mesures": 10
     },
     "E1": {
      "note": 1.36,
@@ -372,12 +372,12 @@
      "mesures": 11
     },
     "O6": {
-     "note": 0.62,
-     "mesures": 16
+     "note": 0.59,
+     "mesures": 17
     },
     "S3": {
      "note": 1.0,
-     "mesures": 7
+     "mesures": 8
     },
     "E6": {
      "note": -0.2,
@@ -388,24 +388,24 @@
      "mesures": 4
     },
     "E4": {
-     "note": 0.14,
-     "mesures": 22
+     "note": -0.1,
+     "mesures": 40
     },
     "O3": {
      "note": 1.88,
      "mesures": 17
     },
     "O5": {
-     "note": 1.44,
-     "mesures": 9
+     "note": 1.36,
+     "mesures": 11
     },
     "O2": {
      "note": 1.4,
      "mesures": 20
     },
     "O1": {
-     "note": 1.31,
-     "mesures": 13
+     "note": 1.29,
+     "mesures": 14
     },
     "H1": {
      "note": null,
@@ -859,7 +859,7 @@
    "parti": "La France insoumise",
    "parti_court": "LFI",
    "famille": "gauche",
-   "mesures": 1055,
+   "mesures": 1054,
    "axes": {
     "E": {
      "position": -1.67,
@@ -874,10 +874,10 @@
      "mesures": 226
     },
     "S": {
-     "position": 0.7,
+     "position": 0.69,
      "connu": true,
      "sous_themes": 3,
-     "mesures": 178
+     "mesures": 177
     }
    },
    "sous_themes": {
@@ -942,8 +942,8 @@
      "mesures": 37
     },
     "S2": {
-     "note": -0.49,
-     "mesures": 110
+     "note": -0.5,
+     "mesures": 109
     },
     "H1": {
      "note": null,
@@ -1247,7 +1247,7 @@
    "bernard-cazeneuve": 0.96,
    "clara-egger": 0.78,
    "david-lisnard": 1.81,
-   "edouard-philippe": 1.44,
+   "edouard-philippe": 1.38,
    "emmanuel-dubuisson": 1.42,
    "emmanuel-macron-2017": 0.65,
    "florian-philippot": 2.73,
@@ -1263,13 +1263,13 @@
    "bernard-cazeneuve": 0.0,
    "clara-egger": 1.53,
    "david-lisnard": 2.62,
-   "edouard-philippe": 2.11,
+   "edouard-philippe": 2.04,
    "emmanuel-dubuisson": 2.12,
    "emmanuel-macron-2017": 1.21,
    "florian-philippot": 3.27,
    "francis-lalanne": 2.94,
    "francois-ruffin": 1.74,
-   "jean-luc-melenchon": 1.82,
+   "jean-luc-melenchon": 1.81,
    "juan-branco": 2.39,
    "karim-bouamrane": 0.76,
    "olivier-becht": 1.06
@@ -1279,7 +1279,7 @@
    "bernard-cazeneuve": 1.53,
    "clara-egger": 0.0,
    "david-lisnard": 2.09,
-   "edouard-philippe": 1.87,
+   "edouard-philippe": 1.85,
    "emmanuel-dubuisson": 1.74,
    "emmanuel-macron-2017": 1.35,
    "florian-philippot": 2.82,
@@ -1295,7 +1295,7 @@
    "bernard-cazeneuve": 2.62,
    "clara-egger": 2.09,
    "david-lisnard": 0.0,
-   "edouard-philippe": 0.77,
+   "edouard-philippe": 0.8,
    "emmanuel-dubuisson": 1.2,
    "emmanuel-macron-2017": 1.43,
    "florian-philippot": 2.58,
@@ -1307,33 +1307,33 @@
    "olivier-becht": 1.7
   },
   "edouard-philippe": {
-   "benoit-mathieu": 1.44,
-   "bernard-cazeneuve": 2.11,
-   "clara-egger": 1.87,
-   "david-lisnard": 0.77,
+   "benoit-mathieu": 1.38,
+   "bernard-cazeneuve": 2.04,
+   "clara-egger": 1.85,
+   "david-lisnard": 0.8,
    "edouard-philippe": 0.0,
-   "emmanuel-dubuisson": 1.46,
-   "emmanuel-macron-2017": 0.91,
-   "florian-philippot": 3.02,
-   "francis-lalanne": 3.22,
-   "francois-ruffin": 3.31,
-   "jean-luc-melenchon": 3.56,
-   "juan-branco": 3.0,
-   "karim-bouamrane": 1.75,
-   "olivier-becht": 1.11
+   "emmanuel-dubuisson": 1.42,
+   "emmanuel-macron-2017": 0.84,
+   "florian-philippot": 2.99,
+   "francis-lalanne": 3.2,
+   "francois-ruffin": 3.24,
+   "jean-luc-melenchon": 3.5,
+   "juan-branco": 2.95,
+   "karim-bouamrane": 1.69,
+   "olivier-becht": 1.04
   },
   "emmanuel-dubuisson": {
    "benoit-mathieu": 1.42,
    "bernard-cazeneuve": 2.12,
    "clara-egger": 1.74,
    "david-lisnard": 1.2,
-   "edouard-philippe": 1.46,
+   "edouard-philippe": 1.42,
    "emmanuel-dubuisson": 0.0,
    "emmanuel-macron-2017": 1.33,
    "florian-philippot": 1.58,
    "francis-lalanne": 2.11,
    "francois-ruffin": 2.47,
-   "jean-luc-melenchon": 2.8,
+   "jean-luc-melenchon": 2.81,
    "juan-branco": 1.7,
    "karim-bouamrane": 1.61,
    "olivier-becht": 1.55
@@ -1343,7 +1343,7 @@
    "bernard-cazeneuve": 1.21,
    "clara-egger": 1.35,
    "david-lisnard": 1.43,
-   "edouard-philippe": 0.91,
+   "edouard-philippe": 0.84,
    "emmanuel-dubuisson": 1.33,
    "emmanuel-macron-2017": 0.0,
    "florian-philippot": 2.84,
@@ -1359,7 +1359,7 @@
    "bernard-cazeneuve": 3.27,
    "clara-egger": 2.82,
    "david-lisnard": 2.58,
-   "edouard-philippe": 3.02,
+   "edouard-philippe": 2.99,
    "emmanuel-dubuisson": 1.58,
    "emmanuel-macron-2017": 2.84,
    "florian-philippot": 0.0,
@@ -1375,13 +1375,13 @@
    "bernard-cazeneuve": 2.94,
    "clara-egger": 1.97,
    "david-lisnard": 2.97,
-   "edouard-philippe": 3.22,
+   "edouard-philippe": 3.2,
    "emmanuel-dubuisson": 2.11,
    "emmanuel-macron-2017": 2.83,
    "florian-philippot": 1.79,
    "francis-lalanne": 0.0,
    "francois-ruffin": 2.08,
-   "jean-luc-melenchon": 2.46,
+   "jean-luc-melenchon": 2.47,
    "juan-branco": 1.27,
    "karim-bouamrane": 2.33,
    "olivier-becht": 3.07
@@ -1391,7 +1391,7 @@
    "bernard-cazeneuve": 1.74,
    "clara-egger": 2.06,
    "david-lisnard": 3.48,
-   "edouard-philippe": 3.31,
+   "edouard-philippe": 3.24,
    "emmanuel-dubuisson": 2.47,
    "emmanuel-macron-2017": 2.48,
    "florian-philippot": 2.7,
@@ -1404,17 +1404,17 @@
   },
   "jean-luc-melenchon": {
    "benoit-mathieu": 2.22,
-   "bernard-cazeneuve": 1.82,
+   "bernard-cazeneuve": 1.81,
    "clara-egger": 2.34,
    "david-lisnard": 3.79,
-   "edouard-philippe": 3.56,
-   "emmanuel-dubuisson": 2.8,
+   "edouard-philippe": 3.5,
+   "emmanuel-dubuisson": 2.81,
    "emmanuel-macron-2017": 2.7,
    "florian-philippot": 3.06,
-   "francis-lalanne": 2.46,
+   "francis-lalanne": 2.47,
    "francois-ruffin": 0.4,
    "jean-luc-melenchon": 0.0,
-   "juan-branco": 1.76,
+   "juan-branco": 1.77,
    "karim-bouamrane": 1.93,
    "olivier-becht": 2.66
   },
@@ -1423,13 +1423,13 @@
    "bernard-cazeneuve": 2.39,
    "clara-egger": 2.14,
    "david-lisnard": 2.86,
-   "edouard-philippe": 3.0,
+   "edouard-philippe": 2.95,
    "emmanuel-dubuisson": 1.7,
    "emmanuel-macron-2017": 2.46,
    "florian-philippot": 1.33,
    "francis-lalanne": 1.27,
    "francois-ruffin": 1.4,
-   "jean-luc-melenchon": 1.76,
+   "jean-luc-melenchon": 1.77,
    "juan-branco": 0.0,
    "karim-bouamrane": 2.02,
    "olivier-becht": 2.58
@@ -1439,7 +1439,7 @@
    "bernard-cazeneuve": 0.76,
    "clara-egger": 0.82,
    "david-lisnard": 2.12,
-   "edouard-philippe": 1.75,
+   "edouard-philippe": 1.69,
    "emmanuel-dubuisson": 1.61,
    "emmanuel-macron-2017": 0.91,
    "florian-philippot": 2.79,
@@ -1455,7 +1455,7 @@
    "bernard-cazeneuve": 1.06,
    "clara-egger": 1.58,
    "david-lisnard": 1.7,
-   "edouard-philippe": 1.11,
+   "edouard-philippe": 1.04,
    "emmanuel-dubuisson": 1.55,
    "emmanuel-macron-2017": 0.35,
    "florian-philippot": 3.02,
